@@ -128,7 +128,6 @@ export default function TodayDashboard({ variant = 'full' }: Props) {
   const [now, setNow] = useState(() => Date.now());
   const [editingGoal, setEditingGoal] = useState(false);
   const [goalDraft, setGoalDraft] = useState('');
-  const [greeting, setGreeting] = useState('Hello');
   const clientInput = useRef<HTMLInputElement>(null);
   const goalInput = useRef<HTMLInputElement>(null);
 
@@ -136,8 +135,6 @@ export default function TodayDashboard({ variant = 'full' }: Props) {
     sendEvent('today_ready', {});
     setRegionId(getRegion().id);
     setRate(getRate());
-    const hour = new Date().getHours();
-    setGreeting(hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening');
 
     try {
       const rawProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
@@ -345,7 +342,8 @@ export default function TodayDashboard({ variant = 'full' }: Props) {
     elapsed >= 60
       ? `${Math.floor(elapsed / 3600)}h ${String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0')}m`
       : `${elapsed}s`;
-  const greetingLine = `${greeting}${profile ? `, ${profile.businessName.split(' ')[0]}` : ''}.`;
+  // One greeting for everyone: no time of day, no timezone, no region.
+  const greetingLine = `Ready when you are${profile ? `, ${profile.businessName.split(' ')[0]}` : ''}.`;
   const activeCount = tracker.activeDays.length;
   const weekSummaryParts: string[] = [];
   if (activeCount > 0)
