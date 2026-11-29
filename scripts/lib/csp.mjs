@@ -277,17 +277,12 @@ export function renderHeaders({ csp, extraHeaders = [], siteUrl = null, reportUr
       path,
       headers: [['X-Robots-Tag', 'noindex']],
     })),
-    {
-      // robots.txt and the sitemap decide what Google may crawl, so they must
-      // never be served stale from the edge: a cached copy keeps Search Console
-      // reporting "blocked by robots.txt" long after the file was fixed.
-      path: '/robots.txt',
-      headers: [['Cache-Control', 'public, max-age=0, must-revalidate']],
-    },
-    {
-      path: '/sitemap.xml',
-      headers: [['Cache-Control', 'public, max-age=0, must-revalidate']],
-    },
+    // No cache rule for /robots.txt or /sitemap.xml. Cloudflare Pages pins
+    // /robots.txt to `max-age=14400, must-revalidate` and ignores `_headers`
+    // for that path, and the sitemap paths already default to
+    // `max-age=0, must-revalidate`. Both revalidate at the edge on every
+    // request, so a deploy reaches crawlers without a purge — a rule here
+    // would only look like it was doing something.
     {
       path: '/_astro/*',
       headers: [['Cache-Control', 'public, max-age=31536000, immutable']],
