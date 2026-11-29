@@ -214,8 +214,10 @@ Zone-level transport settings: **Always Use HTTPS on**, **Minimum TLS 1.2**,
 visible `mailto:` address into a `/cdn-cgi/l/email-protection` link and breaks
 the contact copy button.
 
-`/_astro/*` and `/fonts/*` are immutable for a year. HTML is not served with a
-long cache, so a rollback is immediate.
+`/_astro/*` and `/fonts/*` are immutable for a year. Images and
+`/site.webmanifest` are cached for a week (neither is content-hashed, so a
+change must not need a purge). HTML is not served with a long cache, so a
+rollback is immediate.
 
 Verify after the first deploy:
 

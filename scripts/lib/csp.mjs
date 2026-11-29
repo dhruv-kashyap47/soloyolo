@@ -286,6 +286,12 @@ export function renderHeaders({ csp, extraHeaders = [], siteUrl = null, reportUr
       headers: [['Cache-Control', 'public, max-age=31536000, immutable']],
     },
     {
+      // Not content-hashed, so a week rather than a year: a manifest change is
+      // visible without a purge, and repeat visits still skip the request.
+      path: '/site.webmanifest',
+      headers: [['Cache-Control', 'public, max-age=604800']],
+    },
+    {
       path: '/*.png',
       headers: [['Cache-Control', 'public, max-age=604800']],
     },
@@ -294,7 +300,23 @@ export function renderHeaders({ csp, extraHeaders = [], siteUrl = null, reportUr
       headers: [['Cache-Control', 'public, max-age=604800']],
     },
     {
+      path: '/*.jpeg',
+      headers: [['Cache-Control', 'public, max-age=604800']],
+    },
+    {
       path: '/*.webp',
+      headers: [['Cache-Control', 'public, max-age=604800']],
+    },
+    {
+      path: '/*.avif',
+      headers: [['Cache-Control', 'public, max-age=604800']],
+    },
+    {
+      path: '/*.svg',
+      headers: [['Cache-Control', 'public, max-age=604800']],
+    },
+    {
+      path: '/*.ico',
       headers: [['Cache-Control', 'public, max-age=604800']],
     },
   ];
