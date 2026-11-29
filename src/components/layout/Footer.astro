@@ -4,6 +4,7 @@ import { COUNTRY_GUIDES } from '@/lib/countries/guides';
 import { TOOLS } from '@/lib/tools';
 import { SITE } from '@/config/site';
 import wordmarkLarge from '@/assets/brand/wordmark-footer-hd.webp';
+import pdfshushLogo from '@/assets/brand/pdfshush-logo.webp';
 
 const liveCalculators = TOOLS.filter((tool) => tool.kind === 'calculator' && tool.live);
 const liveGenerators = TOOLS.filter((tool) => tool.kind === 'generator' && tool.live);
@@ -15,9 +16,38 @@ const year = new Date().getFullYear();
   <div class="wrap flex flex-1 flex-col gap-12">
     <div class="grid grid-cols-12 gap-x-6 gap-y-8">
       <div class="col-span-12 sm:col-span-6 lg:col-span-4">
-        <p class="max-w-sm text-sm leading-relaxed text-ink-soft">
-          Precise numbers for independent work. All in your browser.
-        </p>
+        <div class="footer-promos">
+          <a
+            class="footer-promo"
+            href="https://pdfshush.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src={pdfshushLogo}
+              alt="pdfshush"
+              width={420}
+              height={118}
+              loading="lazy"
+              decoding="async"
+              class="footer-promo__logo"
+            />
+            <span class="footer-promo__title">All your PDF tools, free, fast, and private.</span>
+            <span class="footer-promo__cta">
+              Try pdfshush free
+              <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 3.5h7v7M11.25 3.75 3.75 11.25"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </span>
+            <span class="sr-only">(opens pdfshush.com in a new tab)</span>
+          </a>
+        </div>
       </div>
 
       <div class="col-span-6 lg:col-span-2">
@@ -184,8 +214,7 @@ const year = new Date().getFullYear();
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice));
     }
     for (const cycle of cycles) {
-      const nextLabel =
-        resolved === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      const nextLabel = resolved === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
       cycle.setAttribute('aria-label', nextLabel);
       cycle.setAttribute('title', nextLabel);
       cycle.dataset.mode = resolved;

@@ -693,6 +693,117 @@ footer.closing {
   }
 }
 
+/*
+ * Footer promos: a stack of compact partner cards on the night band. One
+ * card today, room for another without reflowing the footer. Each card owns
+ * its dark surface, so it looks the same in the light theme as in the dark.
+ */
+.footer-promos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 25rem;
+}
+
+.footer-promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.9375rem 1.0625rem 1rem;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.11);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(110% 100% at 100% 0%, rgb(82 102 235 / 0.22), transparent 58%),
+    linear-gradient(180deg, #11131d 0%, #0a0b12 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 26px 50px -40px rgb(0 0 0 / 0.95);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+/* A single lit edge along the top, so the card catches the same light as
+   every other raised surface on the site. */
+.footer-promo::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(174 186 255 / 0.55), transparent);
+  pointer-events: none;
+}
+
+.footer-promo:hover,
+.footer-promo:focus-visible {
+  border-color: rgb(174 186 255 / 0.34);
+  transform: translateY(-1px);
+}
+
+/* The mark is white-on-transparent, drawn for this band. */
+.footer-promo__logo {
+  width: 8.75rem;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 0.625rem;
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.45));
+}
+
+.footer-promo__title {
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--color-ink-soft);
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .footer-promo__title {
+    font-size: 0.75rem;
+  }
+}
+
+.footer-promo__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+  padding-bottom: 1px;
+  border-bottom: 1px solid rgb(174 186 255 / 0.35);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--color-accent-strong);
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.footer-promo:hover .footer-promo__cta,
+.footer-promo:focus-visible .footer-promo__cta {
+  border-color: var(--color-accent-strong);
+  color: #ccd4ff;
+}
+
+.footer-promo__cta svg {
+  flex: none;
+  transition: transform 160ms ease;
+}
+
+.footer-promo:hover .footer-promo__cta svg,
+.footer-promo:focus-visible .footer-promo__cta svg {
+  transform: translate(1px, -1px);
+}
+
 /* Phones: the consent card is a compact strip along the bottom edge, so it
    covers the calculator less. Same copy and buttons as the corner card. */
 @media (max-width: 639px) {
