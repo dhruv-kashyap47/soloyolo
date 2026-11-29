@@ -52,12 +52,10 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
 
       # High and critical fail the workflow. Moderate findings are reviewed by
       # hand: most are development-only transitive packages.
+      # `pnpm audit` resolves from pnpm-lock.yaml, so installing node_modules
+      # here would add time without changing the result.
       - name: Audit dependencies
         run: pnpm audit --audit-level high

@@ -19,11 +19,94 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Typecheck, lint, unit, build, e2e
+  # Cheap and path-aware: only the browser suite is expensive enough to skip.
+  # Everything else is a few seconds and always runs.
+  changes:
+    name: Detect changes
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 5
+    outputs:
+      e2e: ${{ steps.detect.outputs.e2e }}
+    steps:
+      # Only a pull request needs the diff; a push always runs E2E.
+      - name: Checkout
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
 
+      - name: Detect whether E2E is relevant
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+
+          # A push to main can deploy, and the deploy gate includes E2E, so
+          # never skip it on main.
+          if [ "$EVENT_NAME" = "push" ]; then
+            echo "e2e=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Fail open: an unknown base commit means we cannot prove the change
+          # is irrelevant, so run the full suite.
+          if [ -z "${BASE_SHA:-}" ] || ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            echo "e2e=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # --no-renames lists both sides of a move, so a file leaving src/
+          # still counts as a source change.
+          changed="$(git diff --name-only --no-renames "$BASE_SHA...HEAD")"
+
+          # Paths the site build and the browser suite never read. Keep this
+          # list conservative: anything not matched here runs E2E.
+          ignore='^(docs/|\.github/|\.githooks/|tests/unit/|coverage/|.*\.md$|eslint\.config\.js$|prettier\.config\.mjs$|vitest\.config\.ts$)'
+
+          if [ -z "$changed" ] || printf '%s\n' "$changed" | grep -qvE "$ignore"; then
+            echo "e2e=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "e2e=false" >> "$GITHUB_OUTPUT"
+            echo "Only docs, CI metadata, lint/unit config or unit tests changed."
+          fi
+
+  # Kept separate from the Security workflow because that workflow also runs
+  # on docs-only changes, while this copy gates the deploy job. It needs no
+  # install: both scripts only read the working tree and the lockfile.
+  security:
+    name: Secret scan and dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Secret scan
+        run: pnpm check:secrets
+
+      # `pnpm audit` resolves from pnpm-lock.yaml; node_modules is not used.
+      - name: Dependency audit
+        run: pnpm audit --audit-level high
+
+  checks:
+    name: Typecheck, lint and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,15 +127,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The standalone Security workflow runs these on every change, including
-      # docs-only pushes. They also run here so the deploy job cannot start
-      # when a credential or a high-severity advisory is present.
-      - name: Secret scan
-        run: pnpm check:secrets
-
-      - name: Dependency audit
-        run: pnpm audit --audit-level high
-
       - name: Typecheck
         run: pnpm typecheck
 
@@ -62,34 +136,198 @@ jobs:
       - name: Unit tests and coverage
         run: pnpm test:coverage
 
+  build:
+    name: Build and CSP smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # postbuild also runs the production-artifact check.
       - name: Build
         env:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://soloyolotools.com' }}
         run: pnpm build
 
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium webkit firefox
+      - name: Cache Playwright chromium
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('pnpm-lock.yaml') }}
 
-      - name: End-to-end tests
-        run: pnpm test:e2e
+      - name: Install Playwright chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: CSP smoke (generated _headers)
         run: pnpm check:csp
 
+  preview-headers:
+    name: Preview headers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       # A preview build's PUBLIC_SITE_URL is the pages.dev host itself, so its
       # generated headers take a branch the production artifact never exercises.
+      - name: Preview build
+        env:
+          PUBLIC_SITE_URL: https://soloyolo.pages.dev
+        run: pnpm build
+
       - name: Preview headers (pages.dev stays noindex)
         env:
           PUBLIC_SITE_URL: https://soloyolo.pages.dev
-        run: pnpm build && pnpm check:preview-headers
+        run: pnpm check:preview-headers
+
+  # The browser suite is ~27 minutes in one job and dominated CI. Split by
+  # project onto separate runners and use the runner's 4 CPUs per job.
+  e2e:
+    name: E2E (${{ matrix.name }})
+    needs: changes
+    if: needs.changes.outputs.e2e == 'true' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: desktop-chromium
+            args: --project=desktop-chromium
+            browsers: chromium
+            cache-key: chromium
+          - name: mobile-safari
+            args: --project=mobile-safari
+            browsers: webkit
+            cache-key: webkit
+          - name: tablet-webkit
+            args: --project=tablet-webkit
+            browsers: webkit
+            cache-key: webkit
+          - name: cross-browser-smoke
+            args: --project=cross-browser-chrome --project=cross-browser-edge --project=cross-browser-firefox --project=cross-browser-webkit
+            browsers: chromium firefox webkit
+            cache-key: smoke
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ matrix.cache-key }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps ${{ matrix.browsers }}
+
+      # The config's webServer builds the site, so no separate build step.
+      - name: End-to-end tests
+        run: pnpm test:e2e --workers=4 ${{ matrix.args }}
 
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.name }}
           path: playwright-report/
           retention-days: 7
+
+  # `main` requires a check with this exact name. This job keeps that name
+  # while the real work runs in parallel above, and fails unless every
+  # required job succeeded. E2E may be skipped only when the changes job
+  # proved it irrelevant (pull requests only; main always runs it).
+  verify:
+    name: Typecheck, lint, unit, build, e2e
+    needs: [changes, security, checks, build, preview-headers, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check required job results
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          SECURITY: ${{ needs.security.result }}
+          CHECKS: ${{ needs.checks.result }}
+          BUILD: ${{ needs.build.result }}
+          PREVIEW_HEADERS: ${{ needs.preview-headers.result }}
+          E2E: ${{ needs.e2e.result }}
+        run: |
+          set -u
+          failed=0
+
+          require_success() {
+            if [ "$2" != "success" ]; then
+              echo "::error::$1 finished with result '$2'"
+              failed=1
+            fi
+          }
+
+          require_success "changes" "$CHANGES"
+          require_success "security" "$SECURITY"
+          require_success "checks" "$CHECKS"
+          require_success "build" "$BUILD"
+          require_success "preview-headers" "$PREVIEW_HEADERS"
+
+          if [ "$E2E" != "success" ] && [ "$E2E" != "skipped" ]; then
+            echo "::error::e2e finished with result '$E2E'"
+            failed=1
+          fi
+
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "All required checks passed."
 
   deploy:
     name: Deploy to Cloudflare Pages
