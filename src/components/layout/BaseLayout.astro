@@ -42,14 +42,20 @@ const family = isHome
         : 'site';
 
 const siteUrl = Astro.site ?? new URL(SITE.url);
+// Entity signals that the site can support without inventing anything: the
+// topics the tools actually cover and the eight markets the country layer
+// actually configures. There are no public social profiles to list in
+// `sameAs`, so none are claimed.
 const organisation = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': new URL('/#organization', siteUrl).href,
   name: SITE.name,
+  alternateName: ['SoloYolo Tools', 'soloyolo tools'],
   legalName: SITE.legalName,
   url: siteUrl.href,
   description: SITE.description,
+  slogan: SITE.tagline,
   email: SITE.contactEmail,
   contactPoint: {
     '@type': 'ContactPoint',
@@ -63,6 +69,28 @@ const organisation = {
     width: 512,
     height: 512,
   },
+  knowsAbout: [
+    'Freelance hourly rate calculation',
+    'Freelance and consultant pricing',
+    'Project profit, markup and margin',
+    'Payment processing fees',
+    'VAT, GST and sales tax',
+    'Retainer pricing',
+    'Break-even analysis',
+    'Invoice, quote, receipt and payment reminder documents',
+    'Tax invoice requirements by country',
+    'E-invoicing and record-keeping rules',
+  ],
+  areaServed: [
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'Canada' },
+    { '@type': 'Country', name: 'Australia' },
+    { '@type': 'Country', name: 'Germany' },
+    { '@type': 'Country', name: 'Switzerland' },
+    { '@type': 'Country', name: 'India' },
+    { '@type': 'Country', name: 'United Arab Emirates' },
+  ],
 };
 const website = {
   '@context': 'https://schema.org',

@@ -18,6 +18,8 @@ import {
 } from '@/data/calculators/tax';
 import { validateTaxContent } from '@/data/calculators/tax.schema';
 import { calculateTax } from '@/lib/calculators/tax';
+import { COUNTRIES } from '@/lib/countries';
+import { COUNTRY_GUIDES } from '@/lib/countries/guides';
 import { formatCurrency } from '@/lib/formatting/currency';
 import { liveTools } from '@/lib/tools';
 
@@ -26,6 +28,14 @@ validateTaxContent();
 const meta = TAX_META;
 const siteUrl = Astro.site ?? new URL('https://soloyolotools.com');
 const otherTools = liveTools('calculator').filter((tool) => tool.href !== meta.path);
+
+// One relevant guide per market: the tax-invoice guide where the market has
+// one, otherwise the normal invoice guide.
+const taxGuides = COUNTRIES.flatMap((country) => {
+  const guides = COUNTRY_GUIDES.filter((guide) => guide.country === country.code);
+  const guide = guides.find((entry) => entry.taxInvoice) ?? guides[0];
+  return guide ? [{ country, guide }] : [];
+});
 
 const examples = TAX_EXAMPLES.map((example) => {
   const outcome = calculateTax(toTaxInput(example.inputs));
@@ -185,6 +195,48 @@ remove tax:  net = gross ÷ (1 + rate)
         The Indian GST invoice computes one GST total and then splits it into CGST + SGST for an
         intra-state supply or IGST for an inter-state supply. This calculator shows the single
         total; the invoice generator shows the split.
+      </p>
+    </Section>
+
+    <Section id="country-rules" title="Invoice rules behind the tax name">
+      <div class="prose-ledger">
+        <p>
+          The calculator handles the arithmetic in any currency, but what has to appear on the
+          document is local. Each guide below lists the registration number, invoice title and extra
+          fields that market asks for, with the official source and the day it was checked.
+        </p>
+      </div>
+
+      <ul class="mt-5 grid max-w-3xl gap-2 sm:grid-cols-2">
+        {taxGuides.map(({ country, guide }) => (
+          <li>
+            <a
+              href={guide.href}
+              class="flex items-baseline justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-3 text-sm hover:border-line-strong"
+            >
+              <span class="font-medium text-ink">{country.name}</span>
+              <span class="text-ink-soft text-xs">{guide.taxInvoice ? 'Tax invoice' : 'Invoice'}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="text-ink-soft mt-4 max-w-3xl text-sm leading-relaxed">
+        For the e-invoicing deadlines and record retention periods, see the{' '}
+        <a
+          href="/resources/e-invoicing-and-record-keeping/"
+          class="text-accent-strong underline underline-offset-2 hover:text-accent"
+        >
+          e-invoicing and record-keeping reference
+        </a>
+        , or compare all eight markets on the{' '}
+        <a
+          href="/countries/"
+          class="text-accent-strong underline underline-offset-2 hover:text-accent"
+        >
+          invoice rules by country
+        </a>{' '}
+        hub.
       </p>
     </Section>
 

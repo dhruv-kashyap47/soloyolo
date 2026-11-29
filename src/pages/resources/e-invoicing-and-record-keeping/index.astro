@@ -24,6 +24,17 @@ const description =
 const sourceById = new Map(RECORDS_SOURCES.map((source) => [source.id, source]));
 const citedIds = new Set<string>();
 
+// The schema block is built before the template runs, so it reads the source
+// ids straight from the data instead of the set the renderer fills in.
+const referencedSourceIds = new Set<string>([
+  ...EINVOICING_ROWS.flatMap((row) => row.sourceIds),
+  ...RETENTION_ROWS.flatMap((row) => row.sourceIds),
+  ...CROSS_BORDER_NOTES.flatMap((note) => note.sourceIds),
+]);
+const citations = RECORDS_SOURCES.filter((source) => referencedSourceIds.has(source.id)).map(
+  (source) => source.url,
+);
+
 function sourcesFor(ids: readonly string[]) {
   return ids.flatMap((id) => {
     citedIds.add(id);
@@ -32,19 +43,27 @@ function sourcesFor(ids: readonly string[]) {
   });
 }
 
+const organisationId = new URL('/#organization', siteUrl).href;
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
+    '@id': `${url}#webpage`,
     name: title,
     description,
     url,
+    inLanguage: 'en',
     dateModified: RECORDS_VERIFIED_ON,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: SITE.name,
-      url: siteUrl.href,
-    },
+    isPartOf: { '@id': new URL('/#website', siteUrl).href },
+    author: { '@id': organisationId },
+    publisher: { '@id': organisationId },
+    about: [
+      { '@type': 'Thing', name: 'E-invoicing' },
+      { '@type': 'Thing', name: 'Business record retention' },
+      { '@type': 'Thing', name: 'Invoice requirements by country' },
+    ],
+    citation: citations,
   },
   {
     '@context': 'https://schema.org',
@@ -65,7 +84,7 @@ const statusTone: Record<(typeof EINVOICING_ROWS)[number]['status'], string> = {
 };
 ---
 
-<BaseLayout title={title} description={description} path={path} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} path={path} type="article" jsonLd={jsonLd}>
   <div class="wrap">
     <Breadcrumbs
       items={[
@@ -89,6 +108,17 @@ const statusTone: Record<(typeof EINVOICING_ROWS)[number]['status'], string> = {
       <p class="mt-3 text-sm leading-relaxed text-ink-soft">
         This page only states what an authority publishes, with the link beside it. It does not
         model income tax, social contributions or filing dates, and it is not tax advice.
+      </p>
+      <p class="mt-3 text-sm text-muted">
+        Every row checked against its official source on{' '}
+        <time datetime={RECORDS_VERIFIED_ON} class="font-medium text-ink-soft">{checkedOn}</time>
+        {' · '}
+        <a
+          href="#sources"
+          class="underline decoration-line-strong underline-offset-2 hover:text-ink"
+        >
+          Jump to the sources
+        </a>
       </p>
     </article>
 

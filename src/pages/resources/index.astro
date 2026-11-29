@@ -27,9 +27,7 @@ const jsonLd = [
       'A curated index of the calculators, document generators and official tax sources used across soloyolo.',
     url,
     isPartOf: {
-      '@type': 'WebSite',
-      name: SITE.name,
-      url: siteUrl.href,
+      '@id': new URL('/#website', siteUrl).href,
     },
     mainEntity: {
       '@type': 'ItemList',

@@ -14,6 +14,12 @@ const seoTitle = 'Invoice Rules by Country: 8 Markets Compared';
 const description =
   'Compare invoice and tax invoice rules, currencies and tax fields for the US, UK, Canada, Australia, Germany, Switzerland, India and the UAE.';
 const url = new URL(path, siteUrl).href;
+// The comparison reflects the most recent country check, so the schema reports
+// the latest `verifiedOn` across the eight configurations rather than a build
+// timestamp.
+const lastVerified = COUNTRIES.map((country) => country.verifiedOn)
+  .sort()
+  .at(-1) ?? undefined;
 
 const jsonLd = [
   {
@@ -22,11 +28,13 @@ const jsonLd = [
     name: title,
     description,
     url,
-    isPartOf: {
-      '@type': 'WebSite',
-      name: 'soloyolo',
-      url: siteUrl.href,
-    },
+    inLanguage: 'en',
+    dateModified: lastVerified,
+    isPartOf: { '@id': new URL('/#website', siteUrl).href },
+    about: [
+      { '@type': 'Thing', name: 'Invoice requirements by country' },
+      { '@type': 'Thing', name: 'VAT, GST and sales tax invoicing' },
+    ],
     hasPart: COUNTRY_GUIDES.map((guide) => ({
       '@type': 'WebPage',
       name: guide.name,
@@ -202,6 +210,14 @@ const jsonLd = [
           checks a rate, and the{' '}
           <a href="/calculators/payment-processing-fee-calculator/">payment fee calculator</a> shows
           what a card payment costs before you set a price.
+        </p>
+        <p>
+          The{' '}
+          <a href="/resources/e-invoicing-and-record-keeping/">
+            e-invoicing and record-keeping reference
+          </a>{' '}
+          covers the other half of the same question: when each market stops accepting a plain PDF,
+          and how long the invoice has to be kept.
         </p>
       </div>
     </Section>

@@ -36,10 +36,33 @@ const breadcrumbs = [
   { label: page.breadcrumbLabel },
 ];
 
+// The page is two things at once: a tool and a checked reference. The WebPage
+// node describes the reference (with the official sources as `citation`), and
+// the WebApplication node describes the generator the page hosts.
+const appId = `${url}#webapplication`;
 const jsonLd = [
   {
     '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.meta.title,
+    description: page.meta.description,
+    inLanguage: 'en',
+    dateModified: country.verifiedOn,
+    isPartOf: { '@id': new URL('/#website', siteUrl).href },
+    mainEntity: { '@id': appId },
+    about: [
+      { '@type': 'Thing', name: `${country.name} invoicing` },
+      { '@type': 'Thing', name: country.tax.name },
+      { '@type': 'Thing', name: `${country.name} tax invoice requirements` },
+    ],
+    citation: sources.map((source) => source.url),
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'WebApplication',
+    '@id': appId,
     name: page.meta.title,
     description: page.meta.description,
     url,
@@ -47,6 +70,8 @@ const jsonLd = [
     operatingSystem: 'Any',
     browserRequirements: 'Requires JavaScript',
     isAccessibleForFree: true,
+    inLanguage: 'en',
+    dateModified: country.verifiedOn,
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -68,6 +93,12 @@ const jsonLd = [
     title={page.meta.title}
     description={page.meta.intro}
     breadcrumbs={breadcrumbs}
+    verified={{
+      label: 'Tax rules checked',
+      date: country.verifiedOn,
+      formatted: formatDate(country.verifiedOn, { currency: country.currency }),
+      href: '#sources',
+    }}
   >
     <div id="generator" class="scroll-mt-24">
       <GeneratorShell>
@@ -195,7 +226,20 @@ const jsonLd = [
         </h2>
         <p class="text-ink-soft mt-3 max-w-3xl">
           Every tax claim on this page is checked against the source below. The date above is the
-          day this page was last verified against them.
+          day this page was last verified against them. For the other markets, see the{' '}
+          <a
+            href="/countries/"
+            class="text-ink font-medium underline decoration-line-strong underline-offset-2 hover:text-accent-strong"
+          >
+            invoice rules by country
+          </a>{' '}
+          comparison, and for e-invoicing deadlines and retention periods see the{' '}
+          <a
+            href="/resources/e-invoicing-and-record-keeping/"
+            class="text-ink font-medium underline decoration-line-strong underline-offset-2 hover:text-accent-strong"
+          >
+            e-invoicing and record-keeping reference
+          </a>.
         </p>
         <ul class="mt-5 grid max-w-3xl gap-4">
           {sources.map((source) => (
