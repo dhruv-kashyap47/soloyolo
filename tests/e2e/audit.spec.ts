@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
 
 import { ROUTES } from './routes';
 
@@ -6,8 +6,12 @@ import { ROUTES } from './routes';
  * P5-09 / Gate 5: every route ships its own metadata, one h1 and a heading
  * outline that does not skip a level, and every internal link resolves.
  *
- * These are site-wide audits rather than per-page copies: one test walks all
- * routes so a duplicate title or description anywhere fails the build.
+ * The per-route checks load each page in a real browser. The site-wide
+ * aggregation (duplicate metadata, broken links, orphans) reads the built
+ * HTML over HTTP instead: one test that navigated all 41 routes used to run
+ * past Playwright's 30 second test timeout in WebKit, even though every page
+ * was healthy. Static HTML is also the right source for link and metadata
+ * aggregation, and keeps those checks fast and deterministic.
  */
 
 interface PageMetadata {
@@ -26,10 +30,39 @@ async function readMetadata(page: Page, route: string): Promise<PageMetadata> {
   };
 }
 
-test('every route has unique, complete metadata and one heading outline', async ({ page }) => {
-  const seen: PageMetadata[] = [];
+/**
+ * Fetch a built page and fail with the route in the message if the build did
+ * not emit it. The preview server serves `dist`, so this is the same document
+ * the browser tests load.
+ */
+async function fetchHtml(request: APIRequestContext, route: string): Promise<string> {
+  const response = await request.get(route);
+  expect(response.status(), `status on ${route}`).toBe(200);
+  return response.text();
+}
 
-  for (const route of ROUTES) {
+/** Read one double-quoted attribute from the first tag matching `tag`. */
+function readAttribute(html: string, tag: RegExp, attribute: string): string {
+  const element = tag.exec(html)?.[0] ?? '';
+  return new RegExp(`\\b${attribute}="([^"]*)"`).exec(element)?.[1] ?? '';
+}
+
+/** Read the document title from the built HTML. */
+function readTitle(html: string): string {
+  return /<title>([\s\S]*?)<\/title>/.exec(html)?.[1] ?? '';
+}
+
+function readBuiltMetadata(html: string, route: string): PageMetadata {
+  return {
+    route,
+    title: readTitle(html),
+    description: readAttribute(html, /<meta\s+name="description"[^>]*>/i, 'content'),
+    canonical: readAttribute(html, /<link\s+rel="canonical"[^>]*>/i, 'href'),
+  };
+}
+
+for (const route of ROUTES) {
+  test(`${route} has complete metadata and one heading outline`, async ({ page }) => {
     await page.goto(route);
 
     const metadata = await readMetadata(page, route);
@@ -56,8 +89,24 @@ test('every route has unique, complete metadata and one heading outline', async 
         `no skipped heading level on ${route} around h${previous} -> h${current}`,
       ).toBeLessThanOrEqual(previous + 1);
     }
+  });
+}
 
-    seen.push(metadata);
+test('every route has unique, complete metadata', async ({ request }) => {
+  const seen: PageMetadata[] = [];
+
+  for (const route of ROUTES) {
+    seen.push(readBuiltMetadata(await fetchHtml(request, route), route));
+  }
+
+  for (const entry of seen) {
+    expect(entry.title, `title on ${entry.route}`).toContain('soloyolo');
+    expect(entry.description.length, `description length on ${entry.route}`).toBeGreaterThanOrEqual(
+      50,
+    );
+    expect(entry.canonical, `canonical on ${entry.route}`).toMatch(
+      new RegExp(`${entry.route.replaceAll('/', '\\/')}$`),
+    );
   }
 
   const titles = seen.map((entry) => entry.title);
@@ -70,16 +119,14 @@ test('every route has unique, complete metadata and one heading outline', async 
   expect(new Set(canonicals).size, 'unique canonicals').toBe(canonicals.length);
 });
 
-test('every internal link resolves and every route has an inbound link', async ({ page }) => {
+test('every internal link resolves and every route has an inbound link', async ({ request }) => {
   const linksByRoute = new Map<string, Set<string>>();
   const allTargets = new Set<string>();
 
   for (const route of ROUTES) {
-    await page.goto(route);
-
-    const hrefs = await page
-      .locator('a[href]')
-      .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href') ?? ''));
+    const html = await fetchHtml(request, route);
+    const hrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((match) => match[1] ?? '');
+    expect(hrefs.length, `anchors on ${route}`).toBeGreaterThan(0);
 
     const targets = new Set<string>();
     for (const href of hrefs) {
@@ -98,7 +145,7 @@ test('every internal link resolves and every route has an inbound link', async (
     if (checked.has(target)) continue;
     checked.add(target);
 
-    const response = await page.request.get(target, { maxRedirects: 5 });
+    const response = await request.get(target, { maxRedirects: 5 });
     expect(response.status(), `internal link ${target} resolves`).toBeLessThan(400);
   }
 
