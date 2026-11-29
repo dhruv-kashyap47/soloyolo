@@ -7,15 +7,28 @@ test('robots.txt allows crawling and points at the sitemap', async ({ request })
   const body = await response.text();
   expect(body).toContain('User-agent: *');
   expect(body).toContain('Allow: /');
-  expect(body).toContain('User-agent: Googlebot');
-  expect(body).toContain('User-agent: Bingbot');
-  expect(body).toContain('User-agent: GPTBot');
-  expect(body).toContain('User-agent: ClaudeBot');
-  expect(body).toContain('User-agent: PerplexityBot');
-  expect(body).toContain('User-agent: Google-Extended');
-  expect(body).toContain('Sitemap: https://');
-  expect(body).toContain('/sitemap.xml');
-  expect(body).toContain('/sitemap-index.xml');
+  for (const crawler of [
+    'Googlebot',
+    'Bingbot',
+    'GPTBot',
+    'ClaudeBot',
+    'PerplexityBot',
+    'Google-Extended',
+    'Applebot-Extended',
+  ]) {
+    expect(body).toContain(`User-agent: ${crawler}\nAllow: /`);
+  }
+
+  // Nothing may be disallowed: this site has no private paths.
+  expect(body).not.toMatch(/^\s*Disallow:/m);
+
+  // Exactly one sitemap, the canonical /sitemap.xml. A second declaration only
+  // splits the Search Console report.
+  const sitemapLines = body
+    .split(/\r?\n/)
+    .filter((line) => line.trimStart().startsWith('Sitemap:'));
+  expect(sitemapLines).toHaveLength(1);
+  expect(sitemapLines[0]?.trim()).toMatch(/^Sitemap: https?:\/\/\S+\/sitemap\.xml$/);
 });
 
 test('sitemap.xml is a valid URL set', async ({ request }) => {

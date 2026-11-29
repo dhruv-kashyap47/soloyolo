@@ -108,8 +108,13 @@ export async function checkProductionBuild({
   if (!robots.includes(`Sitemap: ${site}/sitemap.xml`)) {
     problems.push(`robots.txt: missing Sitemap: ${site}/sitemap.xml`);
   }
-  if (!robots.includes(`Sitemap: ${site}/sitemap-index.xml`)) {
-    warnings.push(`robots.txt: missing the legacy Sitemap: ${site}/sitemap-index.xml`);
+  // One canonical sitemap only: a second declaration is the same URL set twice,
+  // which splits the Search Console sitemap report.
+  const sitemapLines = robots
+    .split(/\r?\n/)
+    .filter((line) => line.trimStart().startsWith('Sitemap:'));
+  if (sitemapLines.length > 1) {
+    problems.push(`robots.txt: declares ${sitemapLines.length} sitemaps, expected 1`);
   }
 
   if (!(await exists(join(dist, 'sitemap.xml')))) {

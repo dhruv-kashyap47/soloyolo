@@ -22,8 +22,8 @@ this file covers the steps that happen after the build is live.
 
 4. Confirm the built HTML still has one `<h1>` per page, unique titles and
    descriptions, canonical URLs ending in `/`, and no `noindex` outside `/404/`.
-5. Confirm `/robots.txt` allows crawling and points at
-   `https://soloyolotools.com/sitemap.xml` (and the `/sitemap-index.xml` alias).
+5. Confirm `/robots.txt` allows crawling for every crawler group and declares
+   just `https://soloyolotools.com/sitemap.xml`.
 6. Confirm `/sitemap.xml` lists the 39 indexable pages and not the 404.
 7. Confirm every page has exactly one Google tag (`GTM-NJMCB9BQ`), that
    production responses do not carry `X-Robots-Tag: noindex`, and that
@@ -43,8 +43,9 @@ this file covers the steps that happen after the build is live.
 ## Search Console
 
 1. Verify the domain property for `soloyolotools.com`.
-2. Submit `https://soloyolotools.com/sitemap.xml` (the index alias is also
-   available at `/sitemap-index.xml`).
+2. Submit `https://soloyolotools.com/sitemap.xml` only. The index at
+   `/sitemap-index.xml` stays reachable, but one submission keeps the report
+   readable.
 3. Inspect and request indexing for the priority pages:
    - `/`
    - `/calculators/`

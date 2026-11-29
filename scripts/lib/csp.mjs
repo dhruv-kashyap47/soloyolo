@@ -278,6 +278,17 @@ export function renderHeaders({ csp, extraHeaders = [], siteUrl = null, reportUr
       headers: [['X-Robots-Tag', 'noindex']],
     })),
     {
+      // robots.txt and the sitemap decide what Google may crawl, so they must
+      // never be served stale from the edge: a cached copy keeps Search Console
+      // reporting "blocked by robots.txt" long after the file was fixed.
+      path: '/robots.txt',
+      headers: [['Cache-Control', 'public, max-age=0, must-revalidate']],
+    },
+    {
+      path: '/sitemap.xml',
+      headers: [['Cache-Control', 'public, max-age=0, must-revalidate']],
+    },
+    {
       path: '/_astro/*',
       headers: [['Cache-Control', 'public, max-age=31536000, immutable']],
     },

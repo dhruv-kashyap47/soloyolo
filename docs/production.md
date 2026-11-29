@@ -272,8 +272,9 @@ https://www.soloyolotools.com/*  →  https://soloyolotools.com/$1  301
 1. Add a **Domain property** for `soloyolotools.com`.
 2. Verify with the DNS TXT record (Cloudflare DNS), not a meta tag, so preview
    deployments do not need a token.
-3. Submit `https://soloyolotools.com/sitemap.xml` (and optionally the
-   `/sitemap-index.xml` alias).
+3. Submit `https://soloyolotools.com/sitemap.xml` only. `/sitemap-index.xml`
+   stays reachable for crawlers that follow it, but submitting both splits the
+   Sitemaps report in two for the same URL set.
 4. Confirm `robots.txt` points at the same sitemap and that the sitemap contains
    only the production origin (`check-production-build.mjs` enforces this).
 5. Do not add a verification meta tag. The only client script is the approved,
