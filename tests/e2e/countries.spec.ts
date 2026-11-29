@@ -454,7 +454,15 @@ test.describe('the Switzerland invoice pages', () => {
       'href',
       'https://www.estv.admin.ch/en/vat-rates-switzerland',
     );
-    await expect(page.getByText(/29 November 2026/).first()).toBeVisible();
+    // Scope to the ballot note: the invoice preview also prints a
+    // "29 November 2026" issue date, and that sheet is collapsed on mobile.
+    await expect(
+      page
+        .getByText(
+          /The ballot on 29 November 2026 could change the standard and accommodation rates from 2028/,
+        )
+        .first(),
+    ).toBeVisible();
   });
 });
 
