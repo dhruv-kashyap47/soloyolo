@@ -752,6 +752,7 @@ footer.closing {
   max-width: 100%;
   height: auto;
   margin-bottom: 0.625rem;
+  color: #fff;
   filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.45));
 }
 
@@ -802,6 +803,56 @@ footer.closing {
 .footer-promo:hover .footer-promo__cta svg,
 .footer-promo:focus-visible .footer-promo__cta svg {
   transform: translate(1px, -1px);
+}
+
+/*
+ * Hostinger wears its own violet on the same card: a low glow from the
+ * bottom-left, a faint server-grid texture, and a lit edge in brand tint.
+ * The card stays legible in both themes because it paints its own surface.
+ */
+.footer-promo--hostinger {
+  background-image:
+    radial-gradient(120% 140% at 0% 100%, rgb(103 61 230 / 0.34), transparent 62%),
+    radial-gradient(70% 90% at 4% 0%, rgb(129 90 255 / 0.2), transparent 58%),
+    radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px),
+    radial-gradient(90% 100% at 92% 0%, rgb(158 122 255 / 0.16), transparent 55%),
+    linear-gradient(180deg, #141020 0%, #0a0912 100%);
+  background-size:
+    auto,
+    auto,
+    14px 14px,
+    auto,
+    auto;
+}
+
+.footer-promo--hostinger .footer-promo__logo {
+  width: 10rem;
+  transition: color 200ms ease;
+}
+
+.footer-promo--hostinger:hover .footer-promo__logo,
+.footer-promo--hostinger:focus-visible .footer-promo__logo {
+  color: #d9ccff;
+}
+
+.footer-promo--hostinger::before {
+  background: linear-gradient(90deg, transparent, rgb(190 164 255 / 0.6), transparent);
+}
+
+.footer-promo--hostinger:hover,
+.footer-promo--hostinger:focus-visible {
+  border-color: rgb(190 164 255 / 0.42);
+}
+
+.footer-promo--hostinger .footer-promo__cta {
+  border-color: rgb(190 164 255 / 0.4);
+  color: #c9b8ff;
+}
+
+.footer-promo--hostinger:hover .footer-promo__cta,
+.footer-promo--hostinger:focus-visible .footer-promo__cta {
+  border-color: #c9b8ff;
+  color: #e6ddff;
 }
 
 /* Phones: the consent card is a compact strip along the bottom edge, so it

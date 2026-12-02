@@ -5,6 +5,7 @@ import { TOOLS } from '@/lib/tools';
 import { SITE } from '@/config/site';
 import wordmarkLarge from '@/assets/brand/wordmark-footer-hd.webp';
 import pdfshushLogo from '@/assets/brand/pdfshush-logo.webp';
+import HostingerLogo from '@/assets/brand/hostinger-logo.svg';
 
 const liveCalculators = TOOLS.filter((tool) => tool.kind === 'calculator' && tool.live);
 const liveGenerators = TOOLS.filter((tool) => tool.kind === 'generator' && tool.live);
@@ -17,6 +18,29 @@ const year = new Date().getFullYear();
     <div class="grid grid-cols-12 gap-x-6 gap-y-8">
       <div class="col-span-12 sm:col-span-6 lg:col-span-4">
         <div class="footer-promos">
+          <a
+            class="footer-promo footer-promo--hostinger"
+            href="https://www.hostinger.com/in?REFERRALCODE=XNY7468DHU1R"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            <HostingerLogo class="footer-promo__logo" aria-hidden="true" focusable="false" />
+            <span class="footer-promo__title">Hosting, domains and email that just work.</span>
+            <span class="footer-promo__cta">
+              Explore Hostinger
+              <svg width="13" height="13" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 3.5h7v7M11.25 3.75 3.75 11.25"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+            </span>
+            <span class="sr-only">(opens hostinger.com in a new tab)</span>
+          </a>
+
           <a
             class="footer-promo"
             href="https://pdfshush.com/"
