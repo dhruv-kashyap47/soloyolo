@@ -1,6 +1,11 @@
 allowBuilds:
   esbuild: true
   workerd: true
+overrides:
+  # miniflare pins ws 8.21.0, which is in the affected range of
+  # GHSA-37g9-w4hg-h9qr (memory exhaustion via unbounded pong responses).
+  # 8.23.1 is the patched patch release.
+  'ws@<8.23.0': 8.23.1
 minimumReleaseAgeExclude:
   - '@astrojs/markdown-satteri@0.4.10'
   - '@astrojs/preact-renderer@0.1.3'
