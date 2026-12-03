@@ -11,6 +11,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
+import { canonicalProblems, distFileForPath, parseRedirects } from './lib/canonical.mjs';
 import { checkHeaders } from './lib/headers.mjs';
 
 const DIST = 'dist';
@@ -64,6 +65,13 @@ export async function checkProductionBuild({
   const problems = [];
   const warnings = [];
 
+  let redirects = new Map();
+  try {
+    redirects = parseRedirects(await readFile(join(dist, '_redirects'), 'utf8'));
+  } catch {
+    // Reported as a missing asset below.
+  }
+
   for (const file of await xmlFiles(dist)) {
     const xml = await readFile(file, 'utf8');
     for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
@@ -85,11 +93,38 @@ export async function checkProductionBuild({
     const page = await readFile(file, 'utf8');
     const is404 = file.endsWith('404.html');
     const robotsMeta = /<meta\s+name="robots"\s+content="([^"]*)"/i.exec(page)?.[1] ?? '';
+    const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(page)?.[1] ?? '';
 
     if (is404) {
       if (!/noindex/i.test(robotsMeta)) problems.push(`${file}: 404 is missing noindex`);
-    } else if (/noindex/i.test(robotsMeta)) {
-      problems.push(`${file}: accidental noindex on an indexable page`);
+      // A canonical on a 404 would point crawlers at a URL that is not a page.
+      // The only acceptable value is the error page's own address.
+      if (canonical && canonical !== `${site}/404`) {
+        problems.push(`${file}: 404 canonical must be absent or ${site}/404, found ${canonical}`);
+      }
+    } else {
+      if (/noindex/i.test(robotsMeta)) {
+        problems.push(`${file}: accidental noindex on an indexable page`);
+      }
+      if (!canonical) {
+        problems.push(`${file}: missing canonical`);
+      } else {
+        for (const problem of canonicalProblems({ canonical, site, redirects })) {
+          problems.push(`${file}: ${problem}`);
+        }
+
+        let pathname = null;
+        try {
+          // eslint-disable-next-line no-undef
+          pathname = new URL(canonical).pathname;
+        } catch {
+          // canonicalProblems already reported the invalid URL.
+        }
+        const relative = pathname ? distFileForPath(pathname) : null;
+        if (!relative || !(await exists(join(dist, relative)))) {
+          problems.push(`${file}: canonical has no built page: ${canonical}`);
+        }
+      }
     }
 
     const gtmCount = (page.match(/googletagmanager\.com\/gtm\.js/gi) ?? []).length;

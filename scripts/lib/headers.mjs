@@ -3,7 +3,7 @@
  * filesystem access here: the production and preview artifact checks share
  * these rules.
  */
-import { PAGES_DEV_NOINDEX_PATTERNS } from './csp.mjs';
+import { ERROR_PAGE_PATTERNS, PAGES_DEV_NOINDEX_PATTERNS } from './csp.mjs';
 
 /**
  * The headers of one `_headers` rule block, keyed by lowercase header name.
@@ -84,6 +84,22 @@ export function checkHeaders({ headers, siteUrl }) {
     if (!block) {
       problems.push(`_headers: missing the *.pages.dev noindex rule ${pattern}`);
       continue;
+    }
+    if (!/^noindex$/i.test(block.headers['x-robots-tag'] ?? '')) {
+      problems.push(`_headers: ${pattern} is not X-Robots-Tag: noindex`);
+    }
+  }
+
+  // The error page must override the site-wide indexable header. Detaching the
+  // earlier value is what lets the later noindex win on Cloudflare Pages.
+  for (const pattern of ERROR_PAGE_PATTERNS) {
+    const block = headerBlock(headers, pattern);
+    if (!block) {
+      problems.push(`_headers: missing the 404 noindex rule ${pattern}`);
+      continue;
+    }
+    if (!block.detached.has('x-robots-tag')) {
+      problems.push(`_headers: ${pattern} does not detach the inherited X-Robots-Tag`);
     }
     if (!/^noindex$/i.test(block.headers['x-robots-tag'] ?? '')) {
       problems.push(`_headers: ${pattern} is not X-Robots-Tag: noindex`);

@@ -21,7 +21,9 @@ this file covers the steps that happen after the build is live.
    ```
 
 4. Confirm the built HTML still has one `<h1>` per page, unique titles and
-   descriptions, canonical URLs ending in `/`, and no `noindex` outside `/404/`.
+   descriptions, canonical URLs ending in `/`, and no `noindex` outside the 404
+   page. The 404 carries `noindex` and no canonical: a canonical on an error
+   page only points crawlers at a URL that is not a real page.
 5. Confirm `/robots.txt` allows crawling for every crawler group and declares
    just `https://soloyolotools.com/sitemap.xml`.
 6. Confirm `/sitemap.xml` lists the 39 indexable pages and not the 404.
@@ -38,7 +40,10 @@ this file covers the steps that happen after the build is live.
    - `/uk/vat-invoice/` → `/uk/vat-invoice-generator/`
    - the other documented legacy paths.
 3. Request a non-existent path and confirm the custom 404 page returns a 404
-   status and carries `noindex, nofollow`.
+   status, carries `noindex, nofollow`, and has no `<link rel="canonical">`.
+   Confirm `/404/` redirects to `/404` (the error page's only real address).
+4. Confirm the production 404 response carries `X-Robots-Tag: noindex` and not
+   the site-wide `index, follow` value (`curl -sI https://soloyolotools.com/404`).
 
 ## Search Console
 
@@ -59,6 +64,22 @@ this file covers the steps that happen after the build is live.
    - no canonical points at a different URL;
    - no duplicate title or description warnings.
 5. Submit the same sitemap to Bing Webmaster Tools.
+
+### Resolving the Coverage reasons
+
+Search Console's **Page indexing** report groups every URL it knows into a
+reason. These are the code-side fixes and the matching report actions.
+
+| Reason                                    | What it means here                                                                                                                                                                                                          | Code fix                                                                                                                                                                                      | Search Console action                                                                           |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Page with redirect**                    | A URL Google knows redirects to another URL. The canonical target itself must return 200. The old failure was `/404/`: the 404 canonical pointed at it, and the file only exists at `/404`, so `/404/` answered with a 308. | The 404 has no canonical; `/404/` is an explicit 301 to `/404`; `check-production-build.mjs` rejects any canonical that is a `_redirects` source or has no built page.                        | **Validate fix**. Do not resubmit the redirecting URL.                                          |
+| **Indexed, though blocked by robots.txt** | Google indexed a URL while its last fetched `robots.txt` disallowed it, usually because the domain served a different robots file before launch. The live file allows every path and every named crawler.                   | The generated `/robots.txt` still has no `Disallow`; `tests/e2e/seo.spec.ts` and `check-production-build.mjs` fail if one appears. The 404 is excluded by `noindex`, not by `robots.txt`.     | **Validate fix**, then URL-inspect one affected URL.                                            |
+| **Discovered – currently not indexed**    | Google knows the URL from the sitemap/internal links but has not crawled it yet. Common on a new site with a low crawl budget; it is a queue, not an error.                                                                 | Every page is one or two clicks from the footer/tool hubs, the sitemap is a single URL set, and `lastmod` is only stamped where a page declares a real `dateModified` (never the build date). | Use **URL Inspection → Request indexing** for the priority pages, then wait for the next crawl. |
+
+Do not "fix" a redirecting legacy URL by deleting the redirect: keep the 301 so
+the old link keeps working, and let the destination be the indexed URL. The
+build check only rejects a _canonical_ that redirects, which is the case that
+actually prevents the intended URL from being indexed.
 
 ## Rich results and social previews
 

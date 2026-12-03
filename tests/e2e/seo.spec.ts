@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { ROUTES } from './routes';
 
 test('robots.txt allows crawling and points at the sitemap', async ({ request }) => {
   const response = await request.get('/robots.txt');
@@ -115,9 +116,26 @@ test('the Google tag is present but not requested before analytics consent', asy
   }
 });
 
-test('404 page is excluded from indexing', async ({ page }) => {
+test('404 page is excluded from indexing and has no canonical', async ({ page }) => {
   await page.goto('/does-not-exist/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  // A canonical on an error page points crawlers at a URL that is not a page,
+  // and `/404/` is a redirect. The error page relies on noindex alone.
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+test('every indexable route has a self-referential canonical', async ({ request }) => {
+  for (const route of ROUTES) {
+    const response = await request.get(route);
+    expect(response.status(), `${route} should return 200`).toBe(200);
+
+    const html = await response.text();
+    const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/.exec(html)?.[1];
+    expect(canonical, `${route} should declare a canonical`).toBeTruthy();
+    expect(new URL(canonical as string).pathname, `${route} canonical should match the route`).toBe(
+      route,
+    );
+  }
 });
 
 test('pages use trailing-slash URLs consistently', async ({ page, request }) => {
