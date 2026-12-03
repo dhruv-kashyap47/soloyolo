@@ -14,12 +14,13 @@ interface Props {
   description: string;
   path: string;
   noindex?: boolean;
+  noCanonical?: boolean;
   type?: 'website' | 'article';
   image?: string;
   jsonLd?: readonly Record<string, unknown>[];
 }
 
-const { title, description, path, noindex, type, image, jsonLd } = Astro.props;
+const { title, description, path, noindex, noCanonical, type, image, jsonLd } = Astro.props;
 
 // AdSense is only wired when a publisher id is configured, and the script is
 // injected from the client only after consent (ConsentBanner). It never blocks
@@ -154,6 +155,7 @@ const baseJsonLd = [organisation, website, ...(jsonLd ?? [])];
       description={description}
       path={path}
       noindex={noindex}
+      noCanonical={noCanonical}
       type={type}
       image={image}
       jsonLd={baseJsonLd}

@@ -211,6 +211,12 @@ export const PAGES_DEV_NOINDEX_PATTERNS = [
   'https://:version.:project.pages.dev/*',
 ];
 
+/**
+ * The error page has no canonical URL of its own, so every spelling of it must
+ * stay out of the index even when a crawler guesses the path directly.
+ */
+export const ERROR_PAGE_PATTERNS = ['/404', '/404/', '/404.html'];
+
 /** @param {string} host @returns {boolean} */
 function isPagesDevHost(host) {
   return host === 'pages.dev' || host.endsWith('.pages.dev');
@@ -276,6 +282,17 @@ export function renderHeaders({ csp, extraHeaders = [], siteUrl = null, reportUr
     ...PAGES_DEV_NOINDEX_PATTERNS.map((path) => ({
       path,
       headers: [['X-Robots-Tag', 'noindex']],
+    })),
+    // The error page is reached by guessing a URL as well as by a real 404, so
+    // it must never inherit the site-wide `index, follow` header. Detach the
+    // earlier value first, then assert noindex so the header agrees with the
+    // page's own <meta name="robots">.
+    ...ERROR_PAGE_PATTERNS.map((path) => ({
+      path,
+      headers: [
+        ['! X-Robots-Tag', null],
+        ['X-Robots-Tag', 'noindex'],
+      ],
     })),
     // No cache rule for /robots.txt or /sitemap.xml. Cloudflare Pages pins
     // /robots.txt to `max-age=14400, must-revalidate` and ignores `_headers`

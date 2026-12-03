@@ -138,7 +138,8 @@ Run after the first production deploy, in order. Record the date and result in
       page (`scripts/uptime-probe.mjs`).
 - [x] `/sitemap.xml`, `/sitemap-index.xml` and `/robots.txt` use the production
       origin.
-- [ ] `/404.html` is served for an unknown path and is `noindex`.
+- [ ] `/404.html` is served for an unknown path, is `noindex`, has no canonical,
+      and `/404/` redirects to `/404`.
 - [ ] One calculator, one generator, quote/reminder/receipt previews and a real
       print/PDF work on desktop and a phone.
 - [ ] Theme toggle, mobile menu and Cmd/Ctrl+K palette work.

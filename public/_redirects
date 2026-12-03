@@ -40,4 +40,10 @@
 /ca/gst-hst-invoice /ca/gst-hst-invoice-generator/ 301
 /ca/gst-hst-invoice/ /ca/gst-hst-invoice-generator/ 301
 
+# The error page is a single file served at /404. Collapse the trailing-slash
+# and `.html` spellings explicitly so a crawler never sees a canonical (or a
+# link) that redirects.
+/404/ /404 301
+/404.html /404 301
+
 # Unknown paths fall through to the static 404 page.

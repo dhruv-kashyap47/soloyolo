@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import allowlist from '../../config/third-party.json';
 import {
   buildCsp,
+  ERROR_PAGE_PATTERNS,
   inlineScriptHashes,
   inlineStyleHashes,
   normalizeOrigins,
@@ -9,7 +10,7 @@ import {
   renderHeaders,
   SECURITY_HEADERS,
 } from '../../scripts/lib/csp.mjs';
-import { checkHeaders } from '../../scripts/lib/headers.mjs';
+import { checkHeaders, headerBlock } from '../../scripts/lib/headers.mjs';
 import { describe, expect, it } from 'vitest';
 
 const sha = (text: string) =>
@@ -214,6 +215,32 @@ describe('approved Google tag policy', () => {
 
     expect(checkHeaders({ headers: file, siteUrl: 'https://soloyolo.pages.dev' })).toContain(
       '_headers: a preview build for soloyolo.pages.dev must not assert index, follow',
+    );
+  });
+
+  it('detaches the site-wide header and forces the error page to noindex', () => {
+    const file = renderHeaders({
+      csp: buildCsp({ analytics }),
+      siteUrl: 'https://soloyolotools.com',
+    });
+
+    for (const pattern of ERROR_PAGE_PATTERNS) {
+      const block = headerBlock(file, pattern);
+      expect(block?.detached.has('x-robots-tag'), `${pattern} should detach X-Robots-Tag`).toBe(
+        true,
+      );
+      expect(block?.headers['x-robots-tag'], `${pattern} should be noindex`).toBe('noindex');
+    }
+  });
+
+  it('reports a missing error-page noindex rule', () => {
+    const file = renderHeaders({
+      csp: buildCsp({ analytics }),
+      siteUrl: 'https://soloyolotools.com',
+    }).replace(/\n\/404\/*\n(?: {2}[^\n]*\n)+/g, '');
+
+    expect(checkHeaders({ headers: file, siteUrl: 'https://soloyolotools.com' })).toContain(
+      '_headers: missing the 404 noindex rule /404',
     );
   });
 

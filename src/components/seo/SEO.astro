@@ -6,6 +6,12 @@ interface Props {
   description: string;
   path: string;
   noindex?: boolean;
+  /**
+   * Omit `<link rel="canonical">`. Only error pages use this: a canonical on a
+   * 404 points crawlers at a URL that is not a real page, and the error page is
+   * already excluded with `noindex`.
+   */
+  noCanonical?: boolean;
   type?: 'website' | 'article';
   /** Optional per-page social card, relative to the site root. */
   image?: string;
@@ -17,13 +23,14 @@ const {
   description,
   path,
   noindex = false,
+  noCanonical = false,
   type = 'website',
   image,
   jsonLd = [],
 } = Astro.props;
 
 const site = Astro.site ?? new URL(SITE.url);
-const canonical = new URL(path, site).href;
+const pageUrl = new URL(path, site).href;
 const fullTitle = title.toLowerCase().includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const ogImage = new URL(image ?? '/og.jpg', site).href;
 const ogImageAlt = image
@@ -33,7 +40,7 @@ const ogImageAlt = image
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{noCanonical ? null : <link rel="canonical" href={pageUrl} />}
 {noindex ? (
   <meta name="robots" content="noindex, nofollow" />
 ) : (
@@ -44,7 +51,7 @@ const ogImageAlt = image
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+<meta property="og:url" content={pageUrl} />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:type" content="image/jpeg" />
