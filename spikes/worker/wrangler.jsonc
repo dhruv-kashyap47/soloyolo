@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/wrangler.json",
+  "name": "soloyolo-api-spike",
+  "main": "index.ts",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": true,
+  "vars": {
+    "GOOGLE_ISSUER": "https://accounts.google.com",
+    "GOOGLE_JWKS_URL": "https://www.googleapis.com/oauth2/v3/certs",
+    "SESSION_DOMAIN": ""
+  }
+}

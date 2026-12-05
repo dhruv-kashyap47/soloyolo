@@ -31,13 +31,13 @@ const groups = [
   {groups.map((group) => (
     <section class="tool-group" aria-labelledby={`tool-group-${group.id}`}>
       <header class="tool-group-head">
-        <div>
+        <div class="tool-group-intro">
           <p class="tool-group-label">{group.label}</p>
           <h3 id={`tool-group-${group.id}`}>{group.title}</h3>
+          <p class="tool-group-note">{group.note}</p>
         </div>
         <span class="tool-group-count">{String(group.tools.length).padStart(2, '0')}</span>
       </header>
-      <p class="tool-group-note">{group.note}</p>
 
       <ul class="tool-list">
         {group.tools.map((tool) => (

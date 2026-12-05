@@ -313,24 +313,34 @@ test('the home directory lists all twelve tools in two clear groups', async ({ p
   const layout = await page.evaluate(() => {
     const directory = document.querySelector<HTMLElement>('.tool-directory');
     if (!directory) throw new Error('tool directory missing');
-    const style = getComputedStyle(directory);
-    const groups = Array.from(directory.querySelectorAll('.tool-group')).map((group) => ({
-      title: group.querySelector('h3')?.textContent?.trim() ?? '',
-      tools: group.querySelectorAll('.tool-link').length,
-    }));
+    const groups = Array.from(directory.querySelectorAll<HTMLElement>('.tool-group')).map(
+      (group) => {
+        const list = group.querySelector<HTMLElement>('.tool-list');
+        if (!list) throw new Error('tool list missing');
+        return {
+          title: group.querySelector('h3')?.textContent?.trim() ?? '',
+          tools: group.querySelectorAll('.tool-link').length,
+          width: Math.round(group.getBoundingClientRect().width),
+          toolColumns: getComputedStyle(list).gridTemplateColumns.split(' ').length,
+        };
+      },
+    );
     return {
-      columns: style.gridTemplateColumns.split(' ').length,
+      directoryColumns: getComputedStyle(directory).gridTemplateColumns.split(' ').length,
       groups,
       toolCount: document.querySelectorAll('.tool-link').length,
       overflowX: document.documentElement.scrollWidth > window.innerWidth,
     };
   });
 
-  // Two visible groups, all twelve tools as rows, nothing spilling sideways.
-  expect(layout.columns).toBe(2);
+  // Two full-width groups with matching two-column tool grids, so the eight
+  // calculators and four generators read as evenly weighted halves.
+  expect(layout.directoryColumns).toBe(1);
   expect(layout.groups).toHaveLength(2);
   expect(layout.groups[0]?.tools).toBe(8);
   expect(layout.groups[1]?.tools).toBe(4);
+  expect(layout.groups.every((group) => group.toolColumns === 2)).toBe(true);
+  expect(layout.groups[0]?.width).toBe(layout.groups[1]?.width);
   expect(layout.toolCount).toBe(12);
   expect(layout.overflowX).toBe(false);
 });

@@ -4,6 +4,9 @@ dist/
 .env
 .env.*
 !.env.example
+spikes/**/*.db
+spikes/worker/.dev.vars
+.wrangler/
 .DS_Store
 Thumbs.db
 *.log

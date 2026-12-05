@@ -17,6 +17,8 @@ export default [
       '.taste-skill/',
       '.agents/',
       '.playwright-mcp/',
+      '.wrangler/',
+      '**/.wrangler/',
       // the dealt moment's kit files, copied verbatim into public/ (never edited)
       'public/assets/moments/',
     ],

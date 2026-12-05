@@ -5995,9 +5995,11 @@ html:not([data-page='home']) .ad-slot-infeed {
   contain-intrinsic-size: auto 900px;
 }
 
+/* Both groups span the same width and share one card size, so eight
+   calculators and four generators read as evenly weighted halves. */
 .tool-directory {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tile-gap);
   align-items: start;
 }
@@ -6017,8 +6019,12 @@ html:not([data-page='home']) .ad-slot-infeed {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 14px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--color-line);
+}
+
+.tool-group-intro {
+  min-width: 0;
 }
 
 .tool-group-label {
@@ -6042,29 +6048,30 @@ html:not([data-page='home']) .ad-slot-infeed {
   flex: none;
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1;
-  padding-top: 4px;
+  padding-top: 3px;
 }
 
 .tool-group-note {
-  padding: 12px 0 4px;
+  padding-top: 6px;
   color: var(--color-muted);
   font-size: 0.8125rem;
 }
 
 .tool-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--tile-gap);
 }
 
 .tool-link {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) 20px;
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
   align-items: center;
-  gap: 12px;
-  min-height: 68px;
-  padding: 10px 8px;
+  gap: 10px;
+  min-height: 78px;
+  padding: 12px 8px;
   border-bottom: 1px solid var(--color-line);
   border-radius: var(--radius-sm);
   color: var(--color-ink);
@@ -6074,7 +6081,7 @@ html:not([data-page='home']) .ad-slot-infeed {
     color 160ms ease;
 }
 
-.tool-list li:last-child .tool-link {
+.tool-list li:nth-last-child(-n + 2) .tool-link {
   border-bottom-color: transparent;
 }
 
@@ -6085,10 +6092,10 @@ html:not([data-page='home']) .ad-slot-infeed {
 .tool-icon {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--color-line);
-  border-radius: 11px;
+  border-radius: 10px;
   background: var(--color-canvas);
   color: var(--color-accent-strong);
 }
@@ -6244,10 +6251,6 @@ html:not([data-page='home']) .ad-slot-infeed {
 }
 
 @media (max-width: 900px) {
-  .tool-directory {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .proof-grid > .tile-invoice,
   .proof-grid > .tile-fees,
   .proof-grid > .tile-reminder {
@@ -6270,15 +6273,20 @@ html:not([data-page='home']) .ad-slot-infeed {
     grid-row: auto;
   }
 
-  .tool-link {
-    grid-template-columns: 34px minmax(0, 1fr) 18px;
-    gap: 10px;
-    padding-inline: 4px;
+  .tool-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .tool-icon {
-    width: 34px;
-    height: 34px;
+  .tool-list li:nth-last-child(-n + 2) .tool-link {
+    border-bottom-color: var(--color-line);
+  }
+
+  .tool-list li:last-child .tool-link {
+    border-bottom-color: transparent;
+  }
+
+  .tool-link {
+    padding-inline: 4px;
   }
 }
 
