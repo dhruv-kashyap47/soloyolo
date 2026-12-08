@@ -154,7 +154,11 @@ export default function PaymentReminderGenerator() {
     setSubmitted(true);
     const firstInvalid = fieldOrder.find((key) => errors[key]);
     if (firstInvalid) {
-      document.getElementById(firstInvalid)?.focus();
+      // On a phone the form is behind the Message tab. Bring it back before
+      // focusing the field, otherwise the visitor sees no error and focus
+      // lands on a hidden control.
+      setTab('form');
+      window.setTimeout(() => document.getElementById(firstInvalid)?.focus(), 0);
       return;
     }
     action();

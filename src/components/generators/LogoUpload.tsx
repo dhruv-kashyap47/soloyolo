@@ -109,7 +109,11 @@ export default function LogoUpload({ logoDataUrl, onChange, onError }: LogoUploa
           <p id="logo-hint" class="text-muted mt-1 text-xs leading-relaxed">
             PNG, JPEG or WebP, up to 5 MB. It is read in your browser and never uploaded.
           </p>
-          {message && <p class="text-accent-strong mt-1 text-xs">{message}</p>}
+          {message && (
+            <p class="text-accent-strong mt-1 text-xs" role="status">
+              {message}
+            </p>
+          )}
         </div>
       </div>
     </div>

@@ -142,14 +142,14 @@ export default function ProjectProfitCalculator() {
         aria-labelledby="calculator-heading"
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <p id="calculator-heading" class="text-ink text-base font-semibold">
+          <h2 id="calculator-heading" class="text-ink text-base font-semibold">
             Project numbers
-          </p>
+          </h2>
           <CurrencySelect id="currency" value={currency} onValue={setCurrency} />
         </div>
 
         <p class="text-muted mt-2 text-sm">
-          Example values are loaded. Change any field to match the project.
+          Start from these values, or change any field to match the project.
         </p>
 
         {outcome?.ok && (
@@ -159,7 +159,7 @@ export default function ProjectProfitCalculator() {
             detail={
               outcome.value.margin === null
                 ? 'No margin at zero revenue'
-                : `${outcome.value.margin.times(100).toFixed(0)}% margin after every cost`
+                : `${formatPercent(outcome.value.margin)} margin after every cost`
             }
           />
         )}

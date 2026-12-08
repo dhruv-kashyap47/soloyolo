@@ -129,9 +129,9 @@ export default function TaxCalculator() {
         aria-labelledby="calculator-heading"
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <p id="calculator-heading" class="text-ink text-base font-semibold">
+          <h2 id="calculator-heading" class="text-ink text-base font-semibold">
             Amount and tax
-          </p>
+          </h2>
           <CurrencySelect id="currency" value={currency} onValue={setCurrency} />
         </div>
 
@@ -158,7 +158,7 @@ export default function TaxCalculator() {
           </label>
           <select
             id="country"
-            class="border-line-strong bg-canvas text-ink min-h-11 rounded-lg border px-2 py-1.5 text-sm"
+            class="border-line-strong bg-canvas text-ink hover:border-ink-soft min-h-11 cursor-pointer rounded-lg border px-2 py-1.5 text-sm transition-colors"
             value={country}
             onChange={(event) => {
               const next = event.currentTarget.value;

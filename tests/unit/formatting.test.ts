@@ -146,6 +146,17 @@ describe('typed amount formatting', () => {
     expect(formatGroupedInput('4,8000')).toBe('48,000');
   });
 
+  it('keeps regrouping Indian lakh grouping while the visitor types', () => {
+    // "1,00,000" + one keystroke must become "10,00,000", not freeze at a
+    // four-digit last group that the parser then rejects.
+    expect(formatGroupedInput('1,00,0000', { decimals: true, locale: 'en-IN' })).toBe(
+      '10,00,000',
+    );
+    expect(formatGroupedInput('10,00,0000', { decimals: true, locale: 'en-IN' })).toBe(
+      '1,00,00,000',
+    );
+  });
+
   it('restores the caret after the same digit it was after', () => {
     expect(digitsBefore('80,000', 7)).toBe(5);
     expect(caretAfterDigits('80,000', 5)).toBe(6);

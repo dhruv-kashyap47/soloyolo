@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { getRegion, type RegionId } from '@/lib/prefs';import { sendEvent } from '@/lib/analytics';
+import { getRegion, type RegionId } from '@/lib/prefs';
+import { sendEvent } from '@/lib/analytics';
 import {
   ALL_COMMAND_ITEMS,
   clientPaletteItems,
@@ -294,7 +295,7 @@ export default function CommandPalette() {
     >
       {/* Backdrop */}
       <div
-        class="fixed inset-0 bg-canvas/80 backdrop-blur-md transition-opacity duration-150"
+        class="palette-backdrop fixed inset-0 bg-canvas/80 backdrop-blur-md"
         onClick={() => setIsOpen(false)}
         aria-hidden="true"
       />
@@ -302,7 +303,7 @@ export default function CommandPalette() {
       {/* Palette container */}
       <div
         ref={dialogRef}
-        class="card card-raised relative z-10 flex w-full max-w-2xl flex-col overflow-hidden border border-line-strong bg-surface shadow-2xl animate-in fade-in zoom-in-95 duration-150"
+        class="palette-panel card card-raised relative z-10 flex w-full max-w-2xl flex-col overflow-hidden border border-line-strong bg-surface shadow-2xl"
         onKeyDown={handleDialogKeyDown}
         tabIndex={-1}
       >
@@ -335,6 +336,9 @@ export default function CommandPalette() {
               setQuery((e.target as HTMLInputElement).value);
               setSelectedIndex(0);
             }}
+            role="combobox"
+            aria-label="Search tools and pages"
+            aria-expanded="true"
             aria-autocomplete="list"
             aria-controls="palette-results"
             aria-activedescendant={
@@ -366,7 +370,6 @@ export default function CommandPalette() {
           class="max-h-[60vh] overflow-y-auto p-2 divide-y divide-line/40"
           role="listbox"
           aria-label="Tools, actions and country guides"
-          tabIndex={0}
         >
           {filteredItems.length === 0 ? (
             <li class="p-8 text-center text-sm text-ink-soft">

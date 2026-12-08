@@ -13,6 +13,14 @@ import { isGroupedNumber } from '@/lib/validation/amount';
 const STILL_TYPING_GROUP = /^\d{1,3}(?:,\d{3})*,\d{4,}$/;
 
 /**
+ * The same "one keystroke past a group boundary" state in Indian grouping:
+ * `1,00,000` plus one keystroke is `1,00,0000`, where the middle groups are
+ * two digits and only the last group is over-long. The western pattern above
+ * cannot see this shape, so an INR field used to freeze at `1,00,0000`.
+ */
+const STILL_TYPING_INDIAN_GROUP = /^\d{1,3}(?:,\d{2})+,\d{4,}$/;
+
+/**
  * `Intl.NumberFormat` accepts an exact numeric string at runtime (ES2023), but
  * the TypeScript lib still declares number | bigint. The cast is only to the
  * declaration; the string is never converted to a float.
@@ -98,7 +106,12 @@ export function formatGroupedInput(
   // Anything else is left exactly as typed so validation can reject it.
   let plain = compact;
   if (plain.includes(',')) {
-    if (!isGroupedNumber(plain) && !STILL_TYPING_GROUP.test(plain)) return text;
+    if (
+      !isGroupedNumber(plain) &&
+      !STILL_TYPING_GROUP.test(plain) &&
+      !STILL_TYPING_INDIAN_GROUP.test(plain)
+    )
+      return text;
     plain = plain.replace(/,/g, '');
   }
 

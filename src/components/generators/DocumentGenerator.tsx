@@ -589,7 +589,7 @@ export default function DocumentGenerator({
                   errorId="businessWebsite-error"
                   value={values.businessWebsite}
                   placeholder="northwind.test"
-                  type="url"
+                  inputMode="url"
                   maxLength={600}
                   autocomplete="url"
                   error={errorFor('businessWebsite')}
@@ -738,7 +738,7 @@ export default function DocumentGenerator({
                   value={values.customerEmail}
                   placeholder="alex@brightcoffee.test"
                   type="email"
-                    autocomplete="email"
+                  autocomplete="email"
                   error={errorFor('customerEmail')}
                   onValue={(value) => setValue('customerEmail', value)}
                   onBlur={() => markTouched('customerEmail')}

@@ -95,7 +95,9 @@ export default function BreakEvenCalculator() {
     const { value } = outcome;
     const units = value.unitsRoundedUp.toNumber();
     const lines = [
-      `Break-even: ${units} ${units === 1 ? noun : nounPlural}`,
+      `Break-even: ${formatNumber(value.unitsRoundedUp)} ${
+        units === 1 ? noun : nounPlural
+      }`,
       `Contribution per ${noun}: ${formatCurrency(value.contributionPerUnit, currency)}`,
       `Break-even revenue: ${formatCurrency(value.revenueRounded, currency)}`,
     ];
@@ -116,7 +118,9 @@ export default function BreakEvenCalculator() {
   const unitsValue = outcome?.ok === true ? outcome.value.unitsRoundedUp.toNumber() : 0;
   const liveMessage =
     outcome?.ok === true
-      ? `Break-even: ${unitsValue} ${unitsValue === 1 ? noun : nounPlural}.`
+      ? `Break-even: ${formatNumber(outcome.value.unitsRoundedUp)} ${
+          unitsValue === 1 ? noun : nounPlural
+        }.`
       : outcome?.ok === false
         ? outcome.message
         : '';
@@ -130,9 +134,9 @@ export default function BreakEvenCalculator() {
         aria-labelledby="calculator-heading"
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <p id="calculator-heading" class="text-ink text-base font-semibold">
+          <h2 id="calculator-heading" class="text-ink text-base font-semibold">
             Costs and prices
-          </p>
+          </h2>
           <CurrencySelect id="currency" value={currency} onValue={setCurrency} />
         </div>
 

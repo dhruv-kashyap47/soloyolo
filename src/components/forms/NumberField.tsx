@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 
 import { caretAfterDigits, digitsBefore, formatGroupedInput } from '@/lib/formatting/number';
 import { numberFieldClasses } from '@/components/forms/fieldClasses';
@@ -56,7 +56,7 @@ export default function NumberField(props: NumberFieldProps) {
   // not move the visitor's place in the number. A caret that sat just after a
   // decimal point or comma stays after that separator, so typing "1,200.50"
   // does not insert the 5 before the point.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = inputRef.current;
     const pending = pendingCaret.current;
     pendingCaret.current = null;
@@ -67,6 +67,23 @@ export default function NumberField(props: NumberFieldProps) {
     }
     element.setSelectionRange(position, position);
   });
+
+  // Currency changes can move the grouping (en-US to en-IN, or to the Swiss
+  // apostrophe). Re-group the same digits so the field keeps matching the
+  // result panel without the visitor retyping the amount.
+  useEffect(() => {
+    const element = inputRef.current;
+    if (!element) return;
+    const formatted = formatGroupedInput(element.value, {
+      decimals: props.decimals,
+      locale: props.locale,
+    });
+    if (formatted === element.value) return;
+    element.value = formatted;
+    props.onValue(formatted);
+    // Only a locale or precision change moves the grouping; typing is handled
+    // by handleInput and must not be re-run through this effect.
+  }, [props.locale, props.decimals]);
 
   function handleInput(event: Event) {
     const element = event.currentTarget as HTMLInputElement;

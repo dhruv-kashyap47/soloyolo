@@ -182,6 +182,7 @@ export function useBusinessProfile(
     values.businessTaxIdLabel,
     values.logoDataUrl,
     values.currency,
+    values.country,
   ]);
 
   const setEnabled = useCallback((next: boolean) => {

@@ -90,7 +90,9 @@ export default function TextField(props: TextFieldProps) {
           inputMode={inputMode}
           enterKeyHint={enterKeyHint ?? (multiline ? undefined : 'done')}
           autocomplete={autocomplete}
-          autoCapitalize={type === 'email' || type === 'url' ? 'none' : undefined}
+          autoCapitalize={
+            type === 'email' || type === 'url' || inputMode === 'url' ? 'none' : undefined
+          }
           spellcheck={type === 'text' ? false : undefined}
           ref={(element) => props.inputRef?.(element)}
         />

@@ -19,7 +19,7 @@ export default function CurrencySelect({ id, value, onValue }: CurrencySelectPro
       </label>
       <select
         id={id}
-        class="border-line-strong bg-canvas text-ink min-h-11 rounded-lg border px-2 py-1.5 text-sm"
+        class="border-line-strong bg-canvas text-ink hover:border-ink-soft min-h-11 cursor-pointer rounded-lg border px-2 py-1.5 text-sm transition-colors"
         value={value}
         onChange={(event) => {
           const next = event.currentTarget.value;

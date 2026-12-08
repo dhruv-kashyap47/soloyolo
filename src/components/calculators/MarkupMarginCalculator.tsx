@@ -192,9 +192,9 @@ export default function MarkupMarginCalculator() {
         aria-labelledby="calculator-heading"
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <p id="calculator-heading" class="text-ink text-base font-semibold">
+          <h2 id="calculator-heading" class="text-ink text-base font-semibold">
             What do you want to work out?
-          </p>
+          </h2>
           <CurrencySelect id="currency" value={currency} onValue={setCurrency} />
         </div>
 
@@ -216,7 +216,7 @@ export default function MarkupMarginCalculator() {
         </div>
 
         <p class="text-muted mt-3 text-sm">
-          Enter two numbers; the other two are worked out. Example values are loaded.
+          Enter two numbers; the other two are worked out.
         </p>
 
         {outcome?.ok && (

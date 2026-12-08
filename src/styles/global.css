@@ -7064,3 +7064,36 @@ html[data-theme='light'] .theme-cycle .theme-icon-moon {
     display: none;
   }
 }
+
+/*
+ * Command palette entrance. The panel is created on open, so it gets one short
+ * pop instead of appearing fully formed; the backdrop fades with it. The
+ * shared reduced-motion rule at the top of this file collapses both.
+ */
+@keyframes palette-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes palette-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.palette-backdrop {
+  animation: palette-fade-in 150ms ease-out both;
+}
+
+.palette-panel {
+  animation: palette-pop-in 180ms var(--squircle-ease) both;
+}
