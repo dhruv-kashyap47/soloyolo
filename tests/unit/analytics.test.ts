@@ -18,6 +18,22 @@ function memoryStorage(): Storage {
   };
 }
 
+function unavailableStorage(): Storage {
+  const unavailable = () => {
+    throw new DOMException('Storage is unavailable', 'SecurityError');
+  };
+  return {
+    get length() {
+      return 0;
+    },
+    clear: unavailable,
+    getItem: unavailable,
+    key: unavailable,
+    removeItem: unavailable,
+    setItem: unavailable,
+  };
+}
+
 /**
  * `startSession` talks to `window`, `sessionStorage` and `localStorage`. The
  * unit test supplies the same globals the browser would, and captures the
@@ -102,6 +118,12 @@ describe('startSession', () => {
 
     session.setItem('soloyolo-session', '-3');
     expect(analytics.startSession('/').pages).toBe(1);
+
+    session.setItem('soloyolo-session', '1.5');
+    expect(analytics.startSession('/').pages).toBe(1);
+
+    session.setItem('soloyolo-session', String(Number.MAX_SAFE_INTEGER));
+    expect(analytics.startSession('/').pages).toBe(1);
   });
 
   it('does not report a returning visitor from a corrupt timestamp', async () => {
@@ -110,6 +132,15 @@ describe('startSession', () => {
     const analytics = await loadAnalytics();
 
     expect(analytics.startSession('/').returning).toBe(false);
+    expect(Number(local.getItem('soloyolo-last-visit'))).toBeGreaterThan(0);
+  });
+
+  it('records a visit when session storage is unavailable', async () => {
+    const { local } = installBrowser();
+    vi.stubGlobal('sessionStorage', unavailableStorage());
+    const analytics = await loadAnalytics();
+
+    expect(analytics.startSession('/')).toEqual({ pages: 1, returning: false });
     expect(Number(local.getItem('soloyolo-last-visit'))).toBeGreaterThan(0);
   });
 });

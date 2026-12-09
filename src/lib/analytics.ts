@@ -18,6 +18,15 @@ const SESSION_KEY = 'soloyolo-session';
 const SESSION_RETURNING_KEY = 'soloyolo-session-returning';
 const RETURN_KEY = 'soloyolo-last-visit';
 
+function pageCount(value: string | null): number {
+  const parsed = Number(value ?? '0');
+  // A page counter is an integer. Reject fractional and unsafe values as well
+  // as malformed, negative, and infinite values before incrementing it.
+  return Number.isSafeInteger(parsed) && parsed >= 0 && parsed < Number.MAX_SAFE_INTEGER
+    ? parsed
+    : 0;
+}
+
 declare global {
   interface Window {
     __soloyoloEvents?: ProductEvent[];
@@ -40,25 +49,40 @@ export function startSession(page: string): { pages: number; returning: boolean 
   let pages = 1;
   let returning = false;
   try {
-    // Storage is user editable, so a corrupt counter must not turn every later
-    // session into NaN or Infinity. A bad value restarts the count at one.
-    const previous = Number(sessionStorage.getItem(SESSION_KEY) ?? '0');
-    pages = Number.isFinite(previous) && previous >= 0 ? previous + 1 : 1;
+    // Storage is user editable, so a bad counter must not turn every later
+    // session into a fractional, unsafe, NaN, or infinite value.
+    pages = pageCount(sessionStorage.getItem(SESSION_KEY)) + 1;
     sessionStorage.setItem(SESSION_KEY, String(pages));
+  } catch {
+    /* session storage unavailable */
+  }
 
-    const priorSessionStatus = sessionStorage.getItem(SESSION_RETURNING_KEY);
-    if (priorSessionStatus === 'true' || priorSessionStatus === 'false') {
-      // A visitor does not become "returning" by opening another page in the
-      // same tab. Keep the value established at the start of this session.
-      returning = priorSessionStatus === 'true';
-    } else {
+  let priorSessionStatus: string | null = null;
+  try {
+    priorSessionStatus = sessionStorage.getItem(SESSION_RETURNING_KEY);
+  } catch {
+    /* session storage unavailable */
+  }
+
+  if (priorSessionStatus === 'true' || priorSessionStatus === 'false') {
+    // A visitor does not become "returning" by opening another page in the
+    // same tab. Keep the value established at the start of this session.
+    returning = priorSessionStatus === 'true';
+  } else {
+    try {
       const last = Number(localStorage.getItem(RETURN_KEY) ?? '0');
       returning = Number.isFinite(last) && last > 0;
-      sessionStorage.setItem(SESSION_RETURNING_KEY, String(returning));
+      // Do not make this dependent on sessionStorage: browsers can block one
+      // storage area while leaving the other available.
       localStorage.setItem(RETURN_KEY, String(Date.now()));
+    } catch {
+      /* local storage unavailable */
     }
-  } catch {
-    /* storage unavailable */
+    try {
+      sessionStorage.setItem(SESSION_RETURNING_KEY, String(returning));
+    } catch {
+      /* session storage unavailable */
+    }
   }
   sendEvent('session_start', { page, pages, returning });
   return { pages, returning };
