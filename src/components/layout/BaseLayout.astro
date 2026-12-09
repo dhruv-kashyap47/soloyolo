@@ -111,12 +111,6 @@ const baseJsonLd = [organisation, website, ...(jsonLd ?? [])];
 <html lang="en" data-page={isHome ? 'home' : 'tool'} data-family={family}>
   <head>
     <meta charset="utf-8" />
-    <script
-      is:inline
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5410502245448897"
-      crossorigin="anonymous"
-    ></script>
     <GoogleTag />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -177,7 +171,8 @@ const baseJsonLd = [organisation, website, ...(jsonLd ?? [])];
           if (loaded) return;
           loaded = true;
           const inject = function () {
-            // The head already ships the AdSense tag; never inject a second copy.
+            // A previous consent action may already have loaded the library.
+            // Never inject a second copy.
             if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
             // Legal and information pages carry no slot: do not load the
             // ad library (or its cookies) where there is nothing to fill.
