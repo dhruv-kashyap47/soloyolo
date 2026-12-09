@@ -62,16 +62,25 @@ describe('startSession', () => {
     vi.unstubAllGlobals();
   });
 
-  it('counts pages in the session and records the visit', async () => {
+  it('counts pages in the session without marking the same session as returning', async () => {
     const { events, local } = installBrowser();
     const analytics = await loadAnalytics();
 
     expect(analytics.startSession('/')).toMatchObject({ pages: 1, returning: false });
-    expect(analytics.startSession('/tools/')).toMatchObject({ pages: 2, returning: true });
+    expect(analytics.startSession('/tools/')).toMatchObject({ pages: 2, returning: false });
     expect(events.map((event) => event.name)).toEqual(['soloyolo:event', 'soloyolo:event']);
     expect(events.map((event) => event.detail.name)).toEqual(['session_start', 'session_start']);
     expect(events.map((event) => (event.detail.detail as { pages: number }).pages)).toEqual([1, 2]);
     expect(local.getItem('soloyolo-last-visit')).toEqual(expect.any(String));
+  });
+
+  it('identifies a previous browser session as returning', async () => {
+    const { session, local } = installBrowser();
+    local.setItem('soloyolo-last-visit', String(Date.now() - 1_000));
+    const analytics = await loadAnalytics();
+
+    expect(analytics.startSession('/').returning).toBe(true);
+    expect(session.getItem('soloyolo-session-returning')).toBe('true');
   });
 
   it('restarts at one when the stored page counter is corrupt', async () => {
