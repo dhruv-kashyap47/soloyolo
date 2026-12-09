@@ -42,7 +42,9 @@ export async function buildHeaders({
   if (files.length === 0) throw new Error(`no HTML files in ${dist}: run astro build first`);
 
   const hashes = new Set();
-  const styleHashes = new Set();
+  // AdSense injects one stable inline style at runtime; its hash is captured in
+  // the allowlist because it is not present in any built HTML file.
+  const styleHashes = new Set(allowlist.styleHashes ?? []);
   for (const file of files) {
     const html = await readFile(file, 'utf8');
     for (const hash of inlineScriptHashes(html)) hashes.add(hash);
@@ -52,6 +54,7 @@ export async function buildHeaders({
   const csp = buildCsp({
     scriptHashes: [...hashes],
     styleHashes: [...styleHashes],
+    unsafeHashes: (allowlist.styleHashes ?? []).length > 0,
     origins,
     analytics: {
       script: analytics.scriptOrigins,

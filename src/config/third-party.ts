@@ -18,6 +18,8 @@ export interface ThirdPartyAllowlist {
   captureSource: string | null;
   cmp: readonly string[];
   adStack: readonly string[];
+  /** Inline styles injected by third-party scripts, hashed for `style-src`. */
+  styleHashes: readonly string[];
 }
 
 export const THIRD_PARTY: ThirdPartyAllowlist = allowlist;

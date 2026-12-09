@@ -126,6 +126,7 @@ export function normalizeReportUrl(raw) {
  * @param {{
  *   scriptHashes?: string[],
  *   styleHashes?: string[],
+ *   unsafeHashes?: boolean,
  *   origins?: string[],
  *   analytics?: {
  *     script?: string[],
@@ -140,6 +141,7 @@ export function normalizeReportUrl(raw) {
 export function buildCsp({
   scriptHashes = [],
   styleHashes = [],
+  unsafeHashes = false,
   origins = [],
   analytics = null,
   reportUrl = null,
@@ -159,7 +161,15 @@ export function buildCsp({
 
   const suffix = (list) => (list.length > 0 ? ` ${list.join(' ')}` : '');
   const script = [`'self'`, ...hashes, ...scriptAllow].join(' ');
-  const style = [`'self'`, ...styleHashesSorted].join(' ') + suffix(allow);
+  // Hashes do not match style attributes without `unsafe-hashes`. AdSense sets
+  // one hashed style attribute at runtime, so this is enabled only when a
+  // third-party style hash has actually been captured.
+  const style =
+    [
+      `'self'`,
+      ...(unsafeHashes && styleHashesSorted.length > 0 ? ["'unsafe-hashes'"] : []),
+      ...styleHashesSorted,
+    ].join(' ') + suffix(allow);
   const report = normalizeReportUrl(reportUrl);
   const reporting = report ? [`report-uri ${report}`, 'report-to csp'] : [];
 

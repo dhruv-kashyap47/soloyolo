@@ -71,10 +71,19 @@ describe('third-party allowlist (P7-14)', () => {
     expect(() => normalizeOrigins(['https://example.com/?x=1'])).toThrow(/bare origin/);
   });
 
-  it('fails closed while the capture is empty', () => {
-    expect(allowlist.cmp).toEqual([]);
+  it('allows only the origins captured from the AdSense script', () => {
+    expect(allowlist.cmp).toEqual([
+      'https://pagead2.googlesyndication.com',
+      'https://ep1.adtrafficquality.google',
+      'https://ep2.adtrafficquality.google',
+      'https://googleads.g.doubleclick.net',
+      'https://www.google.com',
+    ]);
     expect(allowlist.adStack).toEqual([]);
-    expect(allowlist.capturedOn).toBeNull();
+    expect(allowlist.styleHashes).toEqual([
+      "'sha256-CZH5K2nndphreqYNWZZyQNQjeySnWuXbVHgrqdue+wk='",
+    ]);
+    expect(allowlist.capturedOn).not.toBeNull();
   });
 });
 
@@ -97,6 +106,15 @@ describe('Content-Security-Policy and Pages headers (P7-03)', () => {
   it('allows an inline style element by hash', () => {
     const styleCsp = buildCsp({ styleHashes: [sha('astro-island{display:contents}')] });
     expect(styleCsp).toContain(`style-src 'self' ${sha('astro-island{display:contents}')}`);
+    expect(styleCsp).not.toContain("'unsafe-hashes'");
+  });
+
+  it('lets a captured third-party hash match a style attribute', () => {
+    const styleCsp = buildCsp({
+      styleHashes: ["'sha256-captured='"],
+      unsafeHashes: true,
+    });
+    expect(styleCsp).toContain("style-src 'self' 'unsafe-hashes' 'sha256-captured='");
   });
 
   it('pins the captured origins into every network directive', () => {

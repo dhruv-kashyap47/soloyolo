@@ -21,6 +21,9 @@ export default [
       '**/.wrangler/',
       // the dealt moment's kit files, copied verbatim into public/ (never edited)
       'public/assets/moments/',
+      // untracked scratch work: standalone JS chunks that share global names
+      // with the app and are not part of the site build
+      'saas animations/',
     ],
   },
   js.configs.recommended,
