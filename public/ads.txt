@@ -1,4 +1,1 @@
-# ads.txt — Authorized Digital Sellers.
-# Must match the AdSense publisher id used in the page tag.
-# See https://support.google.com/adsense/answer/12171612
 google.com, pub-5410502245448897, DIRECT, f08c47fec0942fa0
