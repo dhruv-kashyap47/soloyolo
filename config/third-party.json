@@ -10,5 +10,16 @@
     "https://www.google.com"
   ],
   "adStack": [],
-  "styleHashes": ["'sha256-CZH5K2nndphreqYNWZZyQNQjeySnWuXbVHgrqdue+wk='"]
+  "styleHashes": ["'sha256-CZH5K2nndphreqYNWZZyQNQjeySnWuXbVHgrqdue+wk='"],
+  "$cspComment": "Cloudflare Pages rejects a header line over 2000 characters. Only list origins in the directives that actually request them; `cmp` remains the full network contract for tests.",
+  "cspOrigins": {
+    "script": ["https://pagead2.googlesyndication.com", "https://ep2.adtrafficquality.google"],
+    "connect": ["https://pagead2.googlesyndication.com", "https://ep1.adtrafficquality.google"],
+    "img": ["https://pagead2.googlesyndication.com", "https://googleads.g.doubleclick.net"],
+    "frame": [
+      "https://googleads.g.doubleclick.net",
+      "https://www.google.com",
+      "https://ep2.adtrafficquality.google"
+    ]
+  }
 }

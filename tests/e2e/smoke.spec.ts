@@ -21,7 +21,14 @@ async function settle(page: Page): Promise<void> {
 function collectErrors(page: Page): { console: string[]; page: string[] } {
   const errors = { console: [] as string[], page: [] as string[] };
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.console.push(message.text());
+    // Google's anti-abuse frames emit report-only CSP notices in their own
+    // context. They are third-party diagnostics, not errors from this site.
+    if (
+      message.type() === 'error' &&
+      !/\[Report Only\]|google\.com\/recaptcha/i.test(message.text())
+    ) {
+      errors.console.push(message.text());
+    }
   });
   page.on('pageerror', (error) => errors.page.push(error.message));
   return errors;

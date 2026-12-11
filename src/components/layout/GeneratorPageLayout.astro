@@ -1,8 +1,10 @@
 ---
 import { commonMistakesFor } from '@/data/common-mistakes';
+import { generatorGuideFor } from '@/data/generator-guides';
 import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import SharePage from '@/components/layout/SharePage.astro';
 import CommonMistakes from '@/components/ui/CommonMistakes.astro';
+import Section from '@/components/ui/Section.astro';
 import WorkflowLinks from '@/components/ui/WorkflowLinks.astro';
 
 interface Crumb {
@@ -31,6 +33,7 @@ interface Props {
 const { eyebrow, title, description, answer, breadcrumbs, verified } = Astro.props;
 const path = Astro.url.pathname;
 const mistakes = commonMistakesFor(path) ?? [];
+const guide = generatorGuideFor(path);
 ---
 
 <div class="wrap">
@@ -103,6 +106,24 @@ const mistakes = commonMistakesFor(path) ?? [];
   <slot />
 
   <div class="no-print">
+    {guide && (
+      <>
+        <Section id="formula" title="The formula">
+          <div class="prose-ledger">
+            <ul>
+              {guide.formula.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+        <Section id="worked-example" title="Worked example">
+          <div class="prose-ledger">
+            <p>{guide.workedExample}</p>
+          </div>
+        </Section>
+      </>
+    )}
     <CommonMistakes items={mistakes} />
     <WorkflowLinks current={path} />
   </div>

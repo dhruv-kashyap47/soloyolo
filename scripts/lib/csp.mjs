@@ -114,10 +114,10 @@ export function normalizeReportUrl(raw) {
 /**
  * Build the Content-Security-Policy value.
  *
- * Ad/CMP origins are appended to every network directive as one exact-origin
- * allowlist: the P7-14 capture records origins, not directives, and Google does
- * not publish a stable per-directive map. The lists are empty until that
- * capture, so script execution fails closed.
+ * `origins` is the legacy global allowlist and is kept for callers that do not
+ * need per-directive control. Ad/CMP origins should be passed in
+ * `originsByDirective` so each exact origin appears only where it is actually
+ * requested: Cloudflare Pages drops any header line over 2,000 characters.
  *
  * The approved Google tag is different: its container script is allowed in
  * `script-src`, and its GA4 collect endpoints in `connect-src`/`img-src`, but
@@ -128,6 +128,7 @@ export function normalizeReportUrl(raw) {
  *   styleHashes?: string[],
  *   unsafeHashes?: boolean,
  *   origins?: string[],
+ *   originsByDirective?: Record<string, string[]>,
  *   analytics?: {
  *     script?: string[],
  *     connect?: string[],
@@ -143,21 +144,28 @@ export function buildCsp({
   styleHashes = [],
   unsafeHashes = false,
   origins = [],
+  originsByDirective = {},
   analytics = null,
   reportUrl = null,
 } = {}) {
   const hashes = [...new Set(scriptHashes)].sort();
   const styleHashesSorted = [...new Set(styleHashes)].sort();
   const allow = normalizeOrigins(origins);
+  const specific = Object.fromEntries(
+    Object.entries(originsByDirective).map(([directive, list]) => [
+      directive,
+      normalizeOrigins(list ?? []),
+    ]),
+  );
   const analyticsScript = normalizeOrigins(analytics?.script ?? []);
   const analyticsConnect = normalizeOrigins(analytics?.connect ?? []);
   const analyticsImg = normalizeOrigins(analytics?.img ?? []);
   const analyticsFrame = normalizeOrigins(analytics?.frame ?? []);
 
-  const scriptAllow = [...new Set([...allow, ...analyticsScript])];
-  const connectAllow = [...new Set([...allow, ...analyticsConnect])];
-  const imgAllow = [...new Set([...allow, ...analyticsImg])];
-  const frameAllow = [...new Set([...allow, ...analyticsFrame])];
+  const scriptAllow = [...new Set([...allow, ...(specific.script ?? []), ...analyticsScript])];
+  const connectAllow = [...new Set([...allow, ...(specific.connect ?? []), ...analyticsConnect])];
+  const imgAllow = [...new Set([...allow, ...(specific.img ?? []), ...analyticsImg])];
+  const frameAllow = [...new Set([...allow, ...(specific.frame ?? []), ...analyticsFrame])];
 
   const suffix = (list) => (list.length > 0 ? ` ${list.join(' ')}` : '');
   const script = [`'self'`, ...hashes, ...scriptAllow].join(' ');

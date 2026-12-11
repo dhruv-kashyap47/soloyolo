@@ -59,7 +59,10 @@ export async function buildHeaders({
     scriptHashes: [...hashes],
     styleHashes: [...styleHashes],
     unsafeHashes: (allowlist.styleHashes ?? []).length > 0,
-    origins,
+    originsByDirective: allowlist.cspOrigins ?? {},
+    // The global list is the network-test contract, not the CSP policy: adding
+    // it here would duplicate every ad origin in every directive.
+    origins: allowlist.cspOrigins ? [] : origins,
     analytics: {
       script: analytics.scriptOrigins,
       connect: analytics.connectOrigins,
@@ -68,6 +71,16 @@ export async function buildHeaders({
     },
     reportUrl,
   });
+  // Cloudflare Pages ignores any header line longer than 2,000 characters,
+  // including the two-space indent and the header name. Fail the build rather
+  // than ship a site with no CSP at all.
+  const cspLineLength = '  Content-Security-Policy: '.length + csp.length;
+  if (cspLineLength > 2000) {
+    throw new Error(
+      `CSP header line is ${cspLineLength} characters (Cloudflare Pages limit: 2000)`,
+    );
+  }
+
   const siteUrl = (process.env.PUBLIC_SITE_URL ?? 'https://soloyolotools.com').replace(/\/+$/, '');
   let headers = renderHeaders({ csp, siteUrl, reportUrl });
 

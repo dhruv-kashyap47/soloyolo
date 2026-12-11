@@ -115,8 +115,18 @@ for (const route of ROUTES) {
 }
 
 test('every page has one h1 and a unique title', async ({ page }) => {
+  test.setTimeout(120_000);
+
+  // This test reads static markup only. Third-party ad and analytics requests
+  // must not decide when a page is "load"ed, especially on a slow CI network.
+  await page.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return route.continue();
+    return route.abort();
+  });
+
   for (const route of ROUTES) {
-    await page.goto(route.path);
+    await page.goto(route.path, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page).toHaveTitle(/soloyolo/);
   }

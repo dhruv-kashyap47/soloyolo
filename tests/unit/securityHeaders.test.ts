@@ -130,6 +130,34 @@ describe('Content-Security-Policy and Pages headers (P7-03)', () => {
     expect(csp).toContain("worker-src 'none'");
   });
 
+  it('keeps captured origins only in the directives that need them', () => {
+    const scoped = buildCsp({
+      originsByDirective: {
+        script: ['https://pagead2.googlesyndication.com'],
+        frame: ['https://googleads.g.doubleclick.net'],
+      },
+    });
+    expect(scoped).toContain('script-src ');
+    expect(scoped).toContain('frame-src https://googleads.g.doubleclick.net');
+    expect(scoped).not.toMatch(/img-src[^;]*pagead2/);
+    expect(scoped).not.toMatch(/connect-src[^;]*doubleclick/);
+  });
+
+  it('keeps the generated CSP header under the Cloudflare Pages 2000-character limit', () => {
+    const full = buildCsp({
+      scriptHashes: Array.from({ length: 10 }, (_, index) => `'sha256-example${index}='`),
+      styleHashes: allowlist.styleHashes,
+      unsafeHashes: true,
+      originsByDirective: allowlist.cspOrigins,
+      analytics: {
+        script: ['https://www.googletagmanager.com'],
+        connect: ['https://www.googletagmanager.com', 'https://www.google-analytics.com'],
+        img: ['https://www.google-analytics.com'],
+      },
+    });
+    expect('  Content-Security-Policy: '.length + full.length).toBeLessThan(2000);
+  });
+
   it('falls back to frame-src none with an empty allowlist', () => {
     expect(buildCsp()).toContain("frame-src 'none'");
   });
