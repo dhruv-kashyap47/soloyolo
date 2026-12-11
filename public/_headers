@@ -1,0 +1,9 @@
+# Pages preview aliases must never be indexed. The canonical host is
+# https://soloyolotools.com; the generated dist/_headers also carries the
+# index/follow blocks for the apex and www aliases.
+
+https://soloyolo.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.soloyolo.pages.dev/*
+  X-Robots-Tag: noindex

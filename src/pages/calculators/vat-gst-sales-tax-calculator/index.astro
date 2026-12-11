@@ -1,6 +1,5 @@
 ---
 import TaxCalculator from '@/components/calculators/TaxCalculator';
-import AdSlot from '@/components/ads/AdSlot.astro';
 import BaseLayout from '@/components/layout/BaseLayout.astro';
 import ToolPageLayout from '@/components/layout/ToolPageLayout.astro';
 import Callout from '@/components/ui/Callout.astro';
@@ -86,10 +85,6 @@ const jsonLd = [
       <TaxCalculator client:load />
     </div>
 
-    <div class="mt-12 max-w-3xl sm:mt-14">
-      <AdSlot format="top" label="Advertisement" />
-    </div>
-
     <Section id="how-it-works" title="How it works">
       <div class="prose-ledger">
         <p>
@@ -118,10 +113,6 @@ const jsonLd = [
         </p>
       </div>
     </Section>
-
-    <div class="mt-12 max-w-3xl sm:mt-14">
-      <AdSlot format="inarticle" label="Advertisement" />
-    </div>
 
     <Section id="formula" title="The formula">
       <div class="prose-ledger">
@@ -215,7 +206,9 @@ remove tax:  net = gross ÷ (1 + rate)
               class="flex items-baseline justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-3 text-sm hover:border-line-strong"
             >
               <span class="font-medium text-ink">{country.name}</span>
-              <span class="text-ink-soft text-xs">{guide.taxInvoice ? 'Tax invoice' : 'Invoice'}</span>
+              <span class="text-ink-soft text-xs">
+                {guide.taxInvoice ? 'Tax invoice' : 'Invoice'}
+              </span>
             </a>
           </li>
         ))}
@@ -315,14 +308,9 @@ remove tax:  net = gross ÷ (1 + rate)
 
     <FAQList faqs={TAX_FAQ} />
 
-    <div class="mt-14 max-w-3xl">
-      <AdSlot format="end" label="Advertisement" />
-    </div>
-
     <RelatedTools ids={TAX_RELATED_CALCULATORS} title="Related calculators" />
 
     <div slot="sidebar">
-      <AdSlot format="sidebar" label="Advertisement" />
       {otherTools.length > 0 && (
         <nav aria-label="Quick tools" class="mt-6 card p-5">
           <p class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">

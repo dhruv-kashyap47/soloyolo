@@ -2,7 +2,6 @@
 import Decimal from 'decimal.js';
 
 import ProjectProfitCalculator from '@/components/calculators/ProjectProfitCalculator';
-import AdSlot from '@/components/ads/AdSlot.astro';
 import BaseLayout from '@/components/layout/BaseLayout.astro';
 import ToolPageLayout from '@/components/layout/ToolPageLayout.astro';
 import Callout from '@/components/ui/Callout.astro';
@@ -90,10 +89,6 @@ const jsonLd = [
       <ProjectProfitCalculator client:load />
     </div>
 
-    <div class="mt-12 max-w-3xl sm:mt-14">
-      <AdSlot format="top" label="Advertisement" />
-    </div>
-
     <Section id="how-it-works" title="How it works">
       <div class="prose-ledger">
         <p>
@@ -122,10 +117,6 @@ const jsonLd = [
         </p>
       </div>
     </Section>
-
-    <div class="mt-12 max-w-3xl sm:mt-14">
-      <AdSlot format="inarticle" label="Advertisement" />
-    </div>
 
     <Section id="formula" title="The formula">
       <div class="prose-ledger">
@@ -262,14 +253,9 @@ markup       = profit ÷ total costs</code></pre>
 
     <FAQList faqs={PROJECT_PROFIT_FAQ} />
 
-    <div class="mt-14 max-w-3xl">
-      <AdSlot format="end" label="Advertisement" />
-    </div>
-
     <RelatedTools ids={PROJECT_PROFIT_RELATED_CALCULATORS} title="Related calculators" />
 
     <div slot="sidebar">
-      <AdSlot format="sidebar" label="Advertisement" />
       {otherTools.length > 0 && (
         <nav aria-label="Quick tools" class="mt-6 card p-5">
           <p class="text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">

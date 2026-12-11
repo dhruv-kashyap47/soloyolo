@@ -3,12 +3,12 @@ import BaseLayout from '@/components/layout/BaseLayout.astro';
 import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import { SITE } from '@/config/site';
 
-const updated = '2026-11-28';
+const updated = '2026-12-10';
 ---
 
 <BaseLayout
   title="Privacy policy"
-  description="What soloyolo collects (almost nothing), how cookies and advertising work, and the choices you control."
+  description="How soloyolo handles your data, what browser storage is used, and how Google analytics and advertising cookies work."
   path="/privacy/"
 >
   <div class="wrap">
@@ -26,35 +26,37 @@ const updated = '2026-11-28';
       <div class="prose-ledger mt-10">
         <p>
           This policy explains what information soloyolo ("the site", "we") handles when you use the
-          site, and the choices you have. The short version: the tools collect nothing on a server,
-          the convenience data they keep stays in your browser, and you decide whether advertising
-          cookies are used at all. soloyolo is operated by {SITE.operator}.
-        </p>
-
-        <h2>Information the tools collect</h2>
-        <p>
-          No server receives your numbers. Every calculator and document generator runs entirely in
-          your browser. Income targets, expenses, hours, client names, addresses and invoice details
-          are never uploaded, and there is no account.
+          site, and the choices you have. soloyolo is operated by {SITE.operator}. It is a static
+          site: the calculators and document generators run in your browser.
         </p>
         <p>
-          Some tools offer local convenience features, described under "Local storage" below. That
-          data is written to this browser's storage on your device, is never sent anywhere, and
-          disappears when you clear the site's storage.
+          The site is funded by Google AdSense. Google may use cookies and similar technologies to
+          serve and measure ads, and Google Privacy &amp; messaging handles advertising consent. We
+          do not ask for advertising consent in a banner of our own.
         </p>
 
-        <h2>Local storage</h2>
+        <h2>What happens to the numbers you type</h2>
+        <p>
+          The calculation path is entirely in your browser. Income targets, expenses, hours, client
+          names, addresses, invoice lines and logo files are processed on your device and are not
+          uploaded to us: we do not operate a server that receives the contents of a calculator or a
+          document. You can verify this by opening the page with your network tools and performing a
+          calculation — no calculation request is sent.
+        </p>
+        <p>
+          Google's analytics and advertising scripts do load on the page, as described below. They
+          collect standard web data such as page URLs, browser and device information, approximate
+          location and interactions. They do not receive the numbers you type into a tool or the
+          contents of a document you create. Their handling of that data is governed by Google's own
+          policies and by the consent you give through Google Privacy &amp; messaging.
+        </p>
+
+        <h2>Browser storage used by the tools</h2>
         <p>
           The site uses browser storage to remember choices and to make the toolkit feel like a
-          desk. Nothing in this list is transmitted to us or to a third party.
+          desk. This data stays in your browser and is not sent to us.
         </p>
         <ul>
-          <li>
-            <strong>Consent choice.</strong> <code>soloyolo-consent-v2</code> records whether you
-            accepted or declined analytics measurement. It is a single technical value and holds no
-            personal data. An older <code>soloyolo-consent</code> value, if present, is read once and
-            migrated to the new key.
-          </li>
           <li>
             <strong>Theme choice.</strong> <code>soloyolo-theme</code> remembers Auto, Dark or
             Light.
@@ -62,7 +64,7 @@ const updated = '2026-11-28';
           <li>
             <strong>Remembered tool inputs.</strong> The calculators keep the values and currency
             you last entered, and the payment reminder keeps its message fields, so a reload does
-            not wipe your work. These are ordinary business figures, not client documents.
+            not wipe your work.
           </li>
           <li>
             <strong>Business profile (opt-in).</strong> If you save a profile in a generator, your
@@ -72,14 +74,13 @@ const updated = '2026-11-28';
           <li>
             <strong>Desk data.</strong> The home desk can remember a print log (document type,
             number and total), recent tools, pinned tools, client names, weekly hours, a timer, a
-            weekly goal and the market you selected. This is a local convenience record; there is no
-            saved-document library and no cloud sync.
+            weekly goal and the market you selected. There is no saved-document library and no cloud
+            sync.
           </li>
           <li>
             <strong>Session counters.</strong> <code>soloyolo-session</code>,{' '}
-            <code>soloyolo-session-returning</code> and <code>soloyolo-last-visit</code> hold a
-            page count, return status and timestamp so the site can greet a returning visitor. They
-            are local values only.
+            <code>soloyolo-session-returning</code> and <code>soloyolo-last-visit</code> hold a page
+            count, return status and timestamp so the site can greet a returning visitor.
           </li>
         </ul>
         <p>
@@ -89,49 +90,32 @@ const updated = '2026-11-28';
 
         <h2>Analytics</h2>
         <p>
-          The site can use Google Tag Manager and Google Analytics 4 to understand which tools and
-          pages are useful. The Google tag does not load until you choose{' '}
-          <em>Accept analytics</em>: before that, no request is made to Google and no measurement
-          data is sent. If you decline, or make no choice, the tag is never requested on that visit
-          or on later visits unless you change the choice.
+          The site loads Google Tag Manager and may use Google Analytics 4 to understand which tools
+          and pages are useful. Advanced Consent Mode starts with analytics and advertising storage
+          denied; Google Privacy &amp; messaging updates those signals after your choice. No
+          measurement data is sent before that update.
         </p>
         <p>
-          If you accept, Google Analytics may collect the pages you view, the site you came from,
+          With analytics enabled, Google may collect the pages you view, the site you came from,
           your approximate location derived from your IP address, device and browser information,
           and interactions such as scrolling or outbound clicks. It does not receive the numbers you
           type into a calculator or the contents of a document. The data is used to improve the
           tools and the site, not to identify you.
         </p>
         <p>
-          You can change your choice at any time with <em>Cookie settings</em> in the footer. Google
-          also offers an opt-out browser add-on at{' '}
+          You can opt out of Google Analytics with the{' '}
           <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">
-            tools.google.com/dlpage/gaoptout
+            Google Analytics opt-out browser add-on
           </a>
           .
         </p>
 
-        <h2>Analytics and advertising cookies</h2>
-        <ul>
-          <li>
-            <strong>Analytics cookies.</strong> Only after you choose <em>Accept analytics</em>.
-            Google Analytics may set cookies such as <code>_ga</code> and <code>_ga_*</code> to
-            distinguish sessions and measure usage.
-          </li>
-          <li>
-            <strong>Advertising cookies.</strong> Advertising is not currently enabled. If it is
-            enabled in future, it will need its own consent and will not reuse the analytics choice.
-          </li>
-        </ul>
+        <h2>Advertising and Google AdSense</h2>
         <p>
-          If you decline analytics, no analytics or advertising cookies are set, and the Google tag
-          is not requested at all. No advertising scripts load.
-        </p>
-
-        <h2>Advertising</h2>
-        <p>
-          Advertising is not enabled today. If ads served through{' '}
-          <strong>Google AdSense</strong> are enabled in future:
+          The site displays automated ads served by <strong>Google AdSense</strong>. The AdSense tag
+          is loaded on every page; Google's Privacy &amp; messaging interface presents the consent
+          choice where required and controls whether personalised advertising is used. We do not run
+          our own consent banner or store an advertising consent decision.
         </p>
         <ul>
           <li>
@@ -154,30 +138,46 @@ const updated = '2026-11-28';
             .
           </li>
           <li>
-            Where local law requires consent, ads only load after you give consent, in line with
-            Google's user consent policy.
+            You can also manage or withdraw your choice at any time through the Privacy &amp;
+            messaging control presented by Google on this site.
           </li>
         </ul>
         <p>
-          Ads are clearly separated from content, are never disguised as tools or navigation, and do
-          not influence which tools are built or how they calculate.
+          Ads are placed automatically by Google. They are not disguised as tools or navigation, and
+          they do not influence which tools are built or how they calculate.
         </p>
+
+        <h2>Cookies and similar technologies</h2>
+        <ul>
+          <li>
+            <strong>Analytics cookies.</strong> <code>_ga</code> and <code>_ga_*</code> may be set
+            by Google Analytics when analytics storage is allowed.
+          </li>
+          <li>
+            <strong>Advertising cookies.</strong> Google AdSense and its partners may set cookies
+            for ad delivery, frequency capping and measurement, subject to your choice in Google
+            Privacy &amp; messaging.
+          </li>
+          <li>
+            <strong>Essential local storage.</strong> The items listed under "Browser storage used
+            by the tools" are first-party storage on your device, not advertising cookies.
+          </li>
+        </ul>
 
         <h2>Server logs</h2>
         <p>
           The site is served statically through a hosting provider, whose infrastructure processes
           standard technical logs (for example IP addresses and request times) for security and
-          abuse prevention. We do not use these logs to profile visitors. Analytics measurement is
-          consent-gated as described above and does not receive the contents of your documents or
-          calculator inputs.
+          abuse prevention. We do not use these logs to profile visitors, and they never contain the
+          contents of your documents or calculator inputs.
         </p>
 
         <h2>Your rights</h2>
         <p>
           Depending on where you live, you may have rights to access, correct or delete personal
-          data, to object to processing, or to withdraw consent. Because the tools collect no
-          personal data, most requests will simply concern your cookie choice: clear your browser
-          storage for this site, use <em>Cookie settings</em> in the footer, or email{' '}
+          data, to object to processing, or to withdraw consent. You can clear this site's storage
+          in your browser, change your advertising choice in Google Privacy &amp; messaging, use the
+          opt-out links above, or email{' '}
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> with "Privacy" in the
           subject line and we will help.
         </p>
@@ -191,8 +191,7 @@ const updated = '2026-11-28';
         <h2>Changes</h2>
         <p>
           If the tools, hosting or advertising set-up changes, this page will be updated and the
-          "last updated" date above will change. Material changes to advertising or cookies will be
-          reflected in the cookie banner as well.
+          "last updated" date above will change.
         </p>
       </div>
     </article>

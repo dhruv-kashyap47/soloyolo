@@ -16,6 +16,10 @@ import { buildCsp, inlineScriptHashes, inlineStyleHashes, renderHeaders } from '
 const DIST = 'dist';
 const ALLOWLIST = 'config/third-party.json';
 const ANALYTICS = 'config/analytics.json';
+// Static host rules live in public/_headers so they are visible in the repo.
+// They are merged into the generated file because the CSP hashes must be
+// computed at build time and the generator owns dist/_headers.
+const STATIC_HEADERS = 'public/_headers';
 
 async function htmlFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -65,7 +69,18 @@ export async function buildHeaders({
     reportUrl,
   });
   const siteUrl = (process.env.PUBLIC_SITE_URL ?? 'https://soloyolotools.com').replace(/\/+$/, '');
-  const headers = renderHeaders({ csp, siteUrl, reportUrl });
+  let headers = renderHeaders({ csp, siteUrl, reportUrl });
+
+  // Preserve the checked-in host rules. They are appended after the generated
+  // blocks so a noindex for a preview alias is never overridden by an earlier
+  // index/follow rule.
+  let staticRules = '';
+  try {
+    staticRules = (await readFile(STATIC_HEADERS, 'utf8')).trim();
+  } catch {
+    /* no static file: generated rules still cover every Pages project */
+  }
+  if (staticRules) headers = `${headers.trimEnd()}\n\n${staticRules}\n`;
   await writeFile(join(dist, '_headers'), headers, 'utf8');
 
   log(

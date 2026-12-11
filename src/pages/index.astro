@@ -1,7 +1,6 @@
 ---
 import Decimal from 'decimal.js';
 
-import AdSlot from '@/components/ads/AdSlot.astro';
 import BaseLayout from '@/components/layout/BaseLayout.astro';
 import FAQList from '@/components/ui/FAQList.astro';
 import InvoiceCountries from '@/components/home/demos/InvoiceCountries.astro';
@@ -267,12 +266,6 @@ const countryCards = [
     </div>
   </section>
 
-  <aside class="ad-band" aria-label="Advertisement">
-    <div class="wrap">
-      <AdSlot name="leaderboard" />
-    </div>
-  </aside>
-
   <section class="tools-section" aria-labelledby="tools-heading">
     <div class="wrap">
       <div class="section-line">
@@ -281,25 +274,13 @@ const countryCards = [
         </div>
       </div>
 
-      <div class="paper-layout">
-        <ToolDirectory />
-
-        <aside class="ad-rail" aria-label="Sponsored">
-          <AdSlot name="sidebar" />
-        </aside>
-      </div>
+      <ToolDirectory />
     </div>
   </section>
 
   <section class="desk-section" aria-label="Your desk">
     <TodayDashboard variant="compact" client:idle />
   </section>
-
-  <aside class="ad-band" aria-label="Advertisement">
-    <div class="wrap">
-      <AdSlot name="infeed" />
-    </div>
-  </aside>
 
   <section class="proof-section" aria-labelledby="proof-heading">
     <div class="wrap">
@@ -373,12 +354,6 @@ const countryCards = [
     </div>
   </section>
 
-  <aside class="ad-band" aria-label="Advertisement">
-    <div class="wrap">
-      <AdSlot name="infeed" />
-    </div>
-  </aside>
-
   <section class="country-section" aria-labelledby="countries-heading">
     <div class="wrap">
       <div class="section-line">
@@ -410,12 +385,6 @@ const countryCards = [
       </p>
     </div>
   </section>
-
-  <aside class="ad-band" aria-label="Advertisement">
-    <div class="wrap">
-      <AdSlot name="leaderboard" />
-    </div>
-  </aside>
 
   <section class="mt-16 sm:mt-20" aria-labelledby="guide-heading">
     <div class="wrap">
@@ -477,9 +446,9 @@ const countryCards = [
           <h3>A toolkit, not a subscription</h3>
           <p>
             Every tool is free. There is no account, no trial, no export limit and no email gate.
-            You can open a calculator, use it and close the tab. The site is funded by advertising:
-            if ads are enabled, they load only after you accept them, and essential-only cookies
-            mean no ad script runs. The tools themselves never depend on advertising to work.
+            You can open a calculator, use it and close the tab. The site is funded by Google
+            AdSense, with consent handled by Google Privacy &amp; messaging. The tools themselves
+            never depend on advertising to work.
           </p>
 
           <h2>Private by default, because the maths is local</h2>
@@ -503,9 +472,13 @@ const countryCards = [
             Canada, Australia, Germany, Switzerland, India and the United Arab Emirates with the
             currency, tax name, registration label and fields each market expects. The{' '}
             <a href="/countries/">country guides</a> compare the rules and open the generator
-            already set to the right market. India splits one GST total into CGST + SGST or IGST,
-            the UAE can print a customer TRN, and Germany and Switzerland use their own VAT wording.
-            Every tax claim is sourced and dated, and none of it is presented as tax advice.
+            already set to the right market: the{' '}
+            <a href="/uk/invoice-generator/">UK invoice generator</a> and{' '}
+            <a href="/in/invoice-generator/">India invoice generator</a> are the two most used.
+            India splits one GST total into CGST + SGST or IGST, the UAE can print a customer TRN,
+            and Germany and Switzerland use their own VAT wording. The{' '}
+            <a href="/resources/">resources index</a> collects the official sources behind every
+            claim. None of it is presented as tax advice.
           </p>
 
           <h2>Who it is for</h2>
@@ -592,12 +565,7 @@ const countryCards = [
         </a>
       </div>
     </div>
-    <div class="wrap closing-ad">
-      <AdSlot name="end" />
-    </div>
   </section>
-
-  <AdSlot name="anchor" />
 </BaseLayout>
 
 <script>
@@ -625,25 +593,5 @@ const countryCards = [
       grid.prepend(match);
       match.dataset.own = 'true';
     }
-  }
-
-  // The rail is sticky in CSS; this only warms its edge once it is stuck, so
-  // the transition has a cause rather than firing on every scroll frame.
-  const rail = document.querySelector<HTMLElement>('.ad-rail');
-  const railSlot = rail?.querySelector<HTMLElement>('.ad-slot-sidebar');
-
-  if (rail && railSlot) {
-    let frame = 0;
-    const markStuck = () => {
-      frame = 0;
-      railSlot.dataset.stuck = String(rail.getBoundingClientRect().top <= 97);
-    };
-    const schedule = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(markStuck);
-    };
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-    markStuck();
   }
 </script>

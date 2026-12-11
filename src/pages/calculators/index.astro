@@ -1,5 +1,4 @@
 ---
-import AdSlot from '@/components/ads/AdSlot.astro';
 import BaseLayout from '@/components/layout/BaseLayout.astro';
 import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import Callout from '@/components/ui/Callout.astro';
@@ -82,10 +81,6 @@ const jsonLd = [
       </div>
     </div>
 
-    <aside class="ad-band mt-12 sm:mt-14" aria-label="Advertisement">
-      <AdSlot format="top" />
-    </aside>
-
     <section class="mt-14 sm:mt-16" aria-labelledby="generators">
       <div class="grid grid-cols-12 gap-6">
         <div class="col-span-12 lg:col-span-5">
@@ -143,10 +138,6 @@ const jsonLd = [
       </div>
     </section>
 
-    <aside class="ad-band mt-12 sm:mt-14" aria-label="Advertisement">
-      <AdSlot format="inarticle" />
-    </aside>
-
     <div class="closing-panel sq mt-12 sm:mt-14">
       <div>
         <h2 class="mt-2 max-w-[30ch] text-[clamp(1.35rem,1.2rem+1vw,1.75rem)] font-medium tracking-[-0.02em]">
@@ -168,9 +159,5 @@ const jsonLd = [
         </a>
       </div>
     </div>
-
-    <aside class="ad-band mt-12 mb-6 sm:mt-14" aria-label="Advertisement">
-      <AdSlot format="end" />
-    </aside>
   </div>
 </BaseLayout>

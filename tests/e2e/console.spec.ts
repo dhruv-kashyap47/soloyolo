@@ -7,7 +7,14 @@ for (const route of ROUTES) {
     const pageErrors: string[] = [];
 
     page.on('console', (message) => {
-      if (message.type() === 'error') consoleErrors.push(message.text());
+      // Google's ad/anti-abuse frames emit report-only CSP notices in their own
+      // context. Those are third-party diagnostics, not errors from this site.
+      if (
+        message.type() === 'error' &&
+        !/\[Report Only\]|google\.com\/recaptcha/i.test(message.text())
+      ) {
+        consoleErrors.push(message.text());
+      }
     });
     page.on('pageerror', (error) => pageErrors.push(error.message));
 

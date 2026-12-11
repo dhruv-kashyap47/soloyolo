@@ -1,5 +1,4 @@
 ---
-import AdSlot from '@/components/ads/AdSlot.astro';
 import BaseLayout from '@/components/layout/BaseLayout.astro';
 import ToolPageLayout from '@/components/layout/ToolPageLayout.astro';
 import Section from '@/components/ui/Section.astro';
@@ -17,9 +16,10 @@ const url = new URL(path, siteUrl).href;
 // The comparison reflects the most recent country check, so the schema reports
 // the latest `verifiedOn` across the eight configurations rather than a build
 // timestamp.
-const lastVerified = COUNTRIES.map((country) => country.verifiedOn)
-  .sort()
-  .at(-1) ?? undefined;
+const lastVerified =
+  COUNTRIES.map((country) => country.verifiedOn)
+    .sort()
+    .at(-1) ?? undefined;
 
 const jsonLd = [
   {
@@ -122,10 +122,6 @@ const jsonLd = [
       </div>
     </Section>
 
-    <aside class="ad-band mt-12 sm:mt-14" aria-label="Advertisement">
-      <AdSlot format="top" />
-    </aside>
-
     {COUNTRIES.map((country) => {
       const guides = guidesForCountry(country.code);
       return (
@@ -166,10 +162,6 @@ const jsonLd = [
         </section>
       );
     })}
-
-    <aside class="ad-band mt-12 sm:mt-14" aria-label="Advertisement">
-      <AdSlot format="inarticle" />
-    </aside>
 
     <Section id="how-it-works" title="How the country layer works">
       <div class="prose-ledger">
@@ -221,9 +213,5 @@ const jsonLd = [
         </p>
       </div>
     </Section>
-
-    <aside class="ad-band mt-14 max-w-xl" aria-label="Advertisement">
-      <AdSlot format="end" />
-    </aside>
   </ToolPageLayout>
 </BaseLayout>

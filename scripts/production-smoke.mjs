@@ -24,6 +24,8 @@ const ROUTES = [
 ];
 
 const analytics = JSON.parse(await readFile('config/analytics.json', 'utf8'));
+const allowlist = JSON.parse(await readFile('config/third-party.json', 'utf8'));
+const approvedOrigins = [...(allowlist.cmp ?? []), ...(allowlist.adStack ?? [])];
 
 function isAnalyticsOrigin(origin) {
   const host = new URL(origin).hostname;
@@ -61,14 +63,14 @@ for (const route of ROUTES) {
   const expected = `${BASE}${route}`;
   if (canonical !== expected) failures.push(`${route}: canonical ${canonical} != ${expected}`);
 
-  // A fresh browser context has no analytics consent, so the tag must not be
-  // requested and must not have created a dataLayer. The hashed bootstrap and
-  // the approved container id are still in the HTML.
+  // The Google tags load on every page; Google Privacy & messaging controls
+  // consent. Consent Mode starts denied, and both tags must be present once.
   const gtmCount = await page.locator('script[src*="googletagmanager.com/gtm.js"]').count();
-  if (gtmCount !== 0) failures.push(`${route}: Google tag requested before consent (${gtmCount})`);
-  if (await page.evaluate(() => 'dataLayer' in window)) {
-    failures.push(`${route}: dataLayer created before consent`);
-  }
+  if (gtmCount !== 1) failures.push(`${route}: Google tag count ${gtmCount}`);
+  const adCount = await page
+    .locator('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')
+    .count();
+  if (adCount !== 1) failures.push(`${route}: AdSense tag count ${adCount}`);
   if (!(await page.content()).includes(analytics.googleTagId)) {
     failures.push(`${route}: Google tag id ${analytics.googleTagId} missing`);
   }
@@ -77,7 +79,12 @@ for (const route of ROUTES) {
     ...new Set(
       requests
         .map((url) => new URL(url))
-        .filter((url) => url.origin !== BASE && !isAnalyticsOrigin(url.origin))
+        .filter(
+          (url) =>
+            url.origin !== BASE &&
+            !isAnalyticsOrigin(url.origin) &&
+            !approvedOrigins.includes(url.origin),
+        )
         .map((url) => url.origin),
     ),
   ];

@@ -19,8 +19,15 @@ test.describe('layout regressions', () => {
       .evaluate((section) => getComputedStyle(section).contentVisibility);
     expect(visibility).toBe('visible');
 
-    // Ads and the demo pause control are screen furniture and must not print.
-    await expect(page.locator('.ad-band').first()).toBeHidden();
+    // Google's injected ads and the demo pause control are screen furniture.
+    await page.evaluate(() => {
+      const ad = document.createElement('ins');
+      ad.className = 'adsbygoogle';
+      ad.dataset.testAd = 'true';
+      ad.textContent = 'advert';
+      document.body.append(ad);
+    });
+    await expect(page.locator("ins.adsbygoogle[data-test-ad='true']")).toBeHidden();
     await expect(page.locator('.demo-controls')).toBeHidden();
   });
 

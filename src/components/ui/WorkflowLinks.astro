@@ -1,0 +1,67 @@
+---
+interface Props {
+  current?: string;
+}
+
+const { current } = Astro.props;
+
+const steps = [
+  {
+    label: 'Set your rate',
+    href: '/calculators/hourly-rate-calculator/',
+    detail: 'Find the number a project has to earn.',
+  },
+  {
+    label: 'Send a quote',
+    href: '/generators/quote-generator/',
+    detail: 'Agree scope, price and expiry before work starts.',
+  },
+  {
+    label: 'Invoice the work',
+    href: '/generators/invoice-generator/',
+    detail: 'Turn the agreed price into a document you can send.',
+  },
+  {
+    label: 'Record payment',
+    href: '/generators/receipt-generator/',
+    detail: 'Show what arrived and what is still outstanding.',
+  },
+  {
+    label: 'Chase a late invoice',
+    href: '/generators/payment-reminder-generator/',
+    detail: 'Follow up without restarting the conversation.',
+  },
+];
+---
+
+<section class="mt-14" aria-labelledby="workflow-heading">
+  <div class="max-w-3xl">
+    <h2
+      id="workflow-heading"
+      class="text-[clamp(1.6rem,1.3rem+1.5vw,2rem)] font-medium leading-tight tracking-[-0.02em]"
+    >
+      One workflow, five tools
+    </h2>
+    <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+      These tools are built to be used in order. Start with a rate you can defend, then carry the
+      same number through the quote, the invoice, the receipt and the follow-up.
+    </p>
+  </div>
+  <ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+    {steps.map((step, index) => (
+      <li class="card p-4">
+        <a
+          href={step.href}
+          aria-current={current === step.href ? 'page' : undefined}
+          class="link-draw block text-sm font-medium text-ink"
+        >
+          <span class="block text-[0.6875rem] font-semibold tracking-[0.12em] text-muted uppercase">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span class="mt-1 block">{step.label}</span>
+          <span class="mt-1 block text-xs leading-snug text-ink-soft">{step.detail}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>

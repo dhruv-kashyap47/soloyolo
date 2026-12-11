@@ -47,23 +47,11 @@ test.describe('the country hub', () => {
     }
   });
 
-  test('keeps its ad boxes reserved', async ({ page }) => {
+  test('carries no manual ad boxes', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/countries/');
 
-    const heights = await page.evaluate(() => ({
-      leaderboard: Math.round(
-        document.querySelector('[data-slot="leaderboard"]')!.getBoundingClientRect().height,
-      ),
-      infeed: Math.round(
-        document.querySelector('[data-slot="infeed"]')!.getBoundingClientRect().height,
-      ),
-      end: Math.round(document.querySelector('[data-slot="end"]')!.getBoundingClientRect().height),
-    }));
-
-    expect(heights.leaderboard).toBe(120);
-    expect(heights.infeed).toBe(280);
-    expect(heights.end).toBe(250);
+    await expect(page.locator('[data-slot], .ad-slot, .ad-band')).toHaveCount(0);
   });
 });
 

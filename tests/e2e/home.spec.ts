@@ -29,7 +29,7 @@ test('the hero explains who the tools are for and how to use them', async ({ pag
   await expect(page.locator('.section-note')).toHaveCount(0);
 });
 
-test('the hero demo runs and every ad slot reserves space', async ({ page }) => {
+test('the hero demo runs with no manual ad boxes', async ({ page }) => {
   await page.goto('/');
 
   // The interactive mock is hidden on phones by design; the tools take its
@@ -44,18 +44,11 @@ test('the hero demo runs and every ad slot reserves space', async ({ page }) => 
     await expect(page.locator('.demo-rate')).toBeHidden();
   }
 
-  // The home carries two leaderboards, two in-feed units, one rail and one
-  // closing unit, plus the dismissible mobile anchor.
-  const slotCounts: [string, number][] = [
-    ['leaderboard', 2],
-    ['infeed', 2],
-    ['sidebar', 1],
-    ['anchor', 1],
-    ['end', 1],
-  ];
-  for (const [slot, count] of slotCounts) {
-    await expect(page.locator(`[data-slot="${slot}"]`)).toHaveCount(count);
-  }
+  // Advertising is auto-only: no reserved slots, labels or placeholder space.
+  await expect(page.locator('[data-slot], .ad-slot, .ad-band, .ad-rail')).toHaveCount(0);
+  await expect(
+    page.locator('head > script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'),
+  ).toHaveCount(1);
 });
 
 test('the compact desk logs an hour and keeps it after a reload', async ({ page }) => {
@@ -250,7 +243,7 @@ test('the add client action opens the collapsed client form and focuses it', asy
   await expect(page.getByLabel('Client name')).toBeFocused();
 });
 
-test('the anchor ad never appears without an advertising grant', async ({ browser }) => {
+test('no custom consent banner blocks the tools on a phone', async ({ browser }) => {
   const ctx = await browser.newContext({
     viewport: { width: 375, height: 800 },
     hasTouch: true,
@@ -259,51 +252,23 @@ test('the anchor ad never appears without an advertising grant', async ({ browse
   const page = await ctx.newPage();
 
   await page.goto('/');
-  await expect(page.locator('.ad-slot-anchor')).toBeHidden();
-
-  // An old "Accept all" is not an ad grant under the versioned analytics-only
-  // consent model, and the current model never grants advertising.
-  await page.evaluate(() => localStorage.setItem('soloyolo-consent', 'all'));
-  await page.reload();
-
-  // An anchor unit only shows when a live ad network is configured. The test
-  // build has no publisher id, so simulate one: the consent gate is what is
-  // under test, not the build environment.
-  await page.evaluate(() => {
-    const root = document.querySelector<HTMLElement>('.ad-slot-anchor');
-    if (root) root.dataset.network = 'adsense';
-    window.dispatchEvent(
-      new CustomEvent('soloyolo:consent', {
-        detail: { version: 2, analytics: true, ads: false, value: 'accepted' },
-      }),
-    );
-  });
-
-  await expect(page.locator('.ad-slot-anchor')).toBeHidden();
+  await expect(page.locator('#consent-banner')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Accept analytics' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Cookie settings' })).toHaveCount(0);
+  await expect(page.locator('head > script[src*="adsbygoogle.js"]')).toHaveCount(1);
   await ctx.close();
 });
 
-test('tool page ad slots keep their original reserved heights', async ({ page }) => {
+test('tool pages have no reserved ad boxes or empty rail space', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/calculators/hourly-rate-calculator/');
 
-  const heights = await page.evaluate(() => ({
-    top: Math.round(
-      document.querySelector('[data-slot="leaderboard"]')!.getBoundingClientRect().height,
-    ),
-    inarticle: Math.round(
-      document.querySelector('[data-slot="infeed"]')!.getBoundingClientRect().height,
-    ),
-    sidebar: Math.round(
-      document.querySelector('[data-slot="sidebar"]')!.getBoundingClientRect().height,
-    ),
-    end: Math.round(document.querySelector('[data-slot="end"]')!.getBoundingClientRect().height),
-  }));
-
-  expect(heights.top).toBe(120);
-  expect(heights.inarticle).toBe(280);
-  expect(heights.sidebar).toBe(600);
-  expect(heights.end).toBe(250);
+  await expect(page.locator('[data-slot], .ad-slot, .ad-rail')).toHaveCount(0);
+  await expect(
+    page.locator('head > script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'),
+  ).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: 'Common mistakes' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'One workflow, five tools' })).toBeVisible();
 });
 
 test('the home directory lists all twelve tools in two clear groups', async ({ page }) => {
@@ -383,21 +348,9 @@ test('calculator index lists the live calculators', async ({ page }) => {
   await expect(page.getByRole('link', { name: /break-even calculator/i }).first()).toBeVisible();
 });
 
-test('the calculator hub keeps its ad boxes reserved', async ({ page }) => {
+test('the calculator hub carries no manual ad boxes', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/calculators/');
 
-  const heights = await page.evaluate(() => ({
-    leaderboard: Math.round(
-      document.querySelector('[data-slot="leaderboard"]')!.getBoundingClientRect().height,
-    ),
-    infeed: Math.round(
-      document.querySelector('[data-slot="infeed"]')!.getBoundingClientRect().height,
-    ),
-    end: Math.round(document.querySelector('[data-slot="end"]')!.getBoundingClientRect().height),
-  }));
-
-  expect(heights.leaderboard).toBe(120);
-  expect(heights.infeed).toBe(280);
-  expect(heights.end).toBe(250);
+  await expect(page.locator('[data-slot], .ad-slot, .ad-band')).toHaveCount(0);
 });

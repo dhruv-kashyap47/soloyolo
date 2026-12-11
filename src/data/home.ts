@@ -16,7 +16,12 @@ export const HOME_FAQ: readonly Faq[] = [
   {
     question: 'Is soloyolo free?',
     answer:
-      'Yes. Every calculator and generator is free to use, with no paid tier and no paywalled result. The site is funded by advertising. If ads are enabled, their scripts load only after you accept them in the cookie banner; choosing essential-only means no ad script loads.',
+      'Yes. Every calculator and generator is free to use, with no paid tier and no paywalled result. The site is funded by Google AdSense, and consent for advertising is handled by Google Privacy & messaging, not by a banner on this site.',
+  },
+  {
+    question: 'How do advertising cookies work on soloyolo?',
+    answer:
+      'The site is funded by Google AdSense, which places automated ads and may use cookies for ad delivery and measurement. Google Privacy & messaging handles the consent choice, and you can change it there or opt out of personalised advertising in Google Ads Settings. Your calculator inputs and documents are processed in your browser and are not sent to us.',
   },
   {
     question: 'Who can use soloyolo?',

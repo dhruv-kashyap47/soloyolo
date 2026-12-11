@@ -325,16 +325,6 @@
     top: 1rem;
   }
 
-  /* Consent card: a fixed corner card, narrow and lifted off the bottom edge
-     so it is never read as a full-width action bar. */
-  .consent-card {
-    position: fixed;
-    right: max(var(--gut), calc((100% - var(--container)) / 2));
-    bottom: 24px;
-    z-index: 50;
-    width: min(calc(100vw - 2 * var(--gut)), 36rem);
-  }
-
   /* Footer links: a compact row on a pointer, a 44px touch target on a touch
      screen, with the drawn underline. */
   .footer-link {
@@ -855,34 +845,20 @@ footer.closing {
   color: #e6ddff;
 }
 
-/* Phones: the consent card is a compact strip along the bottom edge, so it
-   covers the calculator less. Same copy and buttons as the corner card. */
-@media (max-width: 639px) {
-  .consent-card {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: auto;
-    border-width: 1px 0 0;
-    border-radius: 1rem 1rem 0 0;
-    padding: 0.75rem var(--gut) calc(0.75rem + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -12px 28px -16px rgb(0 0 0 / 0.7);
-  }
-
-  .consent-card > div {
-    margin-top: 0.5rem;
-  }
-}
-
 @media print {
   .no-print {
     display: none !important;
   }
 
-  /* Ads and demo controls are screen furniture: never put them on paper. */
-  .ad-band,
-  .ad-rail,
-  .ad-slot-anchor,
+  /* Google's auto ads are screen furniture: never put them on paper. */
+  ins.adsbygoogle,
+  iframe[src*='doubleclick'],
+  iframe[src*='googlesyndication'],
+  [data-ad-format],
+  .google-auto-placed {
+    display: none !important;
+  }
+
   .demo-controls {
     display: none !important;
   }
@@ -1622,8 +1598,6 @@ footer.closing {
   .btn,
   .card,
   .skip-link,
-  .consent-card,
-  .ad-slot,
   .field-input,
   .chip-btn,
   .quick-action,
@@ -1681,8 +1655,6 @@ footer.closing {
 .btn,
 .card,
 .skip-link,
-.consent-card,
-.ad-slot,
 .field-input,
 .chip-btn,
 .quick-action,
@@ -1731,8 +1703,7 @@ a[class*='rounded-full'],
 .hero-badge,
 kbd,
 .tag,
-.pill,
-.ad-dismiss {
+.pill {
   border-radius: var(--radius-sm);
 }
 
@@ -2301,207 +2272,14 @@ kbd,
   }
 }
 
-/* ---- Ad system: reserved boxes, visible label, safe gaps ---- */
-.ad-band {
-  padding-top: var(--space-2);
-}
-
-/*
- * min-height, never a fixed height. A taller responsive creative grows the
- * slot downwards instead of being clipped, and `overflow-anchor: none` keeps
- * the browser from moving content above it. `contain: layout` isolates the
- * box without the paint clipping that `overflow: hidden` used to add.
- */
-.ad-slot {
-  position: relative;
-  display: block;
-  width: 100%;
-  overflow: visible;
-  overflow-anchor: none;
-  contain: layout;
-  padding-top: 18px;
-  border: 1px solid var(--color-line);
-  border-radius: 14px;
-  background: var(--color-surface);
-}
-
-.ad-label {
-  position: absolute;
-  top: 3px;
-  left: 12px;
-  z-index: 2;
-  color: var(--color-muted);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  pointer-events: none;
-}
-
-.ad-placeholder {
-  position: absolute;
-  inset: 18px 0 0;
-  display: grid;
-  place-items: center;
-  color: var(--color-muted);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  pointer-events: none;
-}
-
-.ad-slot ins.adsbygoogle {
-  display: block;
-}
-
-.ad-slot:has(ins.adsbygoogle[data-pushed='true']) .ad-placeholder {
-  display: none;
-}
-
-/* Home reserves its own boxes (measured in docs/home-performance.md). The
-   margins that separate the home slots from the grids are home-only too. */
-.ad-slot-leaderboard {
-  min-height: 96px;
-}
-
-.ad-slot-infeed {
-  min-height: 160px;
-}
-
-html[data-page='home'] .ad-slot-infeed {
-  margin-top: var(--space-3);
-}
-
-.ad-slot-sidebar {
-  min-height: 600px;
-}
-
-.ad-slot-end {
-  min-height: 250px;
-}
-
-html[data-page='home'] .ad-slot-end {
-  margin-top: var(--space-4);
-}
-
-/* Tool pages keep the exact boxes their placement map defined before the
-   home system landed, so a filled unit there never shifts their layout. */
-html:not([data-page='home']) .ad-slot-leaderboard {
-  min-height: 100px;
-}
-
-html:not([data-page='home']) .ad-slot-infeed {
-  min-height: 280px;
-}
-
-@media (min-width: 768px) {
-  .ad-slot-leaderboard {
-    min-height: 112px;
-  }
-
-  html:not([data-page='home']) .ad-slot-leaderboard {
-    min-height: 120px;
-  }
-}
-
-.ad-slot-anchor {
-  display: none;
-}
-
-.ad-dismiss {
-  position: absolute;
-  top: 18px;
-  right: 8px;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: var(--hairline);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-2);
-  color: var(--color-ink-soft);
-  cursor: pointer;
-}
-
-@media (min-width: 768px) {
-  .ad-slot-leaderboard {
-    min-height: 112px;
-  }
-}
-
-@media (max-width: 767px) {
-  .home-main {
-    padding-bottom: 80px;
-  }
-
-  .ad-slot-anchor[data-active='true']:not([data-dismissed='true']) {
-    position: fixed;
-    left: var(--space-1);
-    right: var(--space-1);
-    bottom: calc(var(--space-1) + env(safe-area-inset-bottom, 0px));
-    z-index: 35;
-    display: block;
-    width: auto;
-    min-height: 64px;
-    box-shadow: 0 -12px 30px -18px rgb(0 0 0 / 0.85);
-  }
-}
-
 /* The chevron is a stylesheet background, not a style attribute: a strict
    style-src blocks the latter but allows this class. */
 .field-select {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='m3.5 5.5 3.5 3.5 3.5-3.5' stroke='%2382868d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-/* ---- Consent preferences ---- */
-.consent-option {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-  color: var(--color-ink-soft);
-  font-size: 0.8125rem;
-}
-
-.consent-option input {
-  accent-color: var(--color-accent);
-  width: 16px;
-  height: 16px;
-}
-
-.region-field,
-.consent-card {
+.region-field {
   container-type: inline-size;
-}
-
-/* Small screens: consent stays a compact sheet so it never buries the four
-   primary actions or the fixed header. The full wording remains available. */
-@media (max-width: 639px) {
-  .consent-card {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: auto;
-    border-width: 1px 0 0;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -12px 28px -16px rgb(0 0 0 / 0.8);
-  }
-
-  .consent-card p:nth-of-type(2) {
-    font-size: 0.75rem;
-  }
-
-  .consent-card .btn {
-    min-height: 40px;
-    padding: 0.375rem 0.75rem;
-    font-size: 0.8125rem;
-  }
-
-  .consent-card [data-consent-preferences],
-  .consent-card [data-consent-save] {
-    min-height: 34px;
-  }
 }
 
 /* ---- Generator hydrating on idle: reserved shell, honest first tap ---- */
@@ -2640,7 +2418,6 @@ html:not([data-page='home']) .ad-slot-infeed {
 
 .home-main {
   overflow-x: clip;
-  padding-bottom: 80px;
 }
 
 .hero {
@@ -3880,135 +3657,6 @@ html:not([data-page='home']) .ad-slot-infeed {
 
   .tk-tone-glow {
     transform: translateX(calc(200% + 4px));
-  }
-}
-
-/* ---- Ad containers: neutral, reserved, never a tile ---- */
-
-.ad-band {
-  margin-block: 40px;
-  padding-block: 20px;
-  border-block: 1px solid var(--color-line);
-  background: var(--color-canvas);
-}
-
-.ad-rail {
-  display: none;
-}
-
-@media (min-width: 1100px) {
-  .paper-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 48px;
-    align-items: start;
-  }
-
-  /* A standard 300 × 600 rail, parked below the 64px header. Native sticky
-     keeps it with the reader through the whole send section; the box only
-     changes its hairline when it is actually stuck. */
-  .ad-rail {
-    position: sticky;
-    top: 96px;
-    display: block;
-    align-self: start;
-    width: 300px;
-    transition:
-      transform 320ms var(--squircle-ease),
-      opacity 320ms ease;
-  }
-
-  .ad-rail .ad-slot-sidebar {
-    width: 300px;
-    height: 600px;
-    min-height: 600px;
-    padding: 0;
-    border: 1px solid rgb(255 255 255 / 0.09);
-    background:
-      radial-gradient(120% 90% at 50% -10%, rgb(76 141 255 / 0.08), transparent 62%), #07070c;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.05),
-      0 26px 60px -50px rgb(0 0 0 / 1);
-    overflow: hidden;
-    transition:
-      border-color 360ms ease,
-      box-shadow 360ms ease,
-      transform 360ms var(--squircle-ease);
-  }
-
-  .ad-rail .ad-slot-sidebar .ad-label {
-    top: 14px;
-    left: 16px;
-  }
-
-  .ad-rail .ad-slot-sidebar .ad-placeholder {
-    inset: 42px 16px 16px;
-    border: 0;
-    border-radius: 10px;
-  }
-
-  .ad-rail .ad-slot-sidebar ins.adsbygoogle {
-    position: absolute;
-    inset: 38px 0 0;
-  }
-
-  .ad-rail .ad-slot-sidebar[data-stuck='true'] {
-    border-color: rgb(76 141 255 / 0.26);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.06),
-      0 30px 70px -44px rgb(76 141 255 / 0.38);
-  }
-}
-
-@media (max-width: 1099px) {
-  .ad-rail {
-    display: none;
-  }
-}
-
-.ad-slot {
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: 14px;
-  overflow: visible;
-  overflow-anchor: none;
-  contain: layout;
-}
-
-.ad-label {
-  color: var(--color-muted);
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.ad-placeholder {
-  color: var(--color-muted);
-  background: transparent;
-  font-size: 0.6875rem;
-  letter-spacing: 0.04em;
-}
-
-.ad-slot-leaderboard {
-  min-height: 100px;
-}
-.ad-slot-infeed {
-  min-height: 160px;
-}
-.ad-slot-sidebar {
-  min-height: 600px;
-}
-.ad-slot-end {
-  min-height: 250px;
-}
-
-@media (min-width: 768px) {
-  .ad-slot-leaderboard {
-    min-height: 112px;
-  }
-  .ad-slot-infeed {
-    min-height: 180px;
   }
 }
 
@@ -6489,10 +6137,6 @@ html:not([data-page='home']) .ad-slot-infeed {
   justify-content: flex-end;
 }
 
-.closing-ad {
-  margin-top: 48px;
-}
-
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -6716,9 +6360,6 @@ html:not([data-page='home']) .ad-slot-infeed {
     min-height: 148px;
   }
 
-  .ad-slot-sidebar {
-    min-height: 320px;
-  }
 }
 
 /* When the tile itself is narrow (a phone, or the half column at tablet)
@@ -6731,12 +6372,6 @@ html:not([data-page='home']) .ad-slot-infeed {
     align-self: stretch;
     border-radius: var(--radius-md);
   }
-}
-
-/* Film harness only: a fixed consent card would sit over the captured stage. */
-html[data-film='true'] .consent-card,
-html[data-film='true'] .ad-slot-anchor {
-  display: none !important;
 }
 
 /* Screenshot harness only: full-page captures must lay out every section. */
@@ -6756,11 +6391,6 @@ html[data-cv='off'] .closing {
 
   .demo-cursor {
     display: none;
-  }
-
-  .ad-rail,
-  .ad-rail .ad-slot-sidebar {
-    transition: none !important;
   }
 
   .hero-explore::after {
@@ -6896,29 +6526,6 @@ html[data-theme='light'] .demo,
 html[data-theme='light'] .toolkit {
   color-scheme: light;
   color: var(--color-ink);
-}
-
-/* Quiet ad surface: the reserved box is a well on the page, not a black plate. */
-html[data-theme='light'] .ad-placeholder {
-  color: var(--color-muted);
-}
-
-/* The sticky ad rail keeps a quiet tint on paper; the box itself is the same
-   reserved surface as every other slot. */
-html[data-theme='light'] .ad-rail .ad-slot-sidebar {
-  border-color: var(--color-line);
-  background:
-    radial-gradient(
-      120% 90% at 50% -10%,
-      color-mix(in srgb, var(--color-accent) 6%, transparent),
-      transparent 62%
-    ),
-    var(--color-surface);
-  box-shadow: var(--card-shadow);
-}
-
-html[data-theme='light'] .ad-rail .ad-slot-sidebar .ad-placeholder {
-  border-color: var(--color-line);
 }
 
 /* The command bar carries a white top-light and a black keycap on dark. */

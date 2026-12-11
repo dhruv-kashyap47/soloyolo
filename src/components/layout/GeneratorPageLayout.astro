@@ -1,6 +1,9 @@
 ---
+import { commonMistakesFor } from '@/data/common-mistakes';
 import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import SharePage from '@/components/layout/SharePage.astro';
+import CommonMistakes from '@/components/ui/CommonMistakes.astro';
+import WorkflowLinks from '@/components/ui/WorkflowLinks.astro';
 
 interface Crumb {
   label: string;
@@ -11,6 +14,8 @@ interface Props {
   eyebrow: string;
   title: string;
   description: string;
+  /** A one-sentence answer placed directly below the H1. Defaults to description. */
+  answer?: string;
   breadcrumbs: readonly Crumb[];
   /** Machine-readable freshness for pages whose facts were checked by hand. */
   verified?: {
@@ -23,7 +28,9 @@ interface Props {
   };
 }
 
-const { eyebrow, title, description, breadcrumbs, verified } = Astro.props;
+const { eyebrow, title, description, answer, breadcrumbs, verified } = Astro.props;
+const path = Astro.url.pathname;
+const mistakes = commonMistakesFor(path) ?? [];
 ---
 
 <div class="wrap">
@@ -35,7 +42,12 @@ const { eyebrow, title, description, breadcrumbs, verified } = Astro.props;
       <h1 class="mt-3 text-[clamp(2.1rem,1.4rem+3.4vw,3.4rem)] font-medium leading-[1.05] tracking-[-0.03em]">
         {title}
       </h1>
-      <p class="mt-4 text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">{description}</p>
+      <p class="mt-4 border-l-2 border-accent/40 pl-4 text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
+        <span class="mr-2 text-xs font-semibold tracking-[0.12em] text-accent-strong uppercase">
+          In short
+        </span>
+        {answer ?? description}
+      </p>
       {verified && (
         <p class="mt-3 text-sm text-muted">
           {verified.label}{' '}
@@ -89,6 +101,11 @@ const { eyebrow, title, description, breadcrumbs, verified } = Astro.props;
   </div>
 
   <slot />
+
+  <div class="no-print">
+    <CommonMistakes items={mistakes} />
+    <WorkflowLinks current={path} />
+  </div>
 
   <div class="no-print pb-12 sm:pb-16">
     <slot name="after" />

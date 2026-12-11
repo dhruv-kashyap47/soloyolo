@@ -1,13 +1,11 @@
 ---
 import '@/styles/global.css';
-import ConsentBanner from '@/components/ads/ConsentBanner.astro';
 import GoogleTag from '@/components/analytics/GoogleTag.astro';
 import CommandPalette from '@/components/home/CommandPalette';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
 import SEO from '@/components/seo/SEO.astro';
 import { SITE } from '@/config/site';
-import { CONSENT_KEY } from '@/lib/consent';
 
 interface Props {
   title: string;
@@ -22,13 +20,10 @@ interface Props {
 
 const { title, description, path, noindex, noCanonical, type, image, jsonLd } = Astro.props;
 
-// AdSense is only wired when a publisher id is configured, and the script is
-// injected from the client only after consent (ConsentBanner). It never blocks
-// rendering: the tag is created asynchronously after the page is interactive.
-const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT ?? '';
+// The AdSense tag loads once from the shared head and async, so it never
+// blocks first paint. Advertising consent is handled by Google Privacy &
+// messaging inside the tag; this site ships no custom consent banner.
 
-// The home page reserves a mobile anchor-ad inset from the first frame so the
-// unit can appear later without shifting the tools or their controls.
 const isHome = path === '/';
 
 // One colour family per kind of page, used by the accent tokens in global.css.
@@ -111,6 +106,12 @@ const baseJsonLd = [organisation, website, ...(jsonLd ?? [])];
 <html lang="en" data-page={isHome ? 'home' : 'tool'} data-family={family}>
   <head>
     <meta charset="utf-8" />
+    <script
+      is:inline
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5410502245448897"
+      crossorigin="anonymous"
+    ></script>
     <GoogleTag />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -160,65 +161,9 @@ const baseJsonLd = [organisation, website, ...(jsonLd ?? [])];
       image={image}
       jsonLd={baseJsonLd}
     />
-    {adsenseClient && <script is:inline define:vars={{ adsenseClient, CONSENT_KEY }}>
-      // Ad consent gate. Advertising is not enabled, and the current consent
-      // model never grants ad storage; this stays false even if an older key
-      // said "Accept all". Keeping the gate means a future ad build cannot
-      // load the library by accident.
-      (function () {
-        let loaded = false;
-        function loadAds() {
-          if (loaded) return;
-          loaded = true;
-          const inject = function () {
-            // A previous consent action may already have loaded the library.
-            // Never inject a second copy.
-            if (document.querySelector('script[src*="adsbygoogle.js"]')) return;
-            // Legal and information pages carry no slot: do not load the
-            // ad library (or its cookies) where there is nothing to fill.
-            if (!document.querySelector('.ad-slot[data-network="adsense"]')) {
-              loaded = false;
-              // The head can run before the body exists; try once the DOM
-              // is ready rather than losing a stored consent.
-              if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', loadAds, { once: true });
-              }
-              return;
-            }
-            const s = document.createElement('script');
-            s.src =
-              'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
-              adsenseClient;
-            s.async = true;
-            s.defer = true;
-            s.crossOrigin = 'anonymous';
-            document.head.appendChild(s);
-          };
-          // The ad library is never competing with first paint.
-          if (window.requestIdleCallback) window.requestIdleCallback(inject, { timeout: 2000 });
-          else window.setTimeout(inject, 600);
-        }
-        const allowed = function (value) {
-          // The versioned analytics consent has no ad grant; this check exists
-          // for a future model that adds one deliberately.
-          return Boolean(value && value.ads === true);
-        };
-        try {
-          const stored = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
-          if (allowed(stored)) loadAds();
-        } catch {
-          /* storage unavailable or malformed: no ad tag */
-        }
-        window.addEventListener('soloyolo:consent', function (event) {
-          if (allowed(event.detail)) loadAds();
-        });
-      })();
-    </script>}
   </head>
   <body class="flex min-h-dvh flex-col">
-    <Header>
-      <ConsentBanner />
-    </Header>
+    <Header />
     <main id="main" class:list={['flex-1', !isHome && 'pt-16', isHome && 'home-main']}>
       <slot />
     </main>

@@ -93,7 +93,7 @@ test('calculator page exposes canonical, OG and structured data', async ({ page 
   expect(types).toContain('BreadcrumbList');
 });
 
-test('the Google tag is present but not requested before analytics consent', async ({ page }) => {
+test('the approved Google tags are present on every public page', async ({ page }) => {
   for (const route of [
     '/',
     '/calculators/hourly-rate-calculator/',
@@ -101,18 +101,11 @@ test('the Google tag is present but not requested before analytics consent', asy
   ]) {
     await page.goto(route);
 
-    // The hashed bootstrap is in the HTML, so the approved container id is
-    // discoverable, but no script element or dataLayer exists until the
-    // visitor accepts analytics.
     expect(await page.content()).toContain('GTM-NJMCB9BQ');
     await expect(
-      page.locator('script[src*="googletagmanager.com/gtm.js"]'),
-      `Google tag requested on ${route} before consent`,
-    ).toHaveCount(0);
-    expect(
-      await page.evaluate(() => 'dataLayer' in window),
-      `dataLayer created on ${route} before consent`,
-    ).toBe(false);
+      page.locator('head > script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'),
+    ).toHaveCount(1);
+    await expect(page.locator('head > script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(1);
   }
 });
 

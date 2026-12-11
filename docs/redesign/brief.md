@@ -187,7 +187,7 @@ Ad facts:
 
 - `SEO.astro` generates `<title>`, description, canonical, `robots` only when `noindex`, Open Graph (`og:type`, `site_name`, title, description, url, locale, image, image width/height/alt), Twitter (`summary_large_image`, title, description, image, alt) and injects JSON-LD.
 - Title template appends `| SoloYolo` unless the title already contains `SoloYolo`.
-- Canonical host comes from `Astro.site` (`PUBLIC_SITE_URL` in the environment; default `https://soloyolo.example.com`). The actual domain is a placeholder.
+- Canonical host comes from `Astro.site` (`PUBLIC_SITE_URL` in the environment; default `https://soloyolotools.com`). Only this host is public; `www`, http and `pages.dev` redirect to it.
 - JSON-LD currently emitted:
   - Home: `Organization`, `WebSite`.
   - Every non-home page with breadcrumbs: `BreadcrumbList`.
@@ -197,10 +197,10 @@ Ad facts:
   - Pages with FAQ: `FAQPage`.
 - Sitemap: `sitemap-index.xml` plus `sitemap-0.xml`; 404 excluded.
 - `robots.txt` is generated at build time and points to the sitemap.
-- `public/ads.txt` exists with a placeholder publisher line.
-- Consent banner is a custom dialog, not a TCF-certified CMP. Keep the `soloyolo-consent` key and the `{ ads, analytics, value }` event contract.
-- No `_redirects`, no host config, no canonical-host redirect. URLs must not change.
-- Placeholders that must not be mistaken for real business facts: domain `soloyolo.example.com`, email `hello@soloyolo.example`, ads publisher `pub-0000000000000000`, legal operator identity pending.
+- `public/ads.txt` carries the live AdSense publisher id `pub-5410502245448897`.
+- Advertising consent is handled by Google Privacy & messaging; the site ships no custom consent banner.
+- `public/_redirects` carries path 301s; host-level redirects (http, www, pages.dev) are configured in the Cloudflare dashboard.
+- Placeholders that must not be mistaken for real business facts: email `hello@soloyolo.example`, legal operator identity pending.
 
 ---
 

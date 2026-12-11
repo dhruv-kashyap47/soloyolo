@@ -1,14 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { isAnalyticsOrigin } from '../../src/config/analytics';
+import { THIRD_PARTY_ORIGINS } from '../../src/config/third-party';
 import { ROUTES } from './routes';
 
 /**
  * Every request must stay on the site origin except the approved Google tag
- * hosts from `config/analytics.json`. No AdSense or CMP is loaded unless the
- * ad build is configured.
- *
- * P6-11b–f need a second build with `PUBLIC_ADSENSE_CLIENT` set and a
- * configured CMP account, so they are not here yet (task.md).
+ * hosts and the AdSense/Privacy & messaging origins captured in
+ * `config/third-party.json`. Anything else fails the test.
  */
 for (const route of ROUTES) {
   test(`${route} makes no unapproved third-party request`, async ({ page }) => {
@@ -33,7 +31,12 @@ for (const route of ROUTES) {
       ...new Set(
         requests
           .map((url) => new URL(url))
-          .filter((url) => url.origin !== siteOrigin && !isAnalyticsOrigin(url.origin))
+          .filter(
+            (url) =>
+              url.origin !== siteOrigin &&
+              !isAnalyticsOrigin(url.origin) &&
+              !THIRD_PARTY_ORIGINS.includes(url.origin),
+          )
           .map((url) => url.origin),
       ),
     ];

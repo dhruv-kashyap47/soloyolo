@@ -1,6 +1,9 @@
 ---
+import { commonMistakesFor } from '@/data/common-mistakes';
 import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import SharePage from '@/components/layout/SharePage.astro';
+import CommonMistakes from '@/components/ui/CommonMistakes.astro';
+import WorkflowLinks from '@/components/ui/WorkflowLinks.astro';
 
 interface Crumb {
   label: string;
@@ -11,12 +14,16 @@ interface Props {
   eyebrow: string;
   title: string;
   description: string;
+  /** A one-sentence answer placed directly below the H1. Defaults to description. */
+  answer?: string;
   breadcrumbs: readonly Crumb[];
   /** Wrap the content in a two-column layout with a desktop sticky rail. */
   sidebar?: boolean;
 }
 
-const { eyebrow, title, description, breadcrumbs, sidebar = false } = Astro.props;
+const { eyebrow, title, description, answer, breadcrumbs, sidebar = false } = Astro.props;
+const path = Astro.url.pathname;
+const mistakes = commonMistakesFor(path) ?? [];
 ---
 
 <div class="wrap">
@@ -27,7 +34,12 @@ const { eyebrow, title, description, breadcrumbs, sidebar = false } = Astro.prop
     <h1 class="mt-3 text-[clamp(2.1rem,1.4rem+3.4vw,3.4rem)] font-medium leading-[1.05] tracking-[-0.03em]">
       {title}
     </h1>
-    <p class="mt-4 text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">{description}</p>
+    <p class="mt-4 border-l-2 border-accent/40 pl-4 text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
+      <span class="mr-2 text-xs font-semibold tracking-[0.12em] text-accent-strong uppercase">
+        In short
+      </span>
+      {answer ?? description}
+    </p>
     <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
       <p class="flex items-center gap-2 text-sm text-muted">
         <svg
@@ -42,7 +54,8 @@ const { eyebrow, title, description, breadcrumbs, sidebar = false } = Astro.prop
             d="M5.5 8.5V6.75a4.5 4.5 0 1 1 9 0V8.5"
             stroke="currentColor"
             stroke-width="1.4"
-            stroke-linecap="round"></path>
+            stroke-linecap="round"
+          ></path>
           <rect
             x="3.75"
             y="8.5"
@@ -50,7 +63,8 @@ const { eyebrow, title, description, breadcrumbs, sidebar = false } = Astro.prop
             height="8.25"
             rx="1.75"
             stroke="currentColor"
-            stroke-width="1.4"></rect>
+            stroke-width="1.4"
+          ></rect>
         </svg>
         Runs entirely in your browser. No account, no uploads.
       </p>
@@ -58,20 +72,23 @@ const { eyebrow, title, description, breadcrumbs, sidebar = false } = Astro.prop
     </div>
   </header>
 
-  {
-    sidebar ? (
-      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-12">
-        <div class="min-w-0">
-          <slot />
-        </div>
-        <div class="max-lg:hidden">
-          <div class="sticky top-20">
-            <slot name="sidebar" />
-          </div>
+  {sidebar ? (
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-12">
+      <div class="min-w-0">
+        <slot />
+      </div>
+      <div class="max-lg:hidden">
+        <div class="sticky top-20">
+          <slot name="sidebar" />
         </div>
       </div>
-    ) : (
-      <slot />
-    )
-  }
+    </div>
+  ) : (
+    <slot />
+  )}
+
+  <div class="no-print">
+    <CommonMistakes items={mistakes} />
+    <WorkflowLinks current={path} />
+  </div>
 </div>
