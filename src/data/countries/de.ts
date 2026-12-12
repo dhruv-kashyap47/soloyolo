@@ -146,7 +146,7 @@ export const DE_INVOICE_PAGE: CountryPageContent = {
         'For a domestic B2B supply, a PDF is an ordinary invoice and is not a structured e-invoice. Receiving has been mandatory since 1 January 2025. Issuing becomes mandatory for turnover above €800,000 from 1 January 2027 and for all businesses from 1 January 2028.',
     },
     {
-      question: 'What payment terms are normal?',
+      question: 'What payment terms are normal in Germany?',
       answer:
         'Fourteen or thirty days are common. The page starts with 14 days because it is a frequent practice, but the UStG does not set a payment period. Change the due date and the terms to what you agreed.',
     },

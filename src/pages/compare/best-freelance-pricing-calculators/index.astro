@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import ComparisonPageLayout from '@/components/layout/ComparisonPageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import { PRICING_ROUNDUP } from '@/data/comparisons';
+
+const roundup = PRICING_ROUNDUP;
+const siteUrl = Astro.site ?? new URL('https://soloyolotools.com');
+const path = '/compare/best-freelance-pricing-calculators/';
+const pageUrl = new URL(path, siteUrl).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: roundup.h1,
+    description: roundup.description,
+    datePublished: roundup.checkedOn,
+    dateModified: roundup.checkedOn,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+    author: { '@id': new URL('/#organization', siteUrl).href },
+    publisher: { '@id': new URL('/#organization', siteUrl).href },
+    inLanguage: 'en',
+    about: roundup.picks.map((pick) => ({
+      '@type': 'SoftwareApplication',
+      name: pick.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: pick.href.startsWith('/') ? 'Any' : 'Web',
+    })),
+  },
+];
+
+const caveats = [
+  'Bonsai and FreshBooks publish free tools that are often called rate calculators, but neither turns a target income into a rate. We have described what they actually do instead of repeating the marketing label.',
+  'We could not find a standalone rate calculator on forecastapp.com; the well-known Harvest calculators live on getharvest.com. Neither Harvest forecast pricing nor promotional prices are quoted here.',
+  'SoloYolo deliberately does not model income tax in its rate calculators. Tools that ask for a tax rate produce a different number; compare like with like.',
+];
+---
+
+<BaseLayout
+  title={roundup.seoTitle}
+  description={roundup.description}
+  path={path}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <ComparisonPageLayout
+    eyebrow="Roundup"
+    title={roundup.h1}
+    answer={roundup.answer}
+    checkedOn={roundup.checkedOn}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Comparisons', href: '/compare/' },
+      { label: 'Freelance pricing calculators' },
+    ]}
+    faqs={roundup.faqs}
+    sources={roundup.sources}
+    caveats={caveats}
+    toolHref="/calculators/freelance-rate-calculator/"
+    toolLabel="Open the freelance rate calculator"
+    related={[
+      { href: '/compare/best-free-invoice-generators/', label: 'Best free invoice generators' },
+      { href: '/calculators/hourly-rate-calculator/', label: 'Hourly rate calculator' },
+      { href: '/calculators/project-profit-calculator/', label: 'Project profit calculator' },
+    ]}
+  >
+    <Section id="three-jobs" title="Three tools are being sold as one">
+      <div class="prose-ledger max-w-3xl">
+        {roundup.categories.map((category) => (
+          <>
+            <h3>{category.heading}</h3>
+            <p>{category.body}</p>
+          </>
+        ))}
+      </div>
+    </Section>
+
+    <Section id="the-calculators" title="Seven free tools worth knowing" width="wide">
+      <ol class="grid gap-5 sm:grid-cols-2">
+        {
+          roundup.picks.map((pick, index) => (
+            <li class="border-line border-t pt-4">
+              <p class="text-accent-strong text-[0.6875rem] font-semibold tracking-[0.12em] uppercase">
+                {index + 1}. {pick.cost}
+              </p>
+              <h3 class="mt-2 text-base font-semibold text-ink">{pick.name}</h3>
+              <p class="text-ink-soft mt-2 text-sm leading-relaxed">
+                <span class="text-ink font-medium">Best for:</span> {pick.bestFor}
+              </p>
+              <p class="text-ink-soft mt-2 text-sm leading-relaxed">{pick.summary}</p>
+              <p class="mt-3 text-sm">
+                <a
+                  href={pick.href}
+                  target={pick.href.startsWith('/') ? undefined : '_blank'}
+                  rel={pick.href.startsWith('/') ? undefined : 'noopener noreferrer'}
+                  class="link-draw text-accent-strong inline-flex min-h-11 items-center font-semibold"
+                >
+                  {pick.href.startsWith('/') ? 'Open the calculator' : 'Visit the official tool'}
+                  {!pick.href.startsWith('/') && <span class="sr-only"> (opens in a new tab)</span>}
+                </a>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </Section>
+
+    <Section id="how-to-choose" title="Which job do you actually need done?">
+      <div class="prose-ledger max-w-3xl">
+        <p>
+          If you are asking “what should I charge?”, use an income-goal calculator first: SoloYolo,
+          FreelanceRateLab, eInvoiceGenerator or Harvest Advanced. It gives you a floor built from
+          your own costs and billable hours.
+        </p>
+        <p>
+          If you already have a rate and want to know what it is worth after unbilled time, use a
+          billable-hours tool such as FreshBooks or Bonsai. If you want to know whether your floor is
+          competitive, check a market benchmark such as Bonsai Freelance Rates Explorer or the Harvest
+          benchmark. Use all three for different questions, not as alternatives for the same one.
+        </p>
+      </div>
+    </Section>
+  </ComparisonPageLayout>
+</BaseLayout>

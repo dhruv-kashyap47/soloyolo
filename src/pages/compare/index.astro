@@ -1,0 +1,180 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
+import FAQList from '@/components/ui/FAQList.astro';
+import Section from '@/components/ui/Section.astro';
+import { COMPARISON_INDEX } from '@/data/comparisons';
+
+const siteUrl = Astro.site ?? new URL('https://soloyolotools.com');
+const paths = ['/compare/', ...COMPARISON_INDEX.map((item) => `/compare/${item.slug}/`)];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'soloyolo tool comparisons',
+    description:
+      'Factual, source-linked comparisons of soloyolo with other free invoice generators and pricing tools.',
+    url: new URL('/compare/', siteUrl).href,
+    isPartOf: { '@id': new URL('/#website', siteUrl).href },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: paths.map((path, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: path === '/compare/' ? 'All soloyolo comparisons' : path.split('/')[2]?.replaceAll('-', ' ') ?? path,
+        url: new URL(path, siteUrl).href,
+      })),
+    },
+  },
+];
+
+const faqs = [
+  {
+    question: 'How do you compare these tools?',
+    answer:
+      'We read the provider own pages on the checked date and record what they say about cost, signup, where a document is made, where data is stored, document types and free limits. Each comparison lists its sources and prints anything we could not verify. We do not test every feature hands-on, and we say so.',
+  },
+  {
+    question: 'Are these paid reviews?',
+    answer:
+      'No. There are no paid placements, affiliate commissions or sponsored rankings in this section. The outbound source links go to the providers own pages.',
+  },
+  {
+    question: 'Why only these competitors?',
+    answer:
+      'They are the tools most often considered alongside a free invoice generator: standalone browser generators, an accounting suite, a bookkeeping product and a hosted sales workspace. We add a comparison only when we can verify its facts from official pages.',
+  },
+  {
+    question: 'Do the prices stay current?',
+    answer:
+      'No pricing is permanent. Every page shows the date the facts were checked and links to the source. Follow those links before you decide, especially for paid plans and free document limits.',
+  },
+  {
+    question: 'Does a comparison mean one tool is better?',
+    answer:
+      'No. Each page gives two "choose this if" lists because the right tool depends on the job. A hosted accounting product is better for recurring billing; a browser-local generator is better when you want no account and nothing uploaded.',
+  },
+];
+---
+
+<BaseLayout
+  title="Compare soloyolo with other invoice and pricing tools"
+  description="Factual, source-linked comparisons of soloyolo with Portant, Invoice-Generator.com, InvoiceModo, Zoho Invoice, Wave and Refrens, plus free invoice and pricing calculator roundups."
+  path="/compare/"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Comparisons' }]} />
+
+    <header class="max-w-3xl pt-8 pb-10 sm:pt-12 sm:pb-12">
+      <p class="eyebrow">Comparisons</p>
+      <h1
+        class="mt-3 text-[clamp(2.1rem,1.4rem+3.4vw,3.4rem)] font-medium leading-[1.05] tracking-[-0.03em]"
+      >
+        Choose the tool that fits the job
+      </h1>
+      <p
+        class="mt-4 border-l-2 border-accent/40 pl-4 text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg"
+      >
+        <span class="text-accent-strong mr-2 text-xs font-semibold tracking-[0.12em] uppercase">
+          In short
+        </span>
+        Some invoice generators are browser tools with no account; others are hosted accounting
+        systems. This section compares them on cost, signup, where your data goes and what each one
+        is good at, using official sources and a visible check date. No page here claims that one
+        tool wins for everyone.
+      </p>
+    </header>
+
+    <Section id="how-we-compare" title="How we compare">
+      <div class="prose-ledger max-w-3xl">
+        <p>
+          Every comparison uses the same set of questions so the pages are comparable: what does it
+          cost, do you need an account, where is the document made, where does the data go, which
+          document types are supported, what does the free tier include, and how do you get a PDF.
+          The answers are quoted or paraphrased from the provider own pages, with the source linked
+          at the bottom of each page and the date it was checked shown at the top.
+        </p>
+        <p>
+          We deliberately print what we could not verify. When a provider gives conflicting figures,
+          or a paid plan is described as planned rather than available, you will see that note rather
+          than a confident-sounding guess. Prices and free limits change often; the source link is
+          always the final word.
+        </p>
+      </div>
+    </Section>
+
+    <Section id="named-comparisons" title="soloyolo against one other tool">
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {
+          COMPARISON_INDEX.map((item) => (
+            <li>
+              <a href={`/compare/${item.slug}/`} class="card card-hover group flex h-full flex-col p-5">
+                <span class="text-ink group-hover:text-accent-strong text-base font-semibold">
+                  soloyolo vs {item.name}
+                </span>
+                <span class="text-ink-soft mt-2 text-sm leading-relaxed">{item.oneLine}</span>
+                <span class="text-muted mt-3 text-xs">Best for: {item.bestFor}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+
+    <Section id="roundups" title="Broader roundups">
+      <ul class="grid gap-4 sm:grid-cols-2">
+        <li>
+          <a href="/compare/best-free-invoice-generators/" class="card card-hover group flex h-full flex-col p-5">
+            <span class="text-ink group-hover:text-accent-strong text-base font-semibold">
+              Best free invoice generators
+            </span>
+            <span class="text-ink-soft mt-2 text-sm leading-relaxed">
+              Seven free options sorted by what they are actually good at, with the criteria we used
+              and every source linked.
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="/compare/best-freelance-pricing-calculators/" class="card card-hover group flex h-full flex-col p-5">
+            <span class="text-ink group-hover:text-accent-strong text-base font-semibold">
+              Best freelance pricing calculators
+            </span>
+            <span class="text-ink-soft mt-2 text-sm leading-relaxed">
+              Why most “rate calculators” do not calculate a rate, and which free tools do each of
+              the three different jobs.
+            </span>
+          </a>
+        </li>
+      </ul>
+    </Section>
+
+    <FAQList faqs={faqs} />
+
+    <div class="closing-panel sq mb-10 mt-12 sm:mb-12 sm:mt-14">
+      <div>
+        <h2 class="mt-2 max-w-[30ch] text-[clamp(1.35rem,1.2rem+1vw,1.75rem)] font-medium tracking-[-0.02em]">
+          Skip the comparison and make the document.
+        </h2>
+        <p class="text-ink-soft mt-2 max-w-xl text-sm leading-relaxed">
+          The generators are free, need no account and run in your browser.
+        </p>
+      </div>
+      <div class="closing-actions">
+        <a href="/generators/invoice-generator/" class="btn btn-primary">
+          Open the invoice generator
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3 8h9.5M9 4.5 12.5 8 9 11.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -134,7 +134,7 @@ export const UK_INVOICE_PAGE: CountryPageContent = {
         'Yes. The currency selector changes the way the amounts are written, not the amounts themselves. A UK VAT invoice must still show the total VAT in sterling, so check that before you send one in another currency.',
     },
     {
-      question: 'What payment terms are normal?',
+      question: 'What payment terms are normal in the UK?',
       answer:
         '14 or 30 days are common. The page starts with 14 days, and you can change the due date and the terms on the document to match what you agreed with the customer.',
     },

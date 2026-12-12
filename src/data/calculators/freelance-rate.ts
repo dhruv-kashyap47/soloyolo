@@ -149,7 +149,7 @@ export const FREELANCE_RATE_FAQ: readonly Faq[] = [
       'A single rate is a useful floor, not a universal price. Urgent work, unusual risk, fixed-price scope and clients who need heavy communication should pay more. Use the calculated rate as the minimum you accept for routine work, then price each project from the billable hours it really takes, plus a risk allowance.',
   },
   {
-    question: 'Does the currency selector convert my numbers?',
+    question: 'Does the freelance rate calculator convert currencies?',
     answer:
       'No. It only changes how amounts are formatted. Enter all figures in the currency you are working in and use your own exchange rate if you need to compare markets.',
   },

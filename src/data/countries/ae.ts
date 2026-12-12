@@ -145,7 +145,7 @@ export const AE_INVOICE_PAGE: CountryPageContent = {
         'The UAE e-invoicing programme requires structured electronic invoices reported to the Federal Tax Authority for businesses in scope. A PDF or a printed document is not an e-invoice; an accredited service provider is needed for the structured exchange.',
     },
     {
-      question: 'What payment terms are normal?',
+      question: 'What payment terms are normal in the UAE?',
       answer:
         'Thirty days is a common default. The page starts with Net 30 and you can change the due date and the terms to match what you agreed with the customer.',
     },

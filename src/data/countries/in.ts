@@ -325,7 +325,7 @@ export const IN_GST_INVOICE_PAGE: CountryPageContent = {
         'The line rate is the total GST charged on the supply. The summary divides it for display: CGST 9% and SGST 9% are the two halves of the same 18%. The two rows add back to the line’s tax amount.',
     },
     {
-      question: 'What is the place of supply?',
+      question: 'What does place of supply mean on a GST invoice?',
       answer:
         'It is the state or union territory where the supply is treated as made. For a service, it usually follows the recipient’s location for a registered business. It decides whether the invoice is intra-state or inter-state.',
     },

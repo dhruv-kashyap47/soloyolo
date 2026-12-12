@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import ComparisonPageLayout from '@/components/layout/ComparisonPageLayout.astro';
+import ComparisonTable from '@/components/comparisons/ComparisonTable.astro';
+import Section from '@/components/ui/Section.astro';
+import { COMPARISONS, ROUNDUP_LABELS, getComparison } from '@/data/comparisons';
+
+export function getStaticPaths() {
+  return COMPARISONS.map((comparison) => ({
+    params: { slug: comparison.slug },
+    props: { comparison },
+  }));
+}
+
+const { comparison } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://soloyolotools.com');
+const path = `/compare/${comparison.slug}/`;
+const pageUrl = new URL(path, siteUrl).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: comparison.h1,
+    description: comparison.description,
+    datePublished: comparison.checkedOn,
+    dateModified: comparison.checkedOn,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+    author: { '@id': new URL('/#organization', siteUrl).href },
+    publisher: { '@id': new URL('/#organization', siteUrl).href },
+    inLanguage: 'en',
+    about: [
+      {
+        '@type': 'SoftwareApplication',
+        name: 'soloyolo',
+        url: siteUrl.href,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Any',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      },
+      {
+        '@type': 'SoftwareApplication',
+        name: comparison.competitor,
+        url: comparison.competitorUrl,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+      },
+    ],
+  },
+];
+
+const relatedLinks = comparison.related.map((slug) => ({
+  href: `/compare/${slug}/`,
+  label: getComparison(slug)?.h1 ?? ROUNDUP_LABELS[slug] ?? slug,
+}));
+---
+
+<BaseLayout
+  title={comparison.seoTitle}
+  description={comparison.description}
+  path={path}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <ComparisonPageLayout
+    eyebrow={comparison.eyebrow}
+    title={comparison.h1}
+    answer={comparison.answer}
+    checkedOn={comparison.checkedOn}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Comparisons', href: '/compare/' },
+      { label: comparison.h1 },
+    ]}
+    faqs={comparison.faqs}
+    sources={comparison.sources}
+    caveats={comparison.caveats}
+    related={relatedLinks}
+    toolHref={comparison.toolHref}
+    toolLabel={comparison.toolLabel}
+  >
+    <ComparisonTable rows={comparison.atAGlance} competitor={comparison.competitor} />
+
+    <Section
+      id="how-they-differ"
+      title={`Where soloyolo and ${comparison.competitor} differ`}
+    >
+      <div class="prose-ledger max-w-3xl">
+        {comparison.differences.map((difference) => (
+          <>
+            <h3>{difference.heading}</h3>
+            <p>{difference.body}</p>
+          </>
+        ))}
+      </div>
+    </Section>
+
+    <Section id="which-to-choose" title="Which one should you choose?">
+      <div class="grid gap-6 sm:grid-cols-2 sm:gap-8">
+        <div>
+          <h3 class="text-base font-semibold text-ink">Choose soloyolo if…</h3>
+          <ul class="prose-ledger mt-3">
+            {comparison.chooseSoloYolo.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-ink">Choose {comparison.competitor} if…</h3>
+          <ul class="prose-ledger mt-3">
+            {comparison.chooseCompetitor.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p class="text-ink-soft mt-6 max-w-3xl text-sm leading-relaxed">
+        Neither tool is the right answer for every freelancer. The differences above are about the
+        shape of the work: a one-off document and a price you control, or a hosted system that does
+        more around the invoice. If a feature matters to you and it is not listed here, check the
+        current provider page before relying on it.
+      </p>
+    </Section>
+  </ComparisonPageLayout>
+</BaseLayout>

@@ -150,7 +150,7 @@ export const PROJECT_PROFIT_FAQ: readonly Faq[] = [
       'No. Enter revenue and costs before income tax, and exclude any sales tax, VAT or GST you collect for a client and remit. This is a planning tool, not a tax return. Check the rules where you live or ask an accountant.',
   },
   {
-    question: 'Why is margin or markup shown as a dash?',
+    question: 'Why does project profit show a dash for margin?',
     answer:
       'Margin needs revenue to divide by, and markup needs cost to divide by. If revenue is zero the margin has no meaning, and if every cost is zero the markup has none. The profit figure is still shown, because it is still real, and the dash simply says the percentage cannot be calculated.',
   },

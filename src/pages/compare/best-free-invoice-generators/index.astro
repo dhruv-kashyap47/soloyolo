@@ -1,0 +1,128 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import ComparisonPageLayout from '@/components/layout/ComparisonPageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import { COMPARISON_INDEX, INVOICE_ROUNDUP } from '@/data/comparisons';
+
+const roundup = INVOICE_ROUNDUP;
+const slugByName = new Map(COMPARISON_INDEX.map((item) => [item.name, item.slug]));
+const siteUrl = Astro.site ?? new URL('https://soloyolotools.com');
+const path = '/compare/best-free-invoice-generators/';
+const pageUrl = new URL(path, siteUrl).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: roundup.h1,
+    description: roundup.description,
+    datePublished: roundup.checkedOn,
+    dateModified: roundup.checkedOn,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+    author: { '@id': new URL('/#organization', siteUrl).href },
+    publisher: { '@id': new URL('/#organization', siteUrl).href },
+    inLanguage: 'en',
+    about: roundup.picks.map((pick) => ({
+      '@type': 'SoftwareApplication',
+      name: pick.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+    })),
+  },
+];
+
+const caveats = [
+  'This is a source-reading comparison, not a hands-on test of every feature. Where we could not verify a claim, it is marked on the relevant one-to-one page.',
+  'Refrens publishes conflicting free-document allowances on its own pages. We have used the figure on its current pricing and generator pages and flagged the conflict.',
+  'Wave help articles differ on which plans can export or send PDFs; check your own account before relying on a specific export route.',
+];
+---
+
+<BaseLayout
+  title={roundup.seoTitle}
+  description={roundup.description}
+  path={path}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <ComparisonPageLayout
+    eyebrow="Roundup"
+    title={roundup.h1}
+    answer={roundup.answer}
+    checkedOn={roundup.checkedOn}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Comparisons', href: '/compare/' },
+      { label: 'Best free invoice generators' },
+    ]}
+    faqs={roundup.faqs}
+    sources={roundup.sources}
+    caveats={caveats}
+    toolHref="/generators/invoice-generator/"
+    toolLabel="Open the invoice generator"
+    related={[
+      { href: '/compare/best-freelance-pricing-calculators/', label: 'Freelance pricing calculators compared' },
+      { href: '/compare/soloyolo-vs-portant/', label: 'soloyolo vs Portant' },
+      { href: '/compare/soloyolo-vs-zoho-invoice/', label: 'soloyolo vs Zoho Invoice' },
+    ]}
+  >
+    <Section id="criteria" title="What we looked at">
+      <div class="prose-ledger max-w-3xl">
+        {roundup.criteria.map((criterion) => (
+          <>
+            <h3>{criterion.heading}</h3>
+            <p>{criterion.body}</p>
+          </>
+        ))}
+      </div>
+    </Section>
+
+    <Section id="the-tools" title="Seven free tools, seven different strengths" width="wide">
+      <ol class="grid gap-5 sm:grid-cols-2">
+        {
+          roundup.picks.map((pick, index) => (
+            <li class="border-line border-t pt-4">
+              <p class="text-accent-strong text-[0.6875rem] font-semibold tracking-[0.12em] uppercase">
+                {index + 1}. Best for {pick.bestFor}
+              </p>
+              <h3 class="mt-2 text-base font-semibold text-ink">{pick.name}</h3>
+              <p class="text-ink-soft mt-2 text-sm leading-relaxed">{pick.summary}</p>
+              <p class="text-ink-soft mt-2 text-sm leading-relaxed">
+                <span class="text-ink font-medium">Watch out:</span> {pick.watch}
+              </p>
+              <p class="mt-3 text-sm">
+                <a
+                  href={
+                    slugByName.has(pick.name)
+                      ? `/compare/${slugByName.get(pick.name)}/`
+                      : '/generators/invoice-generator/'
+                  }
+                  class="link-draw text-accent-strong inline-flex min-h-11 items-center font-semibold"
+                >
+                  {slugByName.has(pick.name) ? 'Read the detailed comparison' : 'Open the free generator'}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </Section>
+
+    <Section id="how-to-choose" title="A simple way to decide">
+      <div class="prose-ledger max-w-3xl">
+        <p>
+          Start with the account question. If you do not want one, your shortlist is soloyolo, Portant
+          free generator, Invoice-Generator.com download path and InvoiceModo. If you do want a hosted
+          system with customers, recurring billing and reports, look at Zoho Invoice, Wave and Refrens.
+        </p>
+        <p>
+          Then check the free limit against how many invoices you actually send. A 500-invoice annual
+          cap or a 15-document allowance can be generous or limiting depending on your work. Finally,
+          decide whether you want the pricing calculation next to the document. That is the part
+          soloyolo adds: eight calculators that work out the number before you send anything.
+        </p>
+      </div>
+    </Section>
+  </ComparisonPageLayout>
+</BaseLayout>

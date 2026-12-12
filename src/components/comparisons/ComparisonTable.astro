@@ -1,0 +1,55 @@
+---
+import type { FactRow } from '@/data/comparisons';
+
+interface Props {
+  rows: readonly FactRow[];
+  competitor: string;
+  title?: string;
+}
+
+const { rows, competitor, title = 'At a glance' } = Astro.props;
+---
+
+<section class="mt-12 scroll-mt-8 sm:mt-14" aria-labelledby="comparison-table-heading">
+  <h2
+    id="comparison-table-heading"
+    class="text-[clamp(1.6rem,1.3rem+1.5vw,2rem)] font-medium leading-tight tracking-[-0.02em]"
+  >
+    {title}
+  </h2>
+  <p class="text-ink-soft mt-3 max-w-3xl text-sm leading-relaxed">
+    Everything in this table was read from the official pages listed at the bottom of the page on
+    the checked date. Prices and limits change; follow the source links before you decide.
+  </p>
+
+  <div class="border-line mt-5 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <table class="w-full min-w-[42rem] border-collapse text-left text-sm">
+      <caption class="sr-only">
+        A factual comparison of soloyolo and {competitor} on cost, account requirements, data
+        handling, document types and free limits.
+      </caption>
+      <thead>
+        <tr class="border-line border-b">
+          <th scope="col" class="text-muted w-[18%] py-3 pr-4 align-top text-xs font-semibold tracking-[0.12em] uppercase">
+            Criterion
+          </th>
+          <th scope="col" class="py-3 pr-4 align-top text-sm font-semibold text-ink">soloyolo</th>
+          <th scope="col" class="py-3 align-top text-sm font-semibold text-ink">{competitor}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr class="border-line border-b align-top last:border-b-0">
+              <th scope="row" class="text-ink-soft py-4 pr-4 text-xs font-semibold">
+                {row.label}
+              </th>
+              <td class="text-ink-soft py-4 pr-4 leading-relaxed">{row.soloyolo}</td>
+              <td class="text-ink-soft py-4 leading-relaxed">{row.competitor}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
