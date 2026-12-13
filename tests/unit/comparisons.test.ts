@@ -5,6 +5,7 @@ import {
   COMPARISON_INDEX,
   INVOICE_ROUNDUP,
   PRICING_ROUNDUP,
+  ROUNDUP_LABELS,
   getComparison,
   isComparisonSlug,
 } from '@/data/comparisons';
@@ -73,6 +74,13 @@ describe('comparison data', () => {
         );
         expect(slug, `${comparison.slug} does not link to itself`).not.toBe(comparison.slug);
       }
+    }
+  });
+
+  it('links every roundup from at least one named comparison', () => {
+    const referenced = new Set(COMPARISONS.flatMap((comparison) => comparison.related));
+    for (const slug of Object.keys(ROUNDUP_LABELS)) {
+      expect(referenced.has(slug), `roundup ${slug} is linked from a named comparison`).toBe(true);
     }
   });
 

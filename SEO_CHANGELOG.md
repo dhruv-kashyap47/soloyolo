@@ -1,8 +1,37 @@
 # SEO / AEO / GEO change log
 
-Date of this pass: 2026-12-12
+Date of first pass: 2026-12-12. Follow-up bug-fix pass: 2026-12-13.
 Audience: the person maintaining `soloyolotools.com`. Each entry records what
 changed, why, and how it was verified.
+
+## 2026-12-13 — Follow-up review fixes
+
+An independent review after the first commit found seven issues; these were
+fixed in a second commit:
+
+1. **Missing sources in the pricing roundup.** The prose named Bonsai's
+   billable-hours calculator and Harvest's hourly-rate benchmark, but neither
+   was in the source list. Both official URLs were added, so every factual claim
+   now has a linked source.
+2. **Missing test gate.** The changelog claimed a dropped roundup link would
+   fail a test, but no such assertion existed. Added a unit test that every
+   `ROUNDUP_LABELS` key is linked from at least one named comparison, and added
+   the pricing roundup to two comparisons' `related` lists. The changelog now
+   describes the data-level and rendered checks accurately.
+3. **Grammar:** `an hosted` → `a hosted` in the Zoho comparison.
+4. **Possessives:** `SoloYolo's`, `Portant's`, `the tool's`, `each product's`
+   and `each provider's` in the comparison and hub copy.
+5. **Duplicate closing heading:** the comparison layout rendered the button
+   label as both the closing `<h2>` and the CTA. Added a separate `closingTitle`
+   prop; the label now appears once.
+6. **Changelog precision:** "two or three sibling comparisons" → "two or three
+   related comparison or tool pages", since the pricing roundup links to tools.
+7. The two pre-existing empty component files were retained deliberately at the
+   site owner's instruction.
+
+Verification after the fixes: `pnpm verify` (716 unit tests, 0 typecheck
+errors), 58 SEO/audit e2e checks, and a rendered check confirming the closing
+label appears once.
 
 ## 2026-12-12 — Comparison section shipped (9 new pages)
 
@@ -55,9 +84,11 @@ Nine new indexable URLs in total (39 → 48), all registered in
 - `tests/e2e/routes.ts` registers all nine routes so the existing metadata,
   heading, canonical, link and orphan gates cover them.
 - `tests/unit/comparisons.test.ts` enforces unique slugs/titles/descriptions,
-  non-repeating FAQ questions, source links, a visible check date and the
-  roundup counts. A roundup slug that is dropped from a `related` list is a test
-  failure, which is how a rendering bug was caught and fixed.
+  non-repeating FAQ questions, source links, a machine-readable check date, the
+  roundup counts, and that every roundup is linked from at least one named
+  comparison. The rendered check date, heading outline, canonical, FAQ parity
+  and link resolution are covered by `tests/e2e/audit.spec.ts` and
+  `tests/e2e/seo.spec.ts` over `tests/e2e/routes.ts`.
 
 ### Internal linking
 
@@ -70,7 +101,7 @@ Nine new indexable URLs in total (39 → 48), all registered in
 - `/generators/invoice-generator/`: contextual links to the invoice-generator
   roundup and the Portant comparison.
 - Every new page links back to the hub, to at least one relevant tool, and to
-  two or three sibling comparisons. No route is an orphan.
+  two or three related comparison or tool pages. No route is an orphan.
 
 ## 2026-12-12 — Privacy-modifier coverage on the existing invoice page
 

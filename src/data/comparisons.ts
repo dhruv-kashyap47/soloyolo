@@ -122,11 +122,11 @@ export const COMPARISONS: readonly Comparison[] = [
       },
       {
         heading: 'Privacy is architectural on both free tools',
-        body: 'Portant says of its free generator that your details never leave your browser, that nothing is uploaded and that an uploaded logo stays in the browser and is never sent to a server. SoloYolo works the same way: the generators run in the browser and nothing is uploaded; keeping your business details is an opt-in local choice. The difference appears if you move up a tier. Portant paid product stores and syncs documents through services such as Drive, OneDrive and HubSpot. SoloYolo has no paid tier and no cloud storage to move to.',
+        body: "Portant says of its free generator that your details never leave your browser, that nothing is uploaded and that an uploaded logo stays in the browser and is never sent to a server. SoloYolo works the same way: the generators run in the browser and nothing is uploaded; keeping your business details is an opt-in local choice. The difference appears if you move up a tier. Portant's paid product stores and syncs documents through services such as Drive, OneDrive and HubSpot. SoloYolo has no paid tier and no cloud storage to move to.",
       },
       {
         heading: 'Cost and commitment',
-        body: 'Neither tool asks for a card to start. Portant free generator is genuinely free with no signup or trial timer, and the separate automation product has a free plan before paid tiers. SoloYolo has no upgrade path at all: every generator and calculator is free, with no account and no document cap. If your work already lives in HubSpot, Portant paid product may save more time than the difference in price. If you want to open a tool, make a document and leave, the extra tiers are not something you need to evaluate.',
+        body: "Neither tool asks for a card to start. Portant free generator is genuinely free with no signup or trial timer, and the separate automation product has a free plan before paid tiers. SoloYolo has no upgrade path at all: every generator and calculator is free, with no account and no document cap. If your work already lives in HubSpot, Portant's paid product may save more time than the difference in price. If you want to open a tool, make a document and leave, the extra tiers are not something you need to evaluate.",
       },
     ],
     chooseSoloYolo: [
@@ -159,7 +159,7 @@ export const COMPARISONS: readonly Comparison[] = [
       {
         question: 'Can Portant replace a freelance rate calculator?',
         answer:
-          'Not on the evidence we checked. Portant is a document generator and automation product. It does not publish a rate, margin or project-profit calculation as part of the free generator. SoloYolo eight calculators cover that step before the document is created.',
+          "Not on the evidence we checked. Portant is a document generator and automation product. It does not publish a rate, margin or project-profit calculation as part of the free generator. SoloYolo's eight calculators cover that step before the document is created.",
       },
       {
         question: 'Which is cheaper, SoloYolo or Portant?',
@@ -172,7 +172,11 @@ export const COMPARISONS: readonly Comparison[] = [
       { label: 'Portant free tools', url: 'https://portant.co/free-tools/' },
       { label: 'Portant pricing', url: 'https://portant.co/pricing' },
     ],
-    related: ['soloyolo-vs-invoice-generator-com', 'best-free-invoice-generators'],
+    related: [
+      'soloyolo-vs-invoice-generator-com',
+      'best-free-invoice-generators',
+      'best-freelance-pricing-calculators',
+    ],
     toolHref: '/generators/invoice-generator/',
     toolLabel: 'Open the invoice generator',
   },
@@ -488,7 +492,7 @@ export const COMPARISONS: readonly Comparison[] = [
       },
       {
         heading: 'Two different privacy stories',
-        body: 'Zoho publicly states that it shows no ads and does not sell your information. That is a policy claim about a hosted service. SoloYolo privacy is a property of the architecture: the generators run in your browser, inputs are not uploaded, and only an optional local profile is stored on your device. Neither model is automatically better for every person. If you want data available from multiple devices, a hosted account helps. If you want the data never to leave the device, a browser-local tool is the only one of the two that can do that.',
+        body: "Zoho publicly states that it shows no ads and does not sell your information. That is a policy claim about a hosted service. SoloYolo's privacy is a property of the architecture: the generators run in your browser, inputs are not uploaded, and only an optional local profile is stored on your device. Neither model is automatically better for every person. If you want data available from multiple devices, a hosted account helps. If you want the data never to leave the device, a browser-local tool is the only one of the two that can do that.",
       },
     ],
     chooseSoloYolo: [
@@ -522,7 +526,7 @@ export const COMPARISONS: readonly Comparison[] = [
       {
         question: 'Can Zoho Invoice handle multiple currencies?',
         answer:
-          'Multi-currency is listed as not available on the free Zoho Invoice tier and as part of the upgrade to Zoho Billing. SoloYolo generator can format one document in eight currencies but does not convert between them.',
+          "Multi-currency is listed as not available on the free Zoho Invoice tier and as part of the upgrade to Zoho Billing. SoloYolo's generator can format one document in eight currencies but does not convert between them.",
       },
       {
         question: 'Which keeps my data on my own device?',
@@ -545,7 +549,7 @@ export const COMPARISONS: readonly Comparison[] = [
         url: 'https://www.zoho.com/us/invoice/free-invoice-generator.html',
       },
     ],
-    related: ['soloyolo-vs-wave', 'soloyolo-vs-refrens'],
+    related: ['soloyolo-vs-wave', 'soloyolo-vs-refrens', 'best-freelance-pricing-calculators'],
     toolHref: '/generators/invoice-generator/',
     toolLabel: 'Open the invoice generator',
   },
@@ -656,7 +660,7 @@ export const COMPARISONS: readonly Comparison[] = [
       {
         question: 'Can Wave calculate my freelance rate?',
         answer:
-          'Wave published features are invoicing, estimates, bills and bookkeeping. We did not find a published rate, margin or project-profit calculator in it. SoloYolo eight calculators cover those numbers before you create a document.',
+          "Wave published features are invoicing, estimates, bills and bookkeeping. We did not find a published rate, margin or project-profit calculator in it. SoloYolo's eight calculators cover those numbers before you create a document.",
       },
     ],
     sources: [
@@ -772,7 +776,7 @@ export const COMPARISONS: readonly Comparison[] = [
       {
         question: 'Do I need a Refrens account to generate an invoice?',
         answer:
-          'Yes. Refrens generator FAQ says a Refrens account is necessary to use it. SoloYolo generator needs no account and runs in the browser.',
+          "Yes. Refrens generator FAQ says a Refrens account is necessary to use it. SoloYolo's generator needs no account and runs in the browser.",
       },
       {
         question: 'How many free documents does Refrens allow?',
@@ -943,7 +947,7 @@ export const INVOICE_ROUNDUP = {
     {
       question: 'How do I turn an invoice into a PDF?',
       answer:
-        'SoloYolo prints the preview and you choose Save as PDF in the browser dialogue. Portant, InvoiceModo, Invoice-Generator.com, Zoho Invoice, Wave and Refrens offer direct PDF download or export in at least one of their paths; check each product current plan before relying on a specific export route.',
+        "SoloYolo prints the preview and you choose Save as PDF in the browser dialogue. Portant, InvoiceModo, Invoice-Generator.com, Zoho Invoice, Wave and Refrens offer direct PDF download or export in at least one of their paths; check each product's current plan before relying on a specific export route.",
     },
   ],
   sources: [
@@ -1051,12 +1055,12 @@ export const PRICING_ROUNDUP = {
     {
       question: 'Do freelance rate calculators include income tax?',
       answer:
-        'It depends on the tool. SoloYolo deliberately does not model income tax and says so on the page. FreelanceRateLab asks for an estimated tax rate and grosses up the income target before adding costs. Treat every result as a pre-tax or estimated figure according to the tool own explanation.',
+        "It depends on the tool. SoloYolo deliberately does not model income tax and says so on the page. FreelanceRateLab asks for an estimated tax rate and grosses up the income target before adding costs. Treat every result as a pre-tax or estimated figure according to the tool's own explanation.",
     },
     {
       question: 'Why is my hourly rate higher than I expected?',
       answer:
-        'Mostly because of non-billable time. A 40-hour week with 40% non-billable work contains 24 billable hours, not 40. Adding annual costs and a buffer raises the figure further. SoloYolo freelance rate page shows the billable hours behind its result so you can see where the number came from.',
+        "Mostly because of non-billable time. A 40-hour week with 40% non-billable work contains 24 billable hours, not 40. Adding annual costs and a buffer raises the figure further. SoloYolo's freelance rate page shows the billable hours behind its result so you can see where the number came from.",
     },
     {
       question: 'Can a market benchmark replace a rate calculation?',
@@ -1077,6 +1081,14 @@ export const PRICING_ROUNDUP = {
     {
       label: 'Bonsai Freelance Rates Explorer',
       url: 'https://www.hellobonsai.com/rates/freelance',
+    },
+    {
+      label: 'Bonsai billable hours calculator',
+      url: 'https://www.hellobonsai.com/resources/billable-hours-calculator',
+    },
+    {
+      label: 'Harvest hourly rate benchmark',
+      url: 'https://www.getharvest.com/resources/hourly-rate-calculator',
     },
     {
       label: 'FreshBooks billable hours calculator',

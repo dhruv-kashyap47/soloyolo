@@ -28,6 +28,8 @@ interface Props {
   related?: readonly RelatedLink[];
   toolHref?: string;
   toolLabel?: string;
+  /** Heading for the closing panel; the button keeps `toolLabel`. */
+  closingTitle?: string;
 }
 
 const {
@@ -42,6 +44,7 @@ const {
   related = [],
   toolHref,
   toolLabel,
+  closingTitle = 'Make the document yourself',
 } = Astro.props;
 
 const formattedDate = new Date(`${checkedOn}T00:00:00Z`).toLocaleDateString('en-GB', {
@@ -183,7 +186,7 @@ const formattedDate = new Date(`${checkedOn}T00:00:00Z`).toLocaleDateString('en-
     <div class="closing-panel sq mb-10 mt-12 sm:mb-12 sm:mt-14">
       <div>
         <h2 class="mt-2 max-w-[30ch] text-[clamp(1.35rem,1.2rem+1vw,1.75rem)] font-medium tracking-[-0.02em]">
-          {toolLabel ?? 'Open the right tool'}
+          {closingTitle}
         </h2>
         <p class="text-ink-soft mt-2 max-w-xl text-sm leading-relaxed">
           Free to use, no account, and the document is made in your browser.
