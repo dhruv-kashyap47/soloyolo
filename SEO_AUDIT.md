@@ -196,14 +196,15 @@ Post-change checks:
 - 52 pages built, 51 indexable URLs in `sitemap.xml` (39 → 48 on 2026-12-12,
   then 48 → 51 with the three calculator comparisons on 2026-12-13).
 - Every route: one H1, unique title/description/canonical, no skipped heading
-  level, all internal links resolve, no orphans (`audit.spec.ts`, 58 checks).
+  level, all internal links resolve, no orphans (`audit.spec.ts` + `seo.spec.ts`,
+  61 checks).
 - Structured data spot-checked on four comparison pages: one H1, canonical
   matching the route, `index,follow`, and FAQ JSON-LD count equal to visible
   FAQ count.
 - Full desktop e2e suite: 421 passed, 5 skipped (the pre-existing consent
   harness). Network contract tests pass on all routes, so no third-party
   request or privacy regression was introduced.
-- Full-site FAQ crawl: 248 unique questions, 0 exact duplicates.
+- Full-site FAQ crawl: 263 unique questions, 0 exact duplicates.
 
 The campaign is **not** complete: Search Console and Bing data were not
 available in this codebase, so query-level impressions, click-through rates and

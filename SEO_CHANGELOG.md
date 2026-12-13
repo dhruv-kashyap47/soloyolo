@@ -28,8 +28,9 @@ page says that explicitly rather than asserting one exists or cannot exist.
 
 **Existing tool-page improvements (priority 1):** the freelance-rate and
 hourly-rate calculator pages each gained a distinct section that carries the
-calculated rate into a quote, invoice and receipt, worked with the same engine
-and figures as the page's examples. No new generic guide or landing page was
+calculated rate into a quote and invoice, worked with the same engine and
+figures as the page's examples; the freelance-rate page also covers the receipt.
+No new generic guide or landing page was
 created: the "One workflow, five tools" strip and the calculator FAQs already
 cover the same intent, so a separate page would cannibalize them.
 
@@ -186,7 +187,7 @@ Answers were unchanged. Result: **0 exact duplicate FAQ questions** across all
 | `pnpm test:e2e -- --project=desktop-chromium tests/e2e/audit.spec.ts tests/e2e/seo.spec.ts` | 58 pass                                                                                             |
 | Full `pnpm test:e2e -- --project=desktop-chromium`                                          | 421 pass, 5 skipped (consent harness)                                                               |
 | Per-page HTML check on 4 comparison pages                                                   | one H1, canonical matches route, `index,follow`, FAQ JSON-LD count equals visible `<details>` count |
-| Full-site FAQ crawl (`dist/`)                                                               | 248 unique questions, 0 exact duplicates                                                            |
+| Full-site FAQ crawl (`dist/`)                                                               | 263 unique questions, 0 exact duplicates                                                            |
 | Live `robots.txt`, `sitemap.xml` and invoice generator fetched before work                  | matched this tree                                                                                   |
 
 No calculator, generator, currency, tax rule, privacy behaviour or ad-consent

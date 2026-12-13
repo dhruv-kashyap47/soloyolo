@@ -1,8 +1,9 @@
 /**
  * Factual comparison content for /compare/.
  *
- * Every claim below was read from the official source listed on its page on
- * 2026-12-12. Anything that could not be verified is listed in `caveats` and is
+ * Every claim below was read from the official source listed on its page on the
+ * checked date shown there (2026-12-12 or 2026-12-13). Anything unverifiable is
+ * listed in `caveats` and is
  * printed on the page; it is never presented as a fact about the competitor.
  * The prose is deliberately written per competitor, not generated from one
  * template, so each page has a distinct search purpose.
@@ -1020,7 +1021,7 @@ export const COMPARISONS: readonly Comparison[] = [
       },
       {
         heading: 'Payroll app versus document tools',
-        body: 'SalaryBox core product is attendance, payroll and HR for businesses, with payslips in paid plans. Its free tools include invoice templates in Word and Excel and a salary slip generator. soloyolo has no payroll product: it stops at pricing maths and the documents you send to clients. If you need to pay staff, SalaryBox covers ground soloyolo does not. If you need to bill a client, the free generators are the shorter path.',
+        body: "SalaryBox's core product is attendance, payroll and HR for businesses, with payslips in paid plans. Its free tools include invoice templates in Word and Excel and a salary slip generator. soloyolo has no payroll product: it stops at pricing maths and the documents you send to clients. If you need to pay staff, SalaryBox covers ground soloyolo does not. If you need to bill a client, the free generators are the shorter path.",
       },
       {
         heading: 'Templates versus generated documents',
@@ -1129,7 +1130,7 @@ export const COMPARISONS: readonly Comparison[] = [
         label: 'Account',
         soloyolo: 'No account on any tool',
         competitor:
-          'Free tools appear usable without signup, though no official FAQ says so; the paid trial needs an account and card',
+          'Free tools appear usable without signup, though no official FAQ says so; the 7-day trial needs an account, and a card is requested only when you choose a paid plan after the trial',
       },
       {
         label: 'Paid product',
@@ -1172,7 +1173,7 @@ export const COMPARISONS: readonly Comparison[] = [
       'You want a published browser-local privacy position for the generators',
     ],
     chooseCompetitor: [
-      'You want to compare your rate with peer data from thousands of freelancers',
+      'You want to compare your rate with peer data from 500,000+ freelancers',
       'You need proposals, contracts, a client portal and scheduling in one paid suite',
       'You track billable time and want invoices generated from those time entries',
       'You want a free one-off invoice generator from an established brand',
@@ -1192,7 +1193,7 @@ export const COMPARISONS: readonly Comparison[] = [
       {
         question: 'Do Bonsai free calculators require an account?',
         answer:
-          'The public tool pages render their inputs without a signup wall and the invoice generator offers a direct download, but Bonsai does not publish an FAQ that explicitly confirms this. The seven-day product trial does require an account and card details.',
+          'The public tool pages render their inputs without a signup wall and the invoice generator offers a direct download, but Bonsai does not publish an FAQ that explicitly confirms this. The seven-day product trial requires an account; a card is requested only when you choose a paid plan after the trial.',
       },
       {
         question: 'Can Bonsai turn a calculator result into an invoice?',
