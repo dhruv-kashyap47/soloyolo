@@ -1,8 +1,41 @@
 # SEO / AEO / GEO change log
 
-Date of first pass: 2026-12-12. Follow-up bug-fix pass: 2026-12-13.
+Date of first pass: 2026-12-12. Follow-up bug-fix and calculator-comparison
+expansion: 2026-12-13.
 Audience: the person maintaining `soloyolotools.com`. Each entry records what
 changed, why, and how it was verified.
+
+## 2026-12-13 — Calculator-to-document comparisons (3 new pages)
+
+**Why:** the brief asked for a comparison with Upwork, SalaryBox and Bonsai
+Calculators around one idea: a standalone rate calculator stops at the rate,
+while soloyolo keeps the pricing maths and the client-ready PDF generators on
+one free, accountless site. Research was done from official pages on 2026-12-13
+and every claim is sourced on the page with the check date.
+
+| URL                                        | Intent                           | Verified angle                                                                                                                                                                                                                                      |
+| ------------------------------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/compare/soloyolo-vs-upwork/`             | `soloyolo vs Upwork`             | Upwork free Freelance Rate Calculator bakes in 60% billable hours and a 25% tax set-aside; hourly invoices come from Work Diary on a contract; service fees 0–15%, Direct Contracts 5%. No documented calculator-to-invoice export.                 |
+| `/compare/soloyolo-vs-salarybox/`          | `soloyolo vs SalaryBox`          | Free calculator with an Indian market benchmark, no signup; free Word/Excel invoice templates; payroll app is a separate paid product. No documented calculator-to-template handoff.                                                                |
+| `/compare/soloyolo-vs-bonsai-calculators/` | `soloyolo vs Bonsai Calculators` | Free Rates Explorer benchmarks peer rates and Billable Hours Calculator starts from a chosen rate; no free calculator derives a rate from income and non-billable time. Paid suite documents rate → time entry → invoice, not calculator → invoice. |
+
+All three pages use the shared comparison layout: answer-first verdict,
+competitor-specific fact table, three unique difference sections, two balanced
+"choose this if" lists, a transparency section listing what could not be
+verified, unique FAQs and a source list. No invented weaknesses, no universal
+"best" claim, no paid placements. Where a handoff could not be verified, the
+page says that explicitly rather than asserting one exists or cannot exist.
+
+**Existing tool-page improvements (priority 1):** the freelance-rate and
+hourly-rate calculator pages each gained a distinct section that carries the
+calculated rate into a quote, invoice and receipt, worked with the same engine
+and figures as the page's examples. No new generic guide or landing page was
+created: the "One workflow, five tools" strip and the calculator FAQs already
+cover the same intent, so a separate page would cannibalize them.
+
+**Gates:** three routes added to `tests/e2e/routes.ts`; comparison count in the
+unit test raised from 6 to 9; hub index updated. Verification: `pnpm verify`
+and the full SEO/audit e2e gate.
 
 ## 2026-12-13 — Follow-up review fixes
 

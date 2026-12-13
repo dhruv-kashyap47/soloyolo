@@ -20,7 +20,7 @@ import {
  */
 describe('comparison data', () => {
   it('has one entry per named competitor and index entry', () => {
-    expect(COMPARISONS.length).toBe(6);
+    expect(COMPARISONS.length).toBe(9);
     expect(COMPARISON_INDEX.length).toBe(COMPARISONS.length);
 
     for (const item of COMPARISON_INDEX) {

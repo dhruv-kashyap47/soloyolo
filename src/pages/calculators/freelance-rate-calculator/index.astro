@@ -249,6 +249,83 @@ hourly rate    = revenue ÷ billable hours</code></pre>
       </div>
     </Section>
 
+    <Section id="rate-to-document" title="From this rate to an invoice">
+      <div class="prose-ledger max-w-3xl">
+        <p>
+          A rate is a decision, not a document. Most standalone calculators stop here: once you have
+          a number you leave the site and type it into a spreadsheet, a quote template or another
+          app. On soloyolo the same number can be carried into a quote, then an invoice and a receipt,
+          with the document generators checking the arithmetic again using the same decimal engine.
+        </p>
+        <p>
+          Take the default example above: a sustainable rate of{' '}
+          <strong>{formatCurrency(examples[0]?.value.hourlyRateRounded ?? new Decimal('0'), examples[0]?.currency ?? 'USD')} an hour</strong>.
+          A twelve-hour design sprint at that rate is{' '}
+          <strong>
+            {formatCurrency(
+              (examples[0]?.value.hourlyRateRounded ?? new Decimal('0')).times(12),
+              examples[0]?.currency ?? 'USD',
+            )}
+          </strong>{' '}
+          before tax. Put that line, quantity and rate in the{' '}
+          <a
+            href="/generators/quote-generator/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            quote generator
+          </a>{' '}
+          with an expiry date. When the client agrees, use the same description and numbers in the{' '}
+          <a
+            href="/generators/invoice-generator/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            invoice generator
+          </a>
+          , print or save it as a PDF, and record what arrived with the{' '}
+          <a
+            href="/generators/receipt-generator/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            receipt generator
+          </a>
+          .
+        </p>
+        <p>
+          That is the difference between a calculator that ends at a rate and a tool set that follows
+          the work through to payment. All four documents are free, need no account and run in your
+          browser. We compare that handoff with{' '}
+          <a
+            href="/compare/soloyolo-vs-upwork/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            Upwork
+          </a>
+          ,{' '}
+          <a
+            href="/compare/soloyolo-vs-salarybox/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            SalaryBox
+          </a>{' '}
+          and{' '}
+          <a
+            href="/compare/soloyolo-vs-bonsai-calculators/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            Bonsai Calculators
+          </a>
+          , and explain how to choose a tool in the{' '}
+          <a
+            href="/compare/best-freelance-pricing-calculators/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            freelance pricing calculator comparison
+          </a>
+          .
+        </p>
+      </div>
+    </Section>
+
     <FAQList faqs={FREELANCE_RATE_FAQ} />
 
     <RelatedTools ids={FREELANCE_RATE_RELATED_CALCULATORS} title="Related calculators" />

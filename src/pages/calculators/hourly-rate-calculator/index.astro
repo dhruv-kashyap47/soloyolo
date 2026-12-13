@@ -225,6 +225,61 @@ const jsonLd = [
       </div>
     </Section>
 
+    <Section id="rate-to-invoice" title="Put the rate on a billable document">
+      <div class="prose-ledger max-w-3xl">
+        <p>
+          This calculator converts an income target and a billable week into an hourly figure. That
+          figure is the input to the next decision: what to charge for a piece of work, and what to
+          print on the document you send. On soloyolo you do not have to leave the site to do either.
+        </p>
+        <p>
+          Using the default example, the rate is{' '}
+          <strong>
+            {formatCurrency(
+              examples[0]?.value.hourlyRateRounded ?? new Decimal('0'),
+              examples[0]?.currency ?? 'USD',
+            )}{' '}
+            an hour
+          </strong>
+          . For a twenty-hour fixed-price project, multiply that rate by the hours the work will
+          really take, then add an allowance for revisions. Enter the result as one line in the{' '}
+          <a
+            href="/generators/quote-generator/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            quote generator
+          </a>
+          . When the scope is agreed, the same line can go on an{' '}
+          <a
+            href="/generators/invoice-generator/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            invoice
+          </a>{' '}
+          with your payment terms, and the browser prints it as a PDF.
+        </p>
+        <p>
+          If you need a rate that accounts for non-billable time and a profit buffer rather than a
+          simple wage conversion, the{' '}
+          <a
+            href="/calculators/freelance-rate-calculator/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            freelance rate calculator
+          </a>{' '}
+          goes a step further. Both tools feed the same free generators, with no account and no
+          upload. The{' '}
+          <a
+            href="/compare/best-freelance-pricing-calculators/"
+            class="text-accent-strong underline underline-offset-2 hover:text-accent"
+          >
+            calculator comparison
+          </a>{' '}
+          explains which kind of rate tool answers which question.
+        </p>
+      </div>
+    </Section>
+
     <FAQList faqs={HOURLY_RATE_FAQ} />
 
     <RelatedTools ids={HOURLY_RATE_RELATED_CALCULATORS} title="Related calculators" />

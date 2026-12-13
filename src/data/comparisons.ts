@@ -809,6 +809,438 @@ export const COMPARISONS: readonly Comparison[] = [
     toolHref: '/generators/receipt-generator/',
     toolLabel: 'Open the receipt generator',
   },
+  {
+    slug: 'soloyolo-vs-upwork',
+    competitor: 'Upwork',
+    competitorUrl: 'https://www.upwork.com/',
+    h1: 'soloyolo vs Upwork',
+    seoTitle: 'soloyolo vs Upwork: rate calculator to invoice',
+    description:
+      "Compare soloyolo with Upwork's free Freelance Rate Calculator on how the rate is found, where the invoice comes from, fees and what stays on the server. Sources checked 13 December 2026.",
+    answer:
+      'Upwork free Freelance Rate Calculator estimates a minimum hourly rate from your costs and target income, with a built-in 60% billable-hours assumption and a 25% tax set-aside. soloyolo freelance rate calculator asks you for your own non-billable share and deliberately leaves income tax out, then puts the number beside free quote and invoice generators you can use without an account. Choose Upwork if you want clients, contracts and automatic hourly invoices inside a marketplace. Choose soloyolo if you already have clients and want the rate and the document in one free browser toolset.',
+    eyebrow: 'Tool comparison',
+    checkedOn: '2026-12-13',
+    atAGlance: [
+      {
+        label: 'Best suited to',
+        soloyolo: 'Freelancers with their own clients who want a rate and a document',
+        competitor: 'Freelancers finding contracts and work inside a marketplace',
+      },
+      {
+        label: 'Free rate calculator',
+        soloyolo:
+          'Income, costs, working weeks, non-billable share and profit buffer; income tax is not modelled',
+        competitor:
+          'Costs and target monthly income, with 60% of hours assumed billable and a 25% tax set-aside',
+      },
+      {
+        label: 'Account for the calculator',
+        soloyolo: 'None',
+        competitor: 'None for the public calculator page',
+      },
+      {
+        label: 'From rate to invoice',
+        soloyolo:
+          'The rate is worked out in the browser; use the quote, invoice and receipt generators on the same free site and print or save as PDF',
+        competitor:
+          'Set the rate on a profile or contract; hourly invoices are generated from Work Diary hours. No automatic carry-over from the calculator is documented',
+      },
+      {
+        label: 'Billing cost',
+        soloyolo: 'Free documents, no account and no per-invoice fee',
+        competitor:
+          'Freelancer service fee varies by contract (0–15%); Direct Contracts list a 5% freelancer fee',
+      },
+      {
+        label: 'Where invoice data lives',
+        soloyolo:
+          'No document copies are stored; an optional business profile stays in this browser',
+        competitor:
+          'Invoices and transaction records are held in the account; a support page gives a five-year retention period',
+      },
+      {
+        label: 'Document types',
+        soloyolo: 'Invoice, quote, receipt, payment reminder',
+        competitor:
+          'Marketplace hourly invoices and milestone billing; invoices downloaded from transaction history',
+      },
+      {
+        label: 'Tax in the calculation',
+        soloyolo: 'Left out on purpose and stated on the page',
+        competitor: 'A 25% tax set-aside is built into the calculator',
+      },
+    ],
+    differences: [
+      {
+        heading: 'A marketplace and a toolset are different products',
+        body: 'Upwork is built around finding work and running contracts. Once an hourly contract exists, the Work Diary drives a weekly invoice and milestone payments are held in escrow. That is a complete billing chain, but it is tied to the marketplace and to an account. soloyolo does not match clients or take a fee. It gives you a rate calculator and free document generators for clients you found yourself, with no account between the two.',
+      },
+      {
+        heading: 'The two calculators make different assumptions',
+        body: 'Upwork calculator asks for monthly costs and a target income, then assumes 60% of working hours are billable and sets aside 25% for tax. soloyolo asks you to enter your non-billable share and a profit buffer instead, and states that income tax is not modelled. Neither approach is universally right: a fixed tax set-aside may suit one freelancer and mislead another. The useful question is whether you can see and change the assumption behind your number.',
+      },
+      {
+        heading: 'Where the invoice actually comes from',
+        body: 'We found no official page documenting an export from Upwork calculator into a contract or invoice. Its calculator states that personal information is not stored, and the invoicing path starts with a profile, contract and Work Diary. soloyolo has no stored calculator inputs either, but the rate calculation and the four document generators are on the same free, client-side site, so the number moves from one page to the next without opening a second app. Neither tool claims a one-click transfer of the calculated rate; both rely on you carrying the figure across.',
+      },
+    ],
+    chooseSoloYolo: [
+      'You already have clients and want a rate and a PDF document without a marketplace',
+      'You want to set your own non-billable share rather than accept a 60% assumption',
+      'You want quote, invoice, receipt and reminder generators with no account',
+      'You want to keep your document data in the browser rather than in an account',
+    ],
+    chooseCompetitor: [
+      'You want to find clients and manage contracts inside a marketplace',
+      'You want hourly invoices generated automatically from tracked Work Diary hours',
+      'You want milestone escrow and marketplace payment protection',
+      'You want a published freelance-rate guide alongside a cost-based calculator',
+    ],
+    caveats: [
+      'We did not interactively test Upwork calculator arithmetic; the tool description comes from its official page.',
+      'No official page documents an export from the calculator into a contract or invoice. We report the absence of a documented handoff, not proof that one cannot exist.',
+      'Marketplace service fees and client fees change; check the official fee and pricing pages before deciding.',
+    ],
+    faqs: [
+      {
+        question: 'Does the Upwork Freelance Rate Calculator need a login?',
+        answer:
+          'The calculator is a public page on Upwork tools and no signup wall was visible when we checked. Upwork is not the same as an account-free billing flow: contracts, Work Diary and invoices all require an Upwork account.',
+      },
+      {
+        question: 'How does Upwork arrive at its minimum hourly rate?',
+        answer:
+          'It takes monthly costs and a target income, works out the yearly figure, assumes about 60% of your working hours are billable and sets aside 25% for tax. soloyolo asks you for your non-billable share and a buffer and leaves income tax out, so the two numbers are not directly comparable.',
+      },
+      {
+        question: 'Can the Upwork calculator result become an invoice?',
+        answer:
+          'We found no documented export from the calculator into an invoice. Upwork says the calculator does not store personal information, and its hourly invoices come from Work Diary hours on a contract. You carry the rate into the contract yourself.',
+      },
+      {
+        question: 'Is Upwork invoicing stored on its servers?',
+        answer:
+          'Yes. Upwork support documentation describes invoices and transaction history inside your account, with a five-year retention period. soloyolo stores no document copies on a server; you save the PDF yourself.',
+      },
+      {
+        question: 'Which is cheaper if I already have my own clients?',
+        answer:
+          'soloyolo document generators are free with no account and no per-invoice fee. Upwork freelancer service fees vary by contract, with a published range of 0–15% and 5% on Direct Contracts. The marketplace may still be worth it for client discovery and payment protection.',
+      },
+    ],
+    sources: [
+      {
+        label: 'Upwork Freelance Rate Calculator',
+        url: 'https://www.upwork.com/tools/freelance-rate-calculator',
+      },
+      { label: 'Upwork tools', url: 'https://www.upwork.com/tools' },
+      {
+        label: 'Upwork hourly contract and invoice terms',
+        url: 'https://www.upwork.com/legal/escrow-hourly',
+      },
+      { label: 'Upwork Direct Contracts', url: 'https://www.upwork.com/direct-contracts' },
+      {
+        label: 'Upwork freelancer service fees',
+        url: 'https://support.upwork.com/hc/en-us/articles/211062538-Freelancer-Service-Fees',
+      },
+      {
+        label: 'Upwork invoice and transaction history help',
+        url: 'https://support.upwork.com/hc/en-us/articles/218680988',
+      },
+    ],
+    related: ['soloyolo-vs-bonsai-calculators', 'best-freelance-pricing-calculators'],
+    toolHref: '/calculators/freelance-rate-calculator/',
+    toolLabel: 'Open the freelance rate calculator',
+  },
+  {
+    slug: 'soloyolo-vs-salarybox',
+    competitor: 'SalaryBox',
+    competitorUrl: 'https://salarybox.in/',
+    h1: 'soloyolo vs SalaryBox',
+    seoTitle: 'soloyolo vs SalaryBox: freelance rate calculator compared',
+    description:
+      'Compare soloyolo with SalaryBox free Freelance Rate Calculator: Indian market benchmark, billable hours, invoice templates, payroll plans and browser-local documents. Checked 13 December 2026.',
+    answer:
+      'SalaryBox free Freelance Rate Calculator gives a minimum hourly rate and an Indian market benchmark, with no signup. soloyolo freelance rate calculator works from your own income, costs, non-billable time and buffer, then carries the number into free browser-based quote and invoice generators for eight markets. Choose SalaryBox if you want an India-specific benchmark or payroll tools for staff. Choose soloyolo if you need a client-ready PDF without an account or a payroll subscription.',
+    eyebrow: 'Tool comparison',
+    checkedOn: '2026-12-13',
+    atAGlance: [
+      {
+        label: 'Best suited to',
+        soloyolo: 'Freelancers who need documents across eight markets',
+        competitor: 'Indian freelancers benchmarking rates and businesses running payroll',
+      },
+      {
+        label: 'Free rate calculator',
+        soloyolo:
+          'Income, annual costs, working weeks, non-billable share and profit buffer; rates entered by you',
+        competitor:
+          'Field, experience, net income, expenses, weeks off and billable hours, plus an Indian market benchmark',
+      },
+      {
+        label: 'Signup',
+        soloyolo: 'None',
+        competitor: 'None for the calculator page, as stated on the page',
+      },
+      {
+        label: 'Currency and market',
+        soloyolo: 'Eight currencies for formatting; eight localized invoice guides',
+        competitor: 'INR focus with an Indian market benchmark panel',
+      },
+      {
+        label: 'From rate to document',
+        soloyolo:
+          'Free quote, invoice, receipt and reminder generators in the browser; print or Save as PDF',
+        competitor:
+          'Free Word and Excel invoice and GST templates you fill in; no online generator driven by the calculator was found',
+      },
+      {
+        label: 'Adjacent product',
+        soloyolo: 'No paid tier and no payroll product',
+        competitor:
+          'Attendance, payroll and HR app with payslips; Starter ₹1,500/month and Business ₹3,000/month when billed quarterly, plus per-user charges',
+      },
+      {
+        label: 'Privacy',
+        soloyolo: 'Nothing uploaded; optional business profile stays in this browser',
+        competitor: 'Cloud app; its privacy policy lists invoices among collected financial data',
+      },
+      {
+        label: 'Worked formula shown',
+        soloyolo: 'Billable hours and the buffer are shown beside the result',
+        competitor:
+          'Publishes a formula and cites 1,000–1,200 realistic billable hours a year in India',
+      },
+    ],
+    differences: [
+      {
+        heading: 'A benchmark beside the floor',
+        body: 'SalaryBox combines a cost-based minimum rate with a comparison against reported Indian freelance rates for the field and experience level you choose. That is useful if your main question is whether your rate is normal in India. soloyolo does not publish a market benchmark; it shows the billable hours, costs and buffer behind your own floor. The two answer different questions, and a benchmark is a sanity check rather than a substitute for covering your costs.',
+      },
+      {
+        heading: 'Payroll app versus document tools',
+        body: 'SalaryBox core product is attendance, payroll and HR for businesses, with payslips in paid plans. Its free tools include invoice templates in Word and Excel and a salary slip generator. soloyolo has no payroll product: it stops at pricing maths and the documents you send to clients. If you need to pay staff, SalaryBox covers ground soloyolo does not. If you need to bill a client, the free generators are the shorter path.',
+      },
+      {
+        heading: 'Templates versus generated documents',
+        body: 'A downloadable Word or Excel template is a starting point you fill in and export yourself. soloyolo generators calculate line totals, discounts and tax as you type, then print the preview or save it as a PDF from the browser. We found no documented export from either SalaryBox calculator into one of its templates, so the rate has to be carried across manually in both cases; the difference is what happens after you type it in.',
+      },
+    ],
+    chooseSoloYolo: [
+      'You want a document you can print or save as a PDF without signing up',
+      'You work with clients in more than one of the eight configured markets',
+      'You want quotes, receipts and reminders alongside the rate calculation',
+      'You do not need payroll, attendance or an HR app',
+    ],
+    chooseCompetitor: [
+      'You want an India-specific market benchmark next to your minimum rate',
+      'You need payroll, attendance or payslips for a team',
+      'You prefer fillable Word or Excel invoice and GST templates',
+      'You already use SalaryBox for other parts of your business',
+    ],
+    caveats: [
+      'We did not interactively test SalaryBox calculator arithmetic; the tool description comes from its official page.',
+      'No official page documents an export from the calculator into an invoice or template. We report an absent documented handoff, not proof one cannot exist.',
+      'SalaryBox app prices and per-user charges were read from its pricing page on the checked date; verify current figures before subscribing.',
+      'Its privacy policy was last modified 21 May 2026 and describes server-side collection of invoice data; review the current policy for your own situation.',
+    ],
+    faqs: [
+      {
+        question: 'Is the SalaryBox freelance rate calculator free and account-free?',
+        answer:
+          'The calculator page says it is completely free and needs no signup. SalaryBox app plans are separate paid products for payroll and attendance, with per-user charges.',
+      },
+      {
+        question: 'What makes the SalaryBox rate different from a plain cost-based rate?',
+        answer:
+          'It adds an Indian market benchmark panel based on the field and experience level you choose, alongside the minimum rate from your income, expenses and billable hours. soloyolo shows only your own floor, with your non-billable share and buffer visible.',
+      },
+      {
+        question: 'Can SalaryBox turn that rate into an invoice?',
+        answer:
+          'Its free tools include invoice and GST templates in Word and Excel, which you fill in yourself. We found no online invoice generator on the free-tools page driven by the calculator, so the rate must be entered manually.',
+      },
+      {
+        question: 'Does SalaryBox store invoice data on a server?',
+        answer:
+          'Its privacy policy lists invoices, payment confirmations and reimbursement records under financial data it collects, and describes a cloud app. soloyolo uploads no document data and stores no copies of what you generate.',
+      },
+      {
+        question: 'Can I use SalaryBox invoicing for clients outside India?',
+        answer:
+          'Its calculator and benchmark are India-focused and its invoice templates include GST formats. soloyolo offers eight currencies for formatting and eight market guides with local tax terminology.',
+      },
+    ],
+    sources: [
+      {
+        label: 'SalaryBox Freelance Rate Calculator',
+        url: 'https://salarybox.in/freelance-rate-calculator',
+      },
+      { label: 'SalaryBox free tools', url: 'https://salarybox.in/free-tools/' },
+      {
+        label: 'SalaryBox invoice formats',
+        url: 'https://salarybox.in/download-invoice-formats',
+      },
+      { label: 'SalaryBox pricing', url: 'https://salarybox.in/pricing' },
+      { label: 'SalaryBox privacy policy', url: 'https://salarybox.in/privacy-policy/' },
+    ],
+    related: ['soloyolo-vs-upwork', 'best-freelance-pricing-calculators'],
+    toolHref: '/calculators/freelance-rate-calculator/',
+    toolLabel: 'Open the freelance rate calculator',
+  },
+  {
+    slug: 'soloyolo-vs-bonsai-calculators',
+    competitor: 'Bonsai Calculators',
+    competitorUrl: 'https://www.hellobonsai.com/',
+    h1: 'soloyolo vs Bonsai Calculators',
+    seoTitle: 'soloyolo vs Bonsai Calculators: free tools compared',
+    description:
+      'Compare soloyolo with Bonsai free calculators: market benchmarks, billable-hours maths, invoice generator, account rules and paid plans. Sources checked 13 December 2026.',
+    answer:
+      'Bonsai free tools include a Freelance Rates Explorer that benchmarks peer rates and a Billable Hours Calculator that starts from a rate you have already chosen. No Bonsai free calculator turns your target income and non-billable time into a recommended rate. soloyolo freelance rate calculator does that and sits beside free quote and invoice generators with no account. Choose Bonsai for market benchmarks and a paid client-management suite. Choose soloyolo for the rate maths and the PDF documents in one free browser toolset.',
+    eyebrow: 'Tool comparison',
+    checkedOn: '2026-12-13',
+    atAGlance: [
+      {
+        label: 'Best suited to',
+        soloyolo: 'Freelancers who want a defensible rate and free client-ready documents',
+        competitor: 'Freelancers who want market benchmarks and a paid client workflow',
+      },
+      {
+        label: 'Free rate tool',
+        soloyolo:
+          'Target income, costs, working weeks, non-billable share and buffer give a sustainable hourly rate',
+        competitor:
+          'Freelance Rates Explorer filters role, skill, experience and location for peer market rates; no income or cost inputs',
+      },
+      {
+        label: 'Billable hours',
+        soloyolo: 'Non-billable percentage is an input to the rate calculation',
+        competitor:
+          'Billable Hours Calculator takes a rate you already chose and multiplies it by hours',
+      },
+      {
+        label: 'Free document generator',
+        soloyolo: 'Four generators: invoice, quote, receipt and payment reminder',
+        competitor: 'A free one-off invoice generator produces a downloadable PDF',
+      },
+      {
+        label: 'Account',
+        soloyolo: 'No account on any tool',
+        competitor:
+          'Free tools appear usable without signup, though no official FAQ says so; the paid trial needs an account and card',
+      },
+      {
+        label: 'Paid product',
+        soloyolo: 'No paid tier',
+        competitor:
+          'Basic $9, Essentials $19, Premium $29 and Elite $49 per user/month billed annually; invoices, proposals and contracts from Essentials',
+      },
+      {
+        label: 'Documented rate to invoice path',
+        soloyolo:
+          'Rate calculation and document generators are on the same free site; carry the number across yourself',
+        competitor:
+          'Paid product documents rate to time entry to invoice; no calculator-to-invoice handoff is documented',
+      },
+      {
+        label: 'Privacy claim',
+        soloyolo: 'Generators run in the browser and nothing is uploaded',
+        competitor:
+          'Only the signature maker explicitly says it runs in the browser; that claim is not made for the other calculators',
+      },
+    ],
+    differences: [
+      {
+        heading: 'Benchmark and billable hours are not a sustainable rate',
+        body: 'Bonsai Rates Explorer reports what other freelancers charge by role, skill, experience and location. It is a useful sanity check. Its Billable Hours Calculator takes a rate you have already picked and shows what those hours are worth. Neither asks for your target income and business costs together with the share of your week you cannot bill. soloyolo freelance rate calculator uses those inputs and shows the billable hours and buffer behind the result, so you can argue with your own number before quoting.',
+      },
+      {
+        heading: 'Where the PDF actually comes from',
+        body: 'Bonsai does publish a free invoice generator, so a one-off PDF is available without paying. Its wider billing chain sits in the paid product, where a rate is set on a member, project or service, tracked time is pre-filled and "Invoice Unbilled Hours" builds the invoice. We found no official page saying a free calculator result can be carried into that flow or into the free invoice generator. soloyolo has no paid chain: the rate calculator and four document generators are all free and account-free, and you carry the number between them.',
+      },
+      {
+        heading: 'One roof, two price models',
+        body: 'Bonsai Calculators are part of Bonsai, a platform acquired by Zoom in late 2025 that remains standalone under the Bonsai brand. Its free tools lead into a paid suite priced per user. soloyolo is maintained by a sole operator with no paid tier and no upgrade path. That does not make one better for everyone: if you need proposals, contracts, scheduling and a client portal, Bonsai paid plans do considerably more. If you need a rate and an invoice today without an account, the extra surface is overhead.',
+      },
+    ],
+    chooseSoloYolo: [
+      'You want a rate derived from your own income, costs and non-billable time',
+      'You want quote, receipt and reminder generators as well as an invoice',
+      'You want every tool free with no account and no card details',
+      'You want a published browser-local privacy position for the generators',
+    ],
+    chooseCompetitor: [
+      'You want to compare your rate with peer data from thousands of freelancers',
+      'You need proposals, contracts, a client portal and scheduling in one paid suite',
+      'You track billable time and want invoices generated from those time entries',
+      'You want a free one-off invoice generator from an established brand',
+    ],
+    caveats: [
+      'Bonsai does not publish an FAQ explicitly confirming that the free calculators need no account; that reading is inferred from the public pages.',
+      'No official documentation says a free calculator result can be carried into an invoice. The paid rate-to-time-entry-to-invoice chain is documented and is a different thing.',
+      'The self-employment tax tool is labelled 2025 and was last updated in December 2024; we have not presented its figures as current.',
+      'The pricing page shows an "up to 4 months free" promotion without stating its terms, so we have not claimed a specific discount.',
+    ],
+    faqs: [
+      {
+        question: 'Does Bonsai have a freelance hourly rate calculator?',
+        answer:
+          'We found no standalone calculator on the official site that turns a target income, costs and non-billable hours into a recommended rate. Its Rates Explorer benchmarks peer rates, and its Billable Hours Calculator multiplies a rate you already chose.',
+      },
+      {
+        question: 'Do Bonsai free calculators require an account?',
+        answer:
+          'The public tool pages render their inputs without a signup wall and the invoice generator offers a direct download, but Bonsai does not publish an FAQ that explicitly confirms this. The seven-day product trial does require an account and card details.',
+      },
+      {
+        question: 'Can Bonsai turn a calculator result into an invoice?',
+        answer:
+          'No official page documents that handoff. In the paid product the documented chain is a billable rate set on a member, project or service, then time entries, then "Invoice Unbilled Hours". That is not a calculator feeding an invoice.',
+      },
+      {
+        question: 'Is Bonsai still an independent product?',
+        answer:
+          'Zoom announced the acquisition in November 2025 and it closed in December 2025. Both companies say Bonsai remains a standalone platform and keeps the Bonsai brand.',
+      },
+      {
+        question: 'Are all Bonsai free calculators client-side?',
+        answer:
+          'Only the online signature maker explicitly says it works in the browser with no data transmitted. We have not extended that claim to the other calculators, because Bonsai does not publish it.',
+      },
+    ],
+    sources: [
+      {
+        label: 'Bonsai Freelance Rates Explorer',
+        url: 'https://www.hellobonsai.com/rates/freelance',
+      },
+      {
+        label: 'Bonsai Billable Hours Calculator',
+        url: 'https://www.hellobonsai.com/resources/billable-hours-calculator',
+      },
+      {
+        label: 'Bonsai free invoice generator',
+        url: 'https://www.hellobonsai.com/invoice-generator',
+      },
+      { label: 'Bonsai pricing', url: 'https://www.hellobonsai.com/pricing' },
+      {
+        label: 'Bonsai help: setting billable rates',
+        url: 'https://help.hellobonsai.com/en/articles/9115931-how-to-set-billable-and-cost-rates',
+      },
+      {
+        label: 'Bonsai help: invoicing tracked time',
+        url: 'https://help.hellobonsai.com/en/articles/1898575-invoicing-your-tracked-time',
+      },
+      {
+        label: 'Zoom on the Bonsai acquisition',
+        url: 'https://www.zoom.com/en/blog/zoom-acquires-bonsai/',
+      },
+    ],
+    related: ['soloyolo-vs-upwork', 'best-freelance-pricing-calculators'],
+    toolHref: '/calculators/freelance-rate-calculator/',
+    toolLabel: 'Open the freelance rate calculator',
+  },
 ] as const;
 
 export function getComparison(slug: string): Comparison | undefined {
@@ -869,7 +1301,40 @@ export const COMPARISON_INDEX: readonly {
     oneLine: 'Cloud sales workspace with an account and a free document allowance.',
     bestFor: 'Quotes, orders and online payments',
   },
+  {
+    slug: 'soloyolo-vs-upwork',
+    name: 'Upwork',
+    oneLine: 'Free cost-based rate calculator with marketplace contracts and hourly invoices.',
+    bestFor: 'Finding contracts and tracking billable hours',
+  },
+  {
+    slug: 'soloyolo-vs-salarybox',
+    name: 'SalaryBox',
+    oneLine:
+      'Free rate calculator with an India benchmark, plus payroll tools and invoice templates.',
+    bestFor: 'Indian rate benchmarking and payroll',
+  },
+  {
+    slug: 'soloyolo-vs-bonsai-calculators',
+    name: 'Bonsai Calculators',
+    oneLine: 'Market benchmarks and billable-hours tools that lead into a paid client suite.',
+    bestFor: 'Peer rate data and a paid client workflow',
+  },
 ];
+
+/**
+ * Only the six named invoice-tool comparisons belong in the invoice roundup.
+ * Keeping this list explicit stops a future calculator comparison from being
+ * silently added to a list of invoice generators.
+ */
+const INVOICE_COMPARISON_SLUGS = [
+  'soloyolo-vs-portant',
+  'soloyolo-vs-invoice-generator-com',
+  'soloyolo-vs-invoicemodo',
+  'soloyolo-vs-zoho-invoice',
+  'soloyolo-vs-wave',
+  'soloyolo-vs-refrens',
+] as const;
 
 /**
  * Editorial roundup. Framed as "which tool fits which job", not a universal
@@ -910,23 +1375,28 @@ export const INVOICE_ROUNDUP = {
       watch:
         'No cloud document history and no sending service; you save and send the PDF yourself.',
     },
-    ...COMPARISON_INDEX.map((item) => ({
-      name: item.name,
-      bestFor: item.bestFor,
-      summary: item.oneLine,
-      watch:
-        {
-          Portant: 'The automation product is separate from the free generator; paid tiers apply.',
-          'Invoice-Generator.com':
-            'Browser-only local history is lost if you clear browser data; sending needs an account.',
-          InvoiceModo:
-            'Local history is capped at 50 invoices and 200 clients; the Pro plan was not on sale when we checked.',
-          'Zoho Invoice': 'Free tier caps at 500 invoices a year, two users and three projects.',
-          Wave: 'An account is required; branding control, reminders and multiple users are Pro features.',
-          Refrens:
-            'An account is required and the free document allowance is small and inconsistently stated.',
-        }[item.name] ?? '',
-    })),
+    ...INVOICE_COMPARISON_SLUGS.map((slug) => {
+      const item = COMPARISON_INDEX.find((entry) => entry.slug === slug);
+      if (!item) throw new Error(`Missing invoice comparison: ${slug}`);
+      return {
+        name: item.name,
+        bestFor: item.bestFor,
+        summary: item.oneLine,
+        watch:
+          {
+            Portant:
+              'The automation product is separate from the free generator; paid tiers apply.',
+            'Invoice-Generator.com':
+              'Browser-only local history is lost if you clear browser data; sending needs an account.',
+            InvoiceModo:
+              'Local history is capped at 50 invoices and 200 clients; the Pro plan was not on sale when we checked.',
+            'Zoho Invoice': 'Free tier caps at 500 invoices a year, two users and three projects.',
+            Wave: 'An account is required; branding control, reminders and multiple users are Pro features.',
+            Refrens:
+              'An account is required and the free document allowance is small and inconsistently stated.',
+          }[item.name] ?? '',
+      };
+    }),
   ],
   faqs: [
     {
