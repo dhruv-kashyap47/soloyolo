@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="How it works: pick a tool, type your numbers, print or send">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b7fff"/><stop offset="1" stop-color="#35d6f2"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9147"/><stop offset="1" stop-color="#ffc247"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6fae"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes flowDash { to { stroke-dashoffset: -48; } }
+    @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(1.45); opacity: 0; } }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .step { animation: rise 0.6s ease-out both; }
+    .s1 { animation-delay: 0.1s; } .s2 { animation-delay: 0.3s; } .s3 { animation-delay: 0.5s; }
+    .flow { stroke-dasharray: 10 14; animation: flowDash 1.2s linear infinite; }
+    .ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.4s ease-out infinite; }
+    .r2 { animation-delay: 0.8s; } .r3 { animation-delay: 1.6s; }
+    .bob { animation: bob 3.4s ease-in-out infinite; }
+    .bob2 { animation: bob 3.4s ease-in-out infinite; animation-delay: 0.6s; }
+    .bob3 { animation: bob 3.4s ease-in-out infinite; animation-delay: 1.2s; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect x="0" y="0" width="1200" height="300" rx="24" fill="#0a0d14" stroke="#232c3f"/>
+  <text class="sans" x="600" y="48" font-size="24" font-weight="700" fill="#e9edf3" text-anchor="middle">From question to document in three steps</text>
+
+  <line class="flow" x1="290" y1="128" x2="510" y2="128" stroke="#5294ff" stroke-width="3" stroke-linecap="round"/>
+  <line class="flow" x1="690" y1="128" x2="910" y2="128" stroke="#ff9147" stroke-width="3" stroke-linecap="round"/>
+
+  <g class="sans" text-anchor="middle">
+    <g class="step s1">
+      <circle class="ring" cx="200" cy="128" r="52" fill="none" stroke="#2b7fff" stroke-width="2"/>
+      <g class="bob"><circle cx="200" cy="128" r="46" fill="url(#g1)"/><text x="200" y="142" font-size="34" font-weight="700" fill="#ffffff">1</text></g>
+      <text x="200" y="212" font-size="21" font-weight="700" fill="#e9edf3">Pick a tool</text>
+      <text x="200" y="240" font-size="15" fill="#82868d">Hourly rate, invoice, quote,</text>
+      <text x="200" y="262" font-size="15" fill="#82868d">break-even and more.</text>
+    </g>
+    <g class="step s2">
+      <circle class="ring r2" cx="600" cy="128" r="52" fill="none" stroke="#ff9147" stroke-width="2"/>
+      <g class="bob2"><circle cx="600" cy="128" r="46" fill="url(#g2)"/><text x="600" y="142" font-size="34" font-weight="700" fill="#ffffff">2</text></g>
+      <text x="600" y="212" font-size="21" font-weight="700" fill="#e9edf3">Type your numbers</text>
+      <text x="600" y="240" font-size="15" fill="#82868d">See the answer instantly.</text>
+      <text x="600" y="262" font-size="15" fill="#82868d">Nothing is uploaded anywhere.</text>
+    </g>
+    <g class="step s3">
+      <circle class="ring r3" cx="1000" cy="128" r="52" fill="none" stroke="#ff6fae" stroke-width="2"/>
+      <g class="bob3"><circle cx="1000" cy="128" r="46" fill="url(#g3)"/><text x="1000" y="142" font-size="34" font-weight="700" fill="#ffffff">3</text></g>
+      <text x="1000" y="212" font-size="21" font-weight="700" fill="#e9edf3">Print or send</text>
+      <text x="1000" y="240" font-size="15" fill="#82868d">A clean A4 document with</text>
+      <text x="1000" y="262" font-size="15" fill="#82868d">totals that add up to the cent.</text>
+    </g>
+  </g>
+</svg>

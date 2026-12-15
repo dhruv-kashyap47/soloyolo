@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-label="8 calculators, 4 generators, 15 country guides, 8 countries. Zero accounts, zero uploads.">
+  <defs>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b7fff"/><stop offset="1" stop-color="#35d6f2"/></linearGradient>
+    <linearGradient id="gWarm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9147"/><stop offset="1" stop-color="#ff6fae"/></linearGradient>
+    <linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#ff6fae"/></linearGradient>
+    <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fe0c0"/><stop offset="1" stop-color="#6cf29a"/></linearGradient>
+  </defs>
+  <style>
+    .sans { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+    @keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popNum { 0% { opacity: 0; transform: translateY(10px) scale(0.92); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .card { animation: rise 0.6s ease-out both; }
+    .c1 { animation-delay: 0.05s; } .c2 { animation-delay: 0.18s; } .c3 { animation-delay: 0.31s; } .c4 { animation-delay: 0.44s; }
+    .barTop { transform-box: fill-box; transform-origin: left center; animation: growX 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+    .b1 { animation-delay: 0.3s; } .b2 { animation-delay: 0.45s; } .b3 { animation-delay: 0.6s; } .b4 { animation-delay: 0.75s; }
+    .num { transform-box: fill-box; transform-origin: center; animation: popNum 0.55s ease-out both; }
+    .n1 { animation-delay: 0.35s; } .n2 { animation-delay: 0.5s; } .n3 { animation-delay: 0.65s; } .n4 { animation-delay: 0.8s; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect x="0" y="0" width="1200" height="250" rx="24" fill="#0a0d14" stroke="#232c3f"/>
+  <text class="sans" x="600" y="42" font-size="14" font-weight="700" letter-spacing="3" fill="#5294ff" text-anchor="middle">EVERYTHING YOU NEED · NOTHING TO SIGN UP FOR</text>
+
+  <g class="sans">
+    <g class="card c1">
+      <rect x="40" y="62" width="264" height="126" rx="18" fill="#131824" stroke="#232c3f"/>
+      <rect class="barTop b1" x="40" y="62" width="264" height="6" rx="3" fill="url(#gBlue)"/>
+      <text class="num n1" x="172" y="132" font-size="56" font-weight="700" fill="#e9edf3" text-anchor="middle">8</text>
+      <text x="172" y="160" font-size="18" font-weight="700" fill="#e9edf3" text-anchor="middle">Calculators</text>
+      <text x="172" y="180" font-size="13" fill="#82868d" text-anchor="middle">rates, profit, tax and more</text>
+    </g>
+    <g class="card c2">
+      <rect x="324" y="62" width="264" height="126" rx="18" fill="#131824" stroke="#232c3f"/>
+      <rect class="barTop b2" x="324" y="62" width="264" height="6" rx="3" fill="url(#gWarm)"/>
+      <text class="num n2" x="456" y="132" font-size="56" font-weight="700" fill="#e9edf3" text-anchor="middle">4</text>
+      <text x="456" y="160" font-size="18" font-weight="700" fill="#e9edf3" text-anchor="middle">Generators</text>
+      <text x="456" y="180" font-size="13" fill="#82868d" text-anchor="middle">invoice, quote, receipt, reminder</text>
+    </g>
+    <g class="card c3">
+      <rect x="608" y="62" width="264" height="126" rx="18" fill="#131824" stroke="#232c3f"/>
+      <rect class="barTop b3" x="608" y="62" width="264" height="6" rx="3" fill="url(#gViolet)"/>
+      <text class="num n3" x="740" y="132" font-size="56" font-weight="700" fill="#e9edf3" text-anchor="middle">15</text>
+      <text x="740" y="160" font-size="18" font-weight="700" fill="#e9edf3" text-anchor="middle">Country guides</text>
+      <text x="740" y="180" font-size="13" fill="#82868d" text-anchor="middle">your market, pre-set for you</text>
+    </g>
+    <g class="card c4">
+      <rect x="892" y="62" width="264" height="126" rx="18" fill="#131824" stroke="#232c3f"/>
+      <rect class="barTop b4" x="892" y="62" width="264" height="6" rx="3" fill="url(#gTeal)"/>
+      <text class="num n4" x="1024" y="132" font-size="56" font-weight="700" fill="#e9edf3" text-anchor="middle">8</text>
+      <text x="1024" y="160" font-size="18" font-weight="700" fill="#e9edf3" text-anchor="middle">Countries</text>
+      <text x="1024" y="180" font-size="13" fill="#82868d" text-anchor="middle">US, UK, CA, AU, DE, CH, IN, AE</text>
+    </g>
+  </g>
+
+  <text class="sans" x="600" y="226" font-size="17" fill="#b8c0cc" text-anchor="middle"><tspan font-weight="700" fill="#5294ff">0</tspan> accounts needed  ·  <tspan font-weight="700" fill="#5294ff">0</tspan> uploads  ·  your numbers never leave your browser</text>
+</svg>
