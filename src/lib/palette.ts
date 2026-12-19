@@ -307,7 +307,10 @@ export function getClients(): ClientRecord[] {
         const record = entry as Partial<ClientRecord>;
         return typeof record.name === 'string' && record.name.trim() !== '';
       })
-      .map((entry) => ({ id: entry.id ?? String(entry.name), name: entry.name }));
+      .map((entry) => ({
+        id: typeof entry.id === 'string' && entry.id.trim() !== '' ? entry.id : String(entry.name),
+        name: entry.name,
+      }));
   } catch {
     return [];
   }

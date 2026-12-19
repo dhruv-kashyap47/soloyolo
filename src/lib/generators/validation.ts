@@ -228,7 +228,7 @@ export function validateDocumentDraft(
       fail('dueDate', 'Enter the due date.');
     } else if (!isIsoDate(draft.dueDate)) {
       fail('dueDate', 'Enter the due date as a real date.');
-    } else if (isIsoDate(draft.issueDate) && draft.dueDate < draft.issueDate) {
+    } else if (isIsoDate(draft.issueDate) && draft.dueDate.trim() < draft.issueDate.trim()) {
       fail('dueDate', 'The due date must be on or after the issue date.');
     }
   }
@@ -238,7 +238,7 @@ export function validateDocumentDraft(
       fail('expiryDate', 'Enter the expiry date.');
     } else if (!isIsoDate(draft.expiryDate)) {
       fail('expiryDate', 'Enter the expiry date as a real date.');
-    } else if (isIsoDate(draft.issueDate) && draft.expiryDate < draft.issueDate) {
+    } else if (isIsoDate(draft.issueDate) && draft.expiryDate.trim() < draft.issueDate.trim()) {
       fail('expiryDate', 'The expiry date must be on or after the issue date.');
     }
   }

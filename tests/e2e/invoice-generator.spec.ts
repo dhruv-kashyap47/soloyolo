@@ -49,6 +49,46 @@ test.describe('the invoice generator', () => {
     await expect(sheet).toContainText('£2,299.50');
   });
 
+  test('keeps text typed before the generator wakes up', async ({ page }) => {
+    await page.addInitScript(() => {
+      const control = window as unknown as { __releaseIdle?: () => void };
+      const callbacks: IdleRequestCallback[] = [];
+      let released = false;
+
+      const fire = (callback: IdleRequestCallback) =>
+        callback({ didTimeout: false, timeRemaining: () => 50 });
+
+      window.requestIdleCallback = (callback) => {
+        if (released) {
+          window.setTimeout(() => fire(callback), 0);
+          return 0;
+        }
+        callbacks.push(callback);
+        return callbacks.length;
+      };
+      control.__releaseIdle = () => {
+        released = true;
+        for (const callback of callbacks.splice(0)) fire(callback);
+      };
+    });
+
+    await page.goto('/generators/invoice-generator/', { waitUntil: 'domcontentloaded' });
+    const customerName = page.locator('#customerName');
+    await customerName.waitFor();
+    expect(
+      await page.evaluate(() => document.documentElement.dataset.generatorReady ?? null),
+    ).toBeNull();
+
+    await customerName.fill('Typed Before Waking');
+    await page.evaluate(() =>
+      (window as unknown as { __releaseIdle?: () => void }).__releaseIdle?.(),
+    );
+    await page.waitForSelector('html[data-generator-ready]');
+
+    await expect(customerName).toHaveValue('Typed Before Waking');
+    await expect(page.locator('.sheet')).toContainText('Typed Before Waking');
+  });
+
   test('recalculates the document when a price changes', async ({ page }) => {
     await openGenerator(page);
 

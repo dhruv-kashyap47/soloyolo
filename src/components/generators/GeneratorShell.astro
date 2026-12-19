@@ -91,21 +91,18 @@
 
       // Replay typed text through the same input event the island listens for,
       // so Preact state catches up instead of the DOM and state disagreeing.
+      // Preact hydration leaves most DOM values alone and only writes the
+      // initial state back a moment later, so an unchanged DOM value is not a
+      // reason to skip: state is still at the initial example either way.
       pending.forEach((snapshot, field) => {
         if (!field.isConnected) return;
 
-        const checkedChanged =
+        if (field.value !== snapshot.value) field.value = snapshot.value;
+        if (
           snapshot.checked !== undefined &&
           'checked' in field &&
-          field.checked !== snapshot.checked;
-        const valueChanged = field.value !== snapshot.value;
-
-        // A checkbox's value is "on" whether it is checked or not, so an
-        // unchanged value with a changed checked state still has to replay.
-        if (!valueChanged && !checkedChanged) return;
-
-        if (valueChanged) field.value = snapshot.value;
-        if (checkedChanged && snapshot.checked !== undefined && 'checked' in field) {
+          field.checked !== snapshot.checked
+        ) {
           field.checked = snapshot.checked;
         }
         field.dispatchEvent(new Event('input', { bubbles: true }));

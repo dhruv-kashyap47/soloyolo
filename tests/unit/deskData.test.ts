@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Decimal from 'decimal.js';
 
 import { DEFAULT_RATE } from '@/lib/prefs';
+import type { ClientRecord } from '@/lib/palette';
 import { calculateHourlyRate } from '@/lib/calculators/hourlyRate';
 
 function memoryStorage(): Storage {
@@ -182,5 +183,27 @@ describe('recents and pins', () => {
     const palette = await loadModule('@/lib/palette');
     localStorage.setItem('soloyolo-clients', 'not json');
     expect(palette.getClients()).toEqual([]);
+  });
+
+  it('normalizes saved client ids to non-empty strings', async () => {
+    const palette = await loadModule('@/lib/palette');
+    localStorage.setItem(
+      'soloyolo-clients',
+      JSON.stringify([
+        { id: 42, name: 'Numeric Id' },
+        { id: '', name: 'Empty Id' },
+        { name: 'Missing Id' },
+        { id: 'saved-id', name: 'Saved Id' },
+      ]),
+    );
+
+    const clients: ClientRecord[] = palette.getClients();
+    expect(clients.map((client) => client.id)).toEqual([
+      'Numeric Id',
+      'Empty Id',
+      'Missing Id',
+      'saved-id',
+    ]);
+    expect(clients.every((client) => typeof client.id === 'string' && client.id !== '')).toBe(true);
   });
 });

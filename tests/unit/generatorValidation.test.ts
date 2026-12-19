@@ -105,6 +105,25 @@ describe('validateDocumentDraft', () => {
     );
   });
 
+  it('orders invoice and quote dates after trimming surrounding spaces', () => {
+    expect(
+      validate('invoice', { issueDate: '2026-11-16', dueDate: '2026-11-15' }).errors.dueDate,
+    ).toBe('The due date must be on or after the issue date.');
+    expect(
+      validate('invoice', { issueDate: ' 2026-11-16', dueDate: '2026-11-15' }).errors.dueDate,
+    ).toBe('The due date must be on or after the issue date.');
+    expect(
+      validate('invoice', { issueDate: '2026-11-16', dueDate: '2026-11-16 ' }).errors.dueDate,
+    ).toBeUndefined();
+
+    expect(
+      validate('quote', { issueDate: '2026-11-16', expiryDate: '2026-11-15' }).errors.expiryDate,
+    ).toBe('The expiry date must be on or after the issue date.');
+    expect(
+      validate('quote', { issueDate: '2026-11-16 ', expiryDate: '2026-11-16' }).errors.expiryDate,
+    ).toBeUndefined();
+  });
+
   it('does not ask an invoice for a quote date', () => {
     const result = validate('invoice', { expiryDate: '' });
 
