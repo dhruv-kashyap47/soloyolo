@@ -190,6 +190,20 @@ export async function checkProductionBuild({
     warnings.push('ads.txt still has the placeholder publisher id (ads are off)');
   }
 
+  // AdSense checks that the site's own publisher tag carries the same id that
+  // ads.txt authorises. Compare the file with the built page tag too, so a
+  // hardcoded client and ads.txt can never drift while the env var is unset.
+  if (publisher) {
+    const pageClient =
+      /adsbygoogle\.js\?client=ca-pub-(\d{16})/i.exec(home)?.[1] ??
+      /<meta\s+name="google-adsense-account"\s+content="ca-pub-(\d{16})"/i.exec(home)?.[1];
+    if (pageClient && `pub-${pageClient}`.toLowerCase() !== publisher[1].toLowerCase()) {
+      problems.push(
+        `ads.txt ${publisher[1]} does not match the page AdSense client pub-${pageClient}`,
+      );
+    }
+  }
+
   if (problems.length > 0) {
     throw new Error(`production build is not shippable:\n- ${problems.join('\n- ')}`);
   }

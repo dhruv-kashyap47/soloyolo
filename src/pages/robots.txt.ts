@@ -19,6 +19,10 @@ const CRAWLERS = [
   'Googlebot',
   'Googlebot-Image',
   'Google-Extended',
+  // AdSense/AdX crawlers. AdsBot-Google fetches pages and ads.txt; naming them
+  // guarantees the crawler gets the same Allow rules as Googlebot.
+  'AdsBot-Google',
+  'Mediapartners-Google',
   'Bingbot',
   'GPTBot',
   'OAI-SearchBot',
@@ -46,18 +50,19 @@ const CRAWLERS = [
   'Pinterestbot',
 ] as const;
 
-/** Every group gets these rules, so no crawler can be blocked by omission. */
-const RULES = ['Allow: /'] as const;
+/**
+ * Every group gets these rules, so no crawler can be blocked by omission.
+ * `/ads.txt` is allowed explicitly as well as `/`, matching Google's guidance
+ * (support.google.com/adsense/answer/7679060): a longer Allow wins over any
+ * future Disallow on an overlapping prefix.
+ */
+const RULES = ['Allow: /', 'Allow: /ads.txt'] as const;
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://soloyolotools.com');
   const sitemap = new URL('/sitemap.xml', base).href;
 
-  const groups = ['*', ...CRAWLERS].flatMap((crawler) => [
-    `User-agent: ${crawler}`,
-    ...RULES,
-    '',
-  ]);
+  const groups = ['*', ...CRAWLERS].flatMap((crawler) => [`User-agent: ${crawler}`, ...RULES, '']);
 
   const body = [
     '# Search engines, AI crawlers and answer engines may index the public site.',

@@ -7,3 +7,8 @@ https://soloyolo.pages.dev/*
 
 https://:version.soloyolo.pages.dev/*
   X-Robots-Tag: noindex
+
+# Google's ads.txt crawler must always read the current file, never a cached
+# copy of an older publisher line. Served as text/plain by Pages by default.
+/ads.txt
+  Cache-Control: public, max-age=0, must-revalidate

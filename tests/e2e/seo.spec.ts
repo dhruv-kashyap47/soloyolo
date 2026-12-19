@@ -10,6 +10,8 @@ test('robots.txt allows crawling and points at the sitemap', async ({ request })
   expect(body).toContain('Allow: /');
   for (const crawler of [
     'Googlebot',
+    'AdsBot-Google',
+    'Mediapartners-Google',
     'Bingbot',
     'GPTBot',
     'ClaudeBot',
@@ -17,7 +19,7 @@ test('robots.txt allows crawling and points at the sitemap', async ({ request })
     'Google-Extended',
     'Applebot-Extended',
   ]) {
-    expect(body).toContain(`User-agent: ${crawler}\nAllow: /`);
+    expect(body).toContain(`User-agent: ${crawler}\nAllow: /\nAllow: /ads.txt`);
   }
 
   // Nothing may be disallowed: this site has no private paths.
@@ -30,6 +32,25 @@ test('robots.txt allows crawling and points at the sitemap', async ({ request })
     .filter((line) => line.trimStart().startsWith('Sitemap:'));
   expect(sitemapLines).toHaveLength(1);
   expect(sitemapLines[0]?.trim()).toMatch(/^Sitemap: https?:\/\/\S+\/sitemap\.xml$/);
+});
+
+test('ads.txt is served at the root with the same publisher id as the page tag', async ({
+  request,
+  page,
+}) => {
+  const response = await request.get('/ads.txt');
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('text/plain');
+
+  const body = await response.text();
+  expect(body.trim()).toBe('google.com, pub-5410502245448897, DIRECT, f08c47fec0942fa0');
+
+  await page.goto('/');
+  const src = await page
+    .locator('head script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')
+    .first()
+    .getAttribute('src');
+  expect(src).toContain('client=ca-pub-5410502245448897');
 });
 
 test('sitemap.xml is a valid URL set', async ({ request }) => {
