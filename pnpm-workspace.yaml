@@ -6,6 +6,10 @@ overrides:
   # GHSA-37g9-w4hg-h9qr (memory exhaustion via unbounded pong responses).
   # 8.23.1 is the patched patch release.
   'ws@<8.23.0': 8.23.1
+  # astro's svgo and @astrojs/preact's vite-prerender-plugin pull domutils 3.x
+  # through css-select. domutils <4.1.0 is affected by GHSA-42h4-gpjh-8xhf and
+  # GHSA-67qx-9g9r-35qr; 4.1.2 is the latest patched release.
+  'domutils@<4.1.0': 4.1.2
 minimumReleaseAgeExclude:
   - '@astrojs/markdown-satteri@0.4.10'
   - '@astrojs/preact-renderer@0.1.3'

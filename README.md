@@ -8,7 +8,7 @@
   <a href="https://soloyolotools.com/privacy/"><img src="https://img.shields.io/badge/Privacy%20first-100%25%20in%20your%20browser-7c4dff?style=for-the-badge" alt="Privacy first: 100 percent in your browser"></a>
 </p>
 
-<h1 align="center">SoloYolo: price it, invoice it, get paid</h1>
+<h1 align="center">SoloYolo - price it, invoice it, get paid</h1>
 
 <p align="center">
   Free calculators and document generators for freelancers, consultants and small service businesses.<br>
