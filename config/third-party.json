@@ -15,7 +15,11 @@
   "cspOrigins": {
     "script": ["https://pagead2.googlesyndication.com", "https://ep2.adtrafficquality.google"],
     "connect": ["https://pagead2.googlesyndication.com", "https://ep1.adtrafficquality.google"],
-    "img": ["https://pagead2.googlesyndication.com", "https://googleads.g.doubleclick.net"],
+    "img": [
+      "https://pagead2.googlesyndication.com",
+      "https://googleads.g.doubleclick.net",
+      "https://ep1.adtrafficquality.google"
+    ],
     "frame": [
       "https://googleads.g.doubleclick.net",
       "https://www.google.com",

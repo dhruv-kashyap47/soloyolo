@@ -3,7 +3,7 @@ import BaseLayout from '@/components/layout/BaseLayout.astro';
 import Breadcrumbs from '@/components/layout/Breadcrumbs.astro';
 import { SITE } from '@/config/site';
 
-const updated = '2026-12-10';
+const updated = '2026-12-29';
 ---
 
 <BaseLayout
@@ -92,8 +92,9 @@ const updated = '2026-12-10';
         <p>
           The site loads Google Tag Manager and may use Google Analytics 4 to understand which tools
           and pages are useful. Advanced Consent Mode starts with analytics and advertising storage
-          denied; Google Privacy &amp; messaging updates those signals after your choice. No
-          measurement data is sent before that update.
+          denied. Google's tags still load to deliver the consent experience and may send cookieless
+          pings before a choice; where Google Privacy &amp; messaging presents a consent choice, it
+          updates those signals after your decision.
         </p>
         <p>
           With analytics enabled, Google may collect the pages you view, the site you came from,
@@ -113,9 +114,21 @@ const updated = '2026-12-10';
         <h2>Advertising and Google AdSense</h2>
         <p>
           The site displays automated ads served by <strong>Google AdSense</strong>. The AdSense tag
-          is loaded on every page; Google's Privacy &amp; messaging interface presents the consent
-          choice where required and controls whether personalised advertising is used. We do not run
-          our own consent banner or store an advertising consent decision.
+          is loaded on every page; where Google Privacy &amp; messaging presents a consent choice,
+          it controls whether personalised advertising is used. We do not run our own consent banner
+          or store an advertising consent decision.
+        </p>
+        <p>
+          As a result of ad serving on this website, third parties — including Google — may place and
+          read cookies on your browser, and may use web beacons or IP addresses to collect
+          information about your visits and interactions. You can read{' '}
+          <a
+            href="https://www.google.com/policies/privacy/partners/"
+            rel="noopener noreferrer"
+          >
+            How Google uses data when you use our partners' sites or apps
+          </a>{' '}
+          for details of how Google and its partners handle that data.
         </p>
         <ul>
           <li>
@@ -138,8 +151,8 @@ const updated = '2026-12-10';
             .
           </li>
           <li>
-            You can also manage or withdraw your choice at any time through the Privacy &amp;
-            messaging control presented by Google on this site.
+            Where Google presents a Privacy &amp; messaging choice on this site, you can manage or
+            withdraw that choice there.
           </li>
         </ul>
         <p>
@@ -176,8 +189,8 @@ const updated = '2026-12-10';
         <p>
           Depending on where you live, you may have rights to access, correct or delete personal
           data, to object to processing, or to withdraw consent. You can clear this site's storage
-          in your browser, change your advertising choice in Google Privacy &amp; messaging, use the
-          opt-out links above, or email{' '}
+          in your browser, change your advertising choice through Google's Privacy &amp; messaging
+          controls where presented, use the opt-out links above, or email{' '}
           <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> with "Privacy" in the
           subject line and we will help.
         </p>

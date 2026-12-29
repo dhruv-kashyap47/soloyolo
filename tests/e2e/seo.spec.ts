@@ -51,6 +51,11 @@ test('ads.txt is served at the root with the same publisher id as the page tag',
     .first()
     .getAttribute('src');
   expect(src).toContain('client=ca-pub-5410502245448897');
+
+  const verification = await page
+    .locator('head meta[name="google-adsense-account"]')
+    .getAttribute('content');
+  expect(verification).toBe('ca-pub-5410502245448897');
 });
 
 test('sitemap.xml is a valid URL set', async ({ request }) => {

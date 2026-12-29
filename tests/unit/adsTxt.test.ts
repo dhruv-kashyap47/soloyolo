@@ -18,15 +18,20 @@ describe('ads.txt (AdSense crawler requirements)', () => {
     expect(text).toMatch(/^google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0\n$/);
   });
 
-  it('uses the same publisher id as the AdSense tag on every page', async () => {
+  it('uses the same publisher id as the AdSense tag and verification meta on every page', async () => {
     const ads = await readFile(join(ROOT, 'public/ads.txt'), 'utf8');
     const layout = await readFile(join(ROOT, 'src/components/layout/BaseLayout.astro'), 'utf8');
     const publisher = /google\.com,\s*(pub-\d{16}),\s*DIRECT/i.exec(ads)?.[1];
     const client = /adsbygoogle\.js\?client=(ca-pub-\d{16})/.exec(layout)?.[1];
+    const meta = /<meta\s+name="google-adsense-account"\s+content="(ca-pub-\d{16})"/i.exec(
+      layout,
+    )?.[1];
 
     expect(publisher).toMatch(/^pub-\d{16}$/);
     expect(client).toMatch(/^ca-pub-\d{16}$/);
+    expect(meta).toMatch(/^ca-pub-\d{16}$/);
     expect(client?.replace(/^ca-/, '')).toBe(publisher);
+    expect(meta).toBe(client);
   });
 });
 
