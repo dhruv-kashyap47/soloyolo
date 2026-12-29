@@ -35,6 +35,20 @@ describe('comparison data', () => {
     }
   });
 
+  it('keeps every description within the 160-character SERP display limit', () => {
+    for (const comparison of COMPARISONS) {
+      expect(
+        comparison.description.length,
+        `${comparison.slug} description length: ${comparison.description}`,
+      ).toBeLessThanOrEqual(160);
+    }
+    for (const roundup of [INVOICE_ROUNDUP, PRICING_ROUNDUP]) {
+      expect(roundup.description.length, `${roundup.h1} description length`).toBeLessThanOrEqual(
+        160,
+      );
+    }
+  });
+
   it('never repeats a FAQ question between comparison pages', () => {
     const seen = new Map<string, string>();
     for (const comparison of COMPARISONS) {

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { isAnalyticsOrigin } from '../../src/config/analytics';
-import { THIRD_PARTY_ORIGINS } from '../../src/config/third-party';
+import { isApprovedThirdPartyOrigin } from '../../src/config/third-party';
 import { ROUTES } from './routes';
 
 /**
@@ -35,7 +35,7 @@ for (const route of ROUTES) {
             (url) =>
               url.origin !== siteOrigin &&
               !isAnalyticsOrigin(url.origin) &&
-              !THIRD_PARTY_ORIGINS.includes(url.origin),
+              !isApprovedThirdPartyOrigin(url.origin),
           )
           .map((url) => url.origin),
       ),

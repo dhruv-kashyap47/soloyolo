@@ -164,3 +164,42 @@ test('pages use trailing-slash URLs consistently', async ({ page, request }) => 
     expect(new URL(page.url()).pathname).toBe('/calculators/');
   }
 });
+
+/**
+ * Google's general structured data guidelines require marked-up content to be
+ * visible on the page. This catches FAQPage JSON-LD that drifts from the
+ * rendered questions and answers (for example a JSON-LD block left behind after
+ * the visible FAQ section was removed). Both `<details>` accordions and
+ * `<dl>` question/answer lists are accepted.
+ */
+test('every FAQPage question and answer is visible on the page', async ({ request }) => {
+  for (const route of ROUTES) {
+    const html = await (await request.get(route)).text();
+    const visibleText = html
+      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&#39;|&#x27;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/\s+/g, ' ');
+
+    const jsonLd = [
+      ...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi),
+    ].map((match) => JSON.parse(match[1] ?? '{}'));
+    const questions = jsonLd
+      .filter((block) => block['@type'] === 'FAQPage')
+      .flatMap((block) => block.mainEntity ?? []);
+    if (questions.length === 0) continue;
+
+    for (const entry of questions) {
+      expect(visibleText.includes(entry.name), `${route} shows FAQ question "${entry.name}"`).toBe(
+        true,
+      );
+      expect(
+        visibleText.includes(entry.acceptedAnswer.text.replace(/\s+/g, ' ').trim()),
+        `${route} shows the marked-up answer for "${entry.name}"`,
+      ).toBe(true);
+    }
+  }
+});

@@ -95,7 +95,7 @@ export const CH: CountryConfig = {
     {
       id: 'ch-uid',
       label: 'ESTV: UID and the MWST number format',
-      url: 'https://www.estv.admin.ch/de/unternehmensidentifikationsnummer-uid',
+      url: 'https://www.estv.admin.ch/de/unternehmens-identifikationsnummer-uid',
       note: 'The MWST number is the UID in the form CHE-123.456.789 MWST. TVA and IVA are accepted; the English suffix VAT is not.',
     },
     {

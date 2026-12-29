@@ -70,6 +70,7 @@ for (const route of ROUTES) {
     expect(metadata.description.length, `description length on ${route}`).toBeGreaterThanOrEqual(
       50,
     );
+    expect(metadata.description.length, `description length on ${route}`).toBeLessThanOrEqual(160);
     expect(metadata.canonical, `canonical on ${route}`).toMatch(
       new RegExp(`${route.replaceAll('/', '\\/')}$`),
     );
@@ -103,6 +104,9 @@ test('every route has unique, complete metadata', async ({ request }) => {
     expect(entry.title, `title on ${entry.route}`).toContain('soloyolo');
     expect(entry.description.length, `description length on ${entry.route}`).toBeGreaterThanOrEqual(
       50,
+    );
+    expect(entry.description.length, `description length on ${entry.route}`).toBeLessThanOrEqual(
+      160,
     );
     expect(entry.canonical, `canonical on ${entry.route}`).toMatch(
       new RegExp(`${entry.route.replaceAll('/', '\\/')}$`),

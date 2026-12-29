@@ -18,6 +18,8 @@ export interface ThirdPartyAllowlist {
   captureSource: string | null;
   cmp: readonly string[];
   adStack: readonly string[];
+  /** Wildcard-origin patterns for hosts that randomise subdomains (e.g. SafeFrame). */
+  originPatterns?: readonly string[];
   /** Inline styles injected by third-party scripts, hashed for `style-src`. */
   styleHashes: readonly string[];
 }
@@ -34,6 +36,27 @@ export const AD_STACK_ORIGINS = THIRD_PARTY.adStack;
 export const THIRD_PARTY_ORIGINS: readonly string[] = [
   ...new Set([...CMP_ORIGINS, ...AD_STACK_ORIGINS]),
 ];
+
+/** Wildcard host patterns observed in the ad stack (SafeFrame subdomains rotate). */
+export const THIRD_PARTY_ORIGIN_PATTERNS: readonly string[] = THIRD_PARTY.originPatterns ?? [];
+
+/**
+ * True for an exact captured origin or a matching `*.` wildcard host pattern.
+ * Used by the network contract so rotating SafeFrame subdomains do not fail a
+ * legitimate ad request while unrelated third parties still do.
+ */
+export function isApprovedThirdPartyOrigin(origin: string): boolean {
+  if (THIRD_PARTY_ORIGINS.includes(origin)) return true;
+  const host = new URL(origin).hostname;
+  return THIRD_PARTY_ORIGIN_PATTERNS.some((pattern) => {
+    const parsed = new URL(pattern);
+    return (
+      parsed.protocol === 'https:' &&
+      parsed.hostname.startsWith('*.') &&
+      host.endsWith(parsed.hostname.slice(1))
+    );
+  });
+}
 
 /**
  * True only when a real capture exists. The P6-11b–f harness refuses to run

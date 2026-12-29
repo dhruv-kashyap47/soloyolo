@@ -1,7 +1,7 @@
 {
   "$comment": "P7-14 allowlist. Populate ONLY from scripts/capture-third-parties.mjs against the configured ad + CMP staging build. Never transcribe origins from memory. See docs/production.md.",
   "capturedOn": "2026-12-09",
-  "captureSource": "pnpm check:csp CSP-violation capture of the local built site after adding the AdSense tag: pagead2.googlesyndication.com, ep1/ep2.adtrafficquality.google and googleads.g.doubleclick.net, plus the stable inline-style hash AdSense injects",
+  "captureSource": "pnpm check:csp CSP-violation capture of the local built site after adding the AdSense tag: pagead2.googlesyndication.com, ep1/ep2.adtrafficquality.google and googleads.g.doubleclick.net, plus the stable inline-style hash AdSense injects; on 2026-12-29 a live e2e run on /ch/vat-invoice-generator/ also observed an AdSense SafeFrame iframe on a randomised *.safeframe.googlesyndication.com subdomain",
   "cmp": [
     "https://pagead2.googlesyndication.com",
     "https://ep1.adtrafficquality.google",
@@ -10,8 +10,9 @@
     "https://www.google.com"
   ],
   "adStack": [],
+  "originPatterns": ["https://*.safeframe.googlesyndication.com"],
   "styleHashes": ["'sha256-CZH5K2nndphreqYNWZZyQNQjeySnWuXbVHgrqdue+wk='"],
-  "$cspComment": "Cloudflare Pages rejects a header line over 2000 characters. Only list origins in the directives that actually request them; `cmp` remains the full network contract for tests.",
+  "$cspComment": "Cloudflare Pages rejects a header line over 2000 characters. Only list origins in the directives that actually request them; `cmp` plus `originPatterns` remains the full network contract for tests. SafeFrame uses randomised subdomains, so only a wildcard host can match it.",
   "cspOrigins": {
     "script": ["https://pagead2.googlesyndication.com", "https://ep2.adtrafficquality.google"],
     "connect": ["https://pagead2.googlesyndication.com", "https://ep1.adtrafficquality.google"],
@@ -23,7 +24,8 @@
     "frame": [
       "https://googleads.g.doubleclick.net",
       "https://www.google.com",
-      "https://ep2.adtrafficquality.google"
+      "https://ep2.adtrafficquality.google",
+      "https://*.safeframe.googlesyndication.com"
     ]
   }
 }

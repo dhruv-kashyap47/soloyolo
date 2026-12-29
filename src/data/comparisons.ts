@@ -64,7 +64,7 @@ export const COMPARISONS: readonly Comparison[] = [
     h1: 'SoloYolo vs Portant',
     seoTitle: 'soloyolo vs Portant: which fits your workflow?',
     description:
-      'Compare SoloYolo and Portant on price, signup, where documents are made, PDF output, document types and free limits. Facts checked 12 December 2026 with official sources.',
+      'Compare SoloYolo and Portant on price, signup, document types, PDF output and free limits. Official sources checked 12 December 2026.',
     answer:
       'Both tools make an invoice PDF in the browser without an account. SoloYolo is a free set of four document generators plus eight pricing calculators; Portant offers a free invoice generator and a separate paid product for automated document workflows. Choose SoloYolo if you also need a quote, receipt, reminder or a rate calculation. Choose Portant if you need documents generated from HubSpot or want e-signatures and conditional logic.',
     eyebrow: 'Tool comparison',
@@ -188,7 +188,7 @@ export const COMPARISONS: readonly Comparison[] = [
     h1: 'SoloYolo vs Invoice-Generator.com',
     seoTitle: 'soloyolo vs Invoice-Generator.com: an honest comparison',
     description:
-      'Compare SoloYolo with Invoice-Generator.com on signup, PDF download, document types, storage, sending and the free API limit. Facts checked 12 December 2026 with official sources.',
+      'Compare SoloYolo with Invoice-Generator.com on signup, PDFs, storage, sending and free API limits. Sources checked 12 December 2026.',
     answer:
       'Invoice-Generator.com is a long-running free web generator with a wide template library and a developer API. Its PDF download needs no account; sending invoices and storing them online do. SoloYolo is a smaller set of four generators plus eight calculators, all client-side with no account. Choose Invoice-Generator.com for its range of document types and localization. Choose SoloYolo if you want the pricing calculation, the document and the follow-up in one place, with nothing stored in the cloud.',
     eyebrow: 'Tool comparison',
@@ -309,7 +309,7 @@ export const COMPARISONS: readonly Comparison[] = [
     h1: 'SoloYolo vs InvoiceModo',
     seoTitle: 'soloyolo vs InvoiceModo: which generator fits?',
     description:
-      'Compare SoloYolo and InvoiceModo on GST fields, signup, browser-local storage, PDF templates, document types and local history limits. Facts checked 12 December 2026.',
+      'Compare SoloYolo and InvoiceModo on GST fields, signup, browser-local storage, PDF templates and local history limits. Checked 12 December 2026.',
     answer:
       'InvoiceModo is a free, no-registration, browser-local generator with an India-first feature set: CGST, SGST and IGST, GSTIN, HSN/SAC and a UPI QR code. SoloYolo is also free and browser-local, but covers eight market configurations and adds quotes, receipts, reminders and eight pricing calculators. Choose InvoiceModo for Indian GST invoicing in a dedicated tool. Choose SoloYolo for the wider document chain or for a market other than India.',
     eyebrow: 'Tool comparison',
@@ -430,7 +430,7 @@ export const COMPARISONS: readonly Comparison[] = [
     h1: 'SoloYolo vs Zoho Invoice',
     seoTitle: 'soloyolo vs Zoho Invoice: free, but very different',
     description:
-      'Compare SoloYolo and Zoho Invoice on account requirements, free-tier limits, hosting, PDF output and privacy claims. Facts checked 12 December 2026 with official Zoho pages.',
+      'Compare SoloYolo and Zoho Invoice on accounts, free-tier limits, hosting, PDFs and privacy claims. Official Zoho pages checked 12 December 2026.',
     answer:
       'Zoho Invoice is a free-for-life, account-based cloud invoicing app with online storage, recurring invoices, expenses and time tracking. SoloYolo needs no account and does its work in the browser. Choose Zoho Invoice if you want a hosted system that manages customers and recurring billing. Choose SoloYolo if you want a one-off document or a rate calculation without creating an account or putting customer data in a cloud app.',
     eyebrow: 'Tool comparison',
@@ -690,7 +690,7 @@ export const COMPARISONS: readonly Comparison[] = [
     h1: 'SoloYolo vs Refrens',
     seoTitle: 'soloyolo vs Refrens: which invoicing tool fits?',
     description:
-      'Compare SoloYolo and Refrens on account requirements, free document limits, pricing, cloud storage, PDF options and document types. Facts checked 12 December 2026 with official sources.',
+      'Compare SoloYolo and Refrens on accounts, free document limits, pricing, cloud storage and PDF options. Sources checked 12 December 2026.',
     answer:
       'Refrens is a cloud invoicing and sales workspace with a mandatory account, online document storage and a limited free document allowance. SoloYolo is free, accountless and browser-local. Choose Refrens if you want quotations, orders, online payments and CRM-style workflows in one hosted system. Choose SoloYolo if you want a private one-off document and the pricing calculation behind it, with nothing stored online.',
     eyebrow: 'Tool comparison',
@@ -817,7 +817,7 @@ export const COMPARISONS: readonly Comparison[] = [
     h1: 'soloyolo vs Upwork',
     seoTitle: 'soloyolo vs Upwork: rate calculator to invoice',
     description:
-      "Compare soloyolo with Upwork's free Freelance Rate Calculator on how the rate is found, where the invoice comes from, fees and what stays on the server. Sources checked 13 December 2026.",
+      "Compare soloyolo with Upwork's free Freelance Rate Calculator: rate maths, invoices, fees and server data. Sources checked 13 December 2026.",
     answer:
       'Upwork free Freelance Rate Calculator estimates a minimum hourly rate from your costs and target income, with a built-in 60% billable-hours assumption and a 25% tax set-aside. soloyolo freelance rate calculator asks you for your own non-billable share and deliberately leaves income tax out, then puts the number beside free quote and invoice generators you can use without an account. Choose Upwork if you want clients, contracts and automatic hourly invoices inside a marketplace. Choose soloyolo if you already have clients and want the rate and the document in one free browser toolset.',
     eyebrow: 'Tool comparison',
@@ -961,7 +961,7 @@ export const COMPARISONS: readonly Comparison[] = [
     h1: 'soloyolo vs SalaryBox',
     seoTitle: 'soloyolo vs SalaryBox: freelance rate calculator compared',
     description:
-      'Compare soloyolo with SalaryBox free Freelance Rate Calculator: Indian market benchmark, billable hours, invoice templates, payroll plans and browser-local documents. Checked 13 December 2026.',
+      'Compare soloyolo with SalaryBox free Freelance Rate Calculator: India benchmark, billable hours, invoices and payroll plans. Checked 13 December 2026.',
     answer:
       'SalaryBox free Freelance Rate Calculator gives a minimum hourly rate and an Indian market benchmark, with no signup. soloyolo freelance rate calculator works from your own income, costs, non-billable time and buffer, then carries the number into free browser-based quote and invoice generators for eight markets. Choose SalaryBox if you want an India-specific benchmark or payroll tools for staff. Choose soloyolo if you need a client-ready PDF without an account or a payroll subscription.',
     eyebrow: 'Tool comparison',
@@ -1097,7 +1097,7 @@ export const COMPARISONS: readonly Comparison[] = [
     h1: 'soloyolo vs Bonsai Calculators',
     seoTitle: 'soloyolo vs Bonsai Calculators: free tools compared',
     description:
-      'Compare soloyolo with Bonsai free calculators: market benchmarks, billable-hours maths, invoice generator, account rules and paid plans. Sources checked 13 December 2026.',
+      'Compare soloyolo with Bonsai free calculators: benchmarks, billable-hours maths, account rules and paid plans. Sources checked 13 December 2026.',
     answer:
       'Bonsai free tools include a Freelance Rates Explorer that benchmarks peer rates and a Billable Hours Calculator that starts from a rate you have already chosen. No Bonsai free calculator turns your target income and non-billable time into a recommended rate. soloyolo freelance rate calculator does that and sits beside free quote and invoice generators with no account. Choose Bonsai for market benchmarks and a paid client-management suite. Choose soloyolo for the rate maths and the PDF documents in one free browser toolset.',
     eyebrow: 'Tool comparison',
@@ -1344,7 +1344,7 @@ const INVOICE_COMPARISON_SLUGS = [
 export const INVOICE_ROUNDUP = {
   seoTitle: 'Best Free Invoice Generators in 2026: 7 Options Compared',
   description:
-    'A factual comparison of seven free invoice generators: SoloYolo, Portant, Invoice-Generator.com, InvoiceModo, Zoho Invoice, Wave and Refrens. Criteria, limits and sources checked 12 December 2026.',
+    'Seven free invoice generators compared: SoloYolo, Portant, InvoiceModo, Zoho Invoice, Wave, Refrens and more. Limits and sources checked 12 December 2026.',
   h1: 'Best free invoice generators, compared by what they are good at',
   answer:
     'There is no single best free invoice generator for everyone. If you want a document without an account, compare SoloYolo, Portant free generator, Invoice-Generator.com and InvoiceModo. If you need a hosted system, compare Zoho Invoice, Wave and Refrens. Below is what each one actually offers, what “free” includes, and who each suits, checked against official pages on 12 December 2026.',
@@ -1440,7 +1440,7 @@ export const INVOICE_ROUNDUP = {
 export const PRICING_ROUNDUP = {
   seoTitle: 'Best Freelance Pricing Calculators: 7 Free Tools Compared',
   description:
-    'Seven free freelance pricing tools compared by what they actually compute: income-goal rate calculators, billable-hours tools and market benchmarks. Facts checked 12 December 2026.',
+    'Seven free freelance pricing calculators compared by what they compute: income-goal rates, billable hours and benchmarks. Checked 12 December 2026.',
   h1: 'Freelance pricing calculators: which ones actually calculate your rate?',
   answer:
     'Many tools labelled “freelance rate calculator” do something else. A market benchmark tells you what others charge; a billable-hours tool tells you what your chosen rate is worth. Only a handful turn your own income target, costs and hours into a rate. This page separates those three jobs and names free tools for each, checked against their official pages on 12 December 2026.',

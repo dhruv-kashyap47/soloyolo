@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { isAnalyticsOrigin } from '../../src/config/analytics';
-import { THIRD_PARTY_ORIGINS } from '../../src/config/third-party';
+import { isApprovedThirdPartyOrigin } from '../../src/config/third-party';
 
 /**
  * P6-12 — a small cross-browser smoke flow.
@@ -123,7 +123,7 @@ test('the home page makes no unapproved third-party request', async ({ page }) =
           (url) =>
             url.origin !== siteOrigin &&
             !isAnalyticsOrigin(url.origin) &&
-            !THIRD_PARTY_ORIGINS.includes(url.origin),
+            !isApprovedThirdPartyOrigin(url.origin),
         )
         .map((url) => url.origin),
     ),

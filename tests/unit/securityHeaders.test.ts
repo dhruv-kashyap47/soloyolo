@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import allowlist from '../../config/third-party.json';
+import { isApprovedThirdPartyOrigin } from '../../src/config/third-party';
 import {
   buildCsp,
   ERROR_PAGE_PATTERNS,
@@ -85,6 +86,17 @@ describe('third-party allowlist (P7-14)', () => {
     ]);
     expect(allowlist.capturedOn).not.toBeNull();
   });
+
+  it('approves rotating SafeFrame subdomains but rejects lookalike hosts', () => {
+    expect(isApprovedThirdPartyOrigin('https://pagead2.googlesyndication.com')).toBe(true);
+    expect(
+      isApprovedThirdPartyOrigin(
+        'https://6a9788afffdb2ee2abd6ea274c51a620.safeframe.googlesyndication.com',
+      ),
+    ).toBe(true);
+    expect(isApprovedThirdPartyOrigin('https://safeframe.googlesyndication.com')).toBe(false);
+    expect(isApprovedThirdPartyOrigin('https://evil-safeframe.example.com')).toBe(false);
+  });
 });
 
 describe('Content-Security-Policy and Pages headers (P7-03)', () => {
@@ -141,6 +153,12 @@ describe('Content-Security-Policy and Pages headers (P7-03)', () => {
     expect(scoped).toContain('frame-src https://googleads.g.doubleclick.net');
     expect(scoped).not.toMatch(/img-src[^;]*pagead2/);
     expect(scoped).not.toMatch(/connect-src[^;]*doubleclick/);
+  });
+
+  it('permits SafeFrame frames in the configured CSP while keeping other directives scoped', () => {
+    const configured = buildCsp({ originsByDirective: allowlist.cspOrigins });
+    expect(configured).toMatch(/frame-src[^;]*https:\/\/\*\.safeframe\.googlesyndication\.com/);
+    expect(configured).not.toMatch(/script-src[^;]*safeframe/);
   });
 
   it('keeps the generated CSP header under the Cloudflare Pages 2000-character limit', () => {
