@@ -10,8 +10,8 @@ import {
 /**
  * P6-11b–f — the consent-state network contract.
  *
- * This runs only against a staging build that has `PUBLIC_ADSENSE_CLIENT` set
- * and the Google-certified CMP configured account-side, and only after P7-14
+ * This runs only against a staging build with the AdSense publisher tag in
+ * `BaseLayout.astro` and the Google-certified CMP configured account-side, and only after P7-14
  * has filled `config/third-party.json` from a real capture. Locally it skips,
  * because inventing an allowlist would test a fiction.
  *

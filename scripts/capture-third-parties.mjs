@@ -3,8 +3,8 @@
  * P7-14 — capture the real third-party origins from the configured ad + CMP
  * build. This is the only permitted source for `config/third-party.json`.
  *
- * Usage (against a staging build with PUBLIC_ADSENSE_CLIENT and the Google CMP
- * configured in the AdSense account):
+ * Usage (against a staging build with the AdSense publisher tag in
+ * BaseLayout.astro and the Google CMP configured in the AdSense account):
  *
  *   CAPTURE_BASE_URL=https://staging.example.com pnpm capture:third-parties
  *   CAPTURE_BASE_URL=https://staging.example.com CAPTURE_CONSENT=accept \

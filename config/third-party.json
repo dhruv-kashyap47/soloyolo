@@ -15,7 +15,11 @@
   "$cspComment": "Cloudflare Pages rejects a header line over 2000 characters. Only list origins in the directives that actually request them; `cmp` plus `originPatterns` remains the full network contract for tests. SafeFrame uses randomised subdomains, so only a wildcard host can match it.",
   "cspOrigins": {
     "script": ["https://pagead2.googlesyndication.com", "https://ep2.adtrafficquality.google"],
-    "connect": ["https://pagead2.googlesyndication.com", "https://ep1.adtrafficquality.google"],
+    "connect": [
+      "https://pagead2.googlesyndication.com",
+      "https://ep1.adtrafficquality.google",
+      "https://googleads.g.doubleclick.net"
+    ],
     "img": [
       "https://pagead2.googlesyndication.com",
       "https://googleads.g.doubleclick.net",

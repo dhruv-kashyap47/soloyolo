@@ -15,7 +15,8 @@
         stroke="currentColor"
         stroke-width="1.5"
         stroke-linecap="round"
-        stroke-linejoin="round"></path>
+        stroke-linejoin="round"
+      ></path>
     </svg>
     Share this page
   </button>
@@ -28,10 +29,17 @@
       const status = button.parentElement?.querySelector<HTMLElement>('[data-share-status]');
       const url = window.location.href;
 
+      const clearStatus = () => {
+        window.setTimeout(() => {
+          if (status) status.textContent = '';
+        }, 2500);
+      };
+
       if (typeof navigator.share === 'function') {
         try {
           await navigator.share({ title: document.title, url });
           if (status) status.textContent = 'Shared.';
+          clearStatus();
           return;
         } catch (error) {
           if ((error as DOMException)?.name === 'AbortError') return;
@@ -45,9 +53,7 @@
         if (status) status.textContent = 'Copy unavailable.';
       }
 
-      window.setTimeout(() => {
-        if (status) status.textContent = '';
-      }, 2500);
+      clearStatus();
     });
   });
 </script>

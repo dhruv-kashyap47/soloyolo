@@ -155,9 +155,10 @@ describe('Content-Security-Policy and Pages headers (P7-03)', () => {
     expect(scoped).not.toMatch(/connect-src[^;]*doubleclick/);
   });
 
-  it('permits SafeFrame frames in the configured CSP while keeping other directives scoped', () => {
+  it('permits SafeFrame frames and AdSense ad fetches in the configured CSP', () => {
     const configured = buildCsp({ originsByDirective: allowlist.cspOrigins });
     expect(configured).toMatch(/frame-src[^;]*https:\/\/\*\.safeframe\.googlesyndication\.com/);
+    expect(configured).toMatch(/connect-src[^;]*https:\/\/googleads\.g\.doubleclick\.net/);
     expect(configured).not.toMatch(/script-src[^;]*safeframe/);
   });
 
